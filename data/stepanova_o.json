@@ -57,50 +57,7 @@
       "room": "110"
     }
   ],
-  "СР": [
-    {
-      "lesson": 1,
-      "class": "6Б",
-      "subject": "Музыка",
-      "room": "110"
-    },
-    {
-      "lesson": 2,
-      "class": "8В",
-      "subject": "Музыка",
-      "room": "110"
-    },
-    {
-      "lesson": 3,
-      "class": "1В",
-      "subject": "Музыка",
-      "room": "110"
-    },
-    {
-      "lesson": 4,
-      "class": "3А",
-      "subject": "Музыка",
-      "room": "110"
-    },
-    {
-      "lesson": 5,
-      "class": "3В",
-      "subject": "Музыка",
-      "room": "110"
-    },
-    {
-      "lesson": 6,
-      "class": "6А",
-      "subject": "Музыка",
-      "room": "110"
-    },
-    {
-      "lesson": 7,
-      "class": "8Б",
-      "subject": "Музыка",
-      "room": "110"
-    }
-  ],
+  "СР": [],
   "ЧТ": [
     {
       "lesson": 2,
@@ -154,5 +111,5 @@
     }
   ],
   "СБ": [],
-  "last_update": "2026-11-30 15:56:21"
+  "last_update": "2026-12-01 13:06:36"
 }
