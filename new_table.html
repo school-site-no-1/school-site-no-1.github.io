@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru" data-version="v5.0.0">
+<html lang="ru" data-version="v5.0.1">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -10,7 +10,7 @@
     <meta name="mobile-web-app-capable" content="yes">
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
     <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
-    <style>
+    <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=ItSk2aO-GA9sfKRJA0ID60EX1bRRKsYLBiDWnf1nS09ESChrYr1c0tE3goxx04LCoksji8axUxu4ruHwNmaGihukvS2lYnxm2mTfKPbWjxZQUw_R_7alfD0HpG7Ap53ZF0UzHAXngU_0AOwmRiioE8MxsRob7t2804FIl29YcuRYBI8vAel0LSeiKF8bJMMxDFpXdXs0R5TNU2p5KATcOrWm9OfsQFNhx7LlcErXuAQnsw751IAXAUiopwzufxe2pGknavsvdaAb96eQJXyBEofUuXXQss39EBn1372l3PEblT3ZJmb-JLKGfyYxdTvf" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBNFkyVTNaakV5TVRoaU5qTXpOalJqTURBd05qWXhZV00zWmpjd056WmhaakF4TlRjMFpqRmpNamN6TmpZMVlqRVNDeElIRUpIN19PMnlEeGdCJmZpbGVuYW1lPW5ld190YWJsZS5odG1sJm9waT0xMDMxMzUwNTA"/><style>
         /* ============================
            ПЕРЕМЕННЫЕ
            ============================ */
@@ -93,6 +93,7 @@
         .top-notification.show { transform: translateX(-50%) translateY(0); opacity: 1; }
         .top-notification.error { background: var(--danger); }
         .top-notification.warning { background: var(--warning); }
+        .top-notification.info { background: var(--accent); }
 
         /* ============================
            ШАПКА
@@ -352,7 +353,6 @@
             min-height: 0;
             min-width: 0;
             gap: 3px;
-            overflow: hidden;
         }
 
         .tiles-row {
@@ -571,7 +571,8 @@
             flex-wrap: wrap;
             font-family: inherit;
         }
-        .footer-status .schedule-updated { color: var(--text-soft) !important; font-size: 0.46rem; padding: 0 2px; }
+        .footer-status .schedule-updated { color: var(--text-soft); font-size: 0.46rem; padding: 0 2px; }
+        .footer-status .schedule-updated.error { color: var(--danger); }
         .footer-status .board-sync { font-size: 0.46rem; padding: 0 2px; }
         .footer-status .board-sync.ok { color: var(--success); }
         .footer-status .board-sync.err { color: var(--danger); }
@@ -1001,7 +1002,7 @@
         // ================================================================
         // КОНФИГУРАЦИЯ
         // ================================================================
-        var APP_VERSION = '5.0.0';
+        var APP_VERSION = '5.0.1';
         var LESSON_TIMES = [
             { num: 1, start: "08:30", end: "09:10" },
             { num: 2, start: "09:20", end: "10:00" },
@@ -1085,7 +1086,7 @@
 
                 updateTimeTesterStatus(true);
                 if (typeof refreshAll === 'function') refreshAll();
-                if (scheduleState.currentEntry) renderTiles();
+                if (dataLoaded) renderTiles();
 
             } else if (e.data.type === 'reset-time') {
                 window.Date = OriginalDate;
@@ -1093,7 +1094,7 @@
                 simulatedDayIndex = null;
                 updateTimeTesterStatus(false);
                 if (typeof refreshAll === 'function') refreshAll();
-                if (scheduleState.currentEntry) renderTiles();
+                if (dataLoaded) renderTiles();
             }
         });
 
@@ -1115,15 +1116,15 @@
         // ЦВЕТА ПРЕДМЕТОВ
         // ================================================================
         var SUBJECT_COLOR_MAP = [
-            { re: /физ/i,     color: '#2f855a' },
-            { re: /информ/i,  color: '#6b46c1' },
-            { re: /англ/i,    color: '#c05621' },
+            { re: /физик/i,                color: '#553c9a' },
+            { re: /физ/i,                  color: '#2f855a' },
+            { re: /информ/i,               color: '#6b46c1' },
+            { re: /англ/i,                 color: '#c05621' },
             { re: /матем|алгебр|геометр/i, color: '#2b6cb0' },
             { re: /русск|литератур/i,      color: '#b83280' },
             { re: /истор|обществ/i,        color: '#975a16' },
             { re: /геогр/i,                color: '#2c7a7b' },
             { re: /биолог|хим/i,           color: '#276749' },
-            { re: /физик/i,                color: '#553c9a' },
             { re: /музык|изо|мхк/i,        color: '#b7791f' },
             { re: /труд|технолог/i,        color: '#9c4221' },
             { re: /обж/i,                  color: '#c53030' }
@@ -1166,7 +1167,7 @@
         // ================================================================
         function parseTime(timeStr) {
             var p = timeStr.split(':');
-            return parseInt(p[0]) * 60 + parseInt(p[1]);
+            return parseInt(p[0], 10) * 60 + parseInt(p[1], 10);
         }
         function formatMinutes(m) {
             if (!m || m <= 0) return '0 мин';
@@ -1290,7 +1291,8 @@
             }
             // Иначе авто: текущий/следующий учебный день по реальному (или симулированному) времени
             var now = new Date(), d = now.getDay(), tm = now.getHours() * 60 + now.getMinutes();
-            var shift = (tm >= 16 * 60) ? 1 : 0;
+            var lastLessonEnd = parseTime(LESSON_TIMES[LESSON_TIMES.length - 1].end);
+            var shift = (tm >= lastLessonEnd) ? 1 : 0;
             var t = d + shift;
             if (t === 0) t = 1;
             if (t > 6) t = 1;
@@ -1344,7 +1346,7 @@
         // ================================================================
         function loadData(force) {
             if (dataRequestInFlight) return;
-            var now = Date.now();
+            var now = OriginalDate.now();
             if (!force && (now - lastRefreshTime < REFRESH_COOLDOWN_MS)) {
                 var w = Math.ceil((REFRESH_COOLDOWN_MS - (now - lastRefreshTime)) / 1000);
                 showTopNotification('⏳ Подождите ' + w + ' сек', 'warning');
@@ -1359,10 +1361,10 @@
             if (refreshBtn) { refreshBtn.classList.add('loading'); refreshBtn.textContent = '⏳ Загрузка...'; }
             setBoardSync('loading', 'Обновляем данные…');
 
-            var cacheBuster = Math.floor(Date.now() / 3600000);
+            var cacheBuster = force ? OriginalDate.now() : Math.floor(OriginalDate.now() / 3600000);
             var url = 'schedule.primary.json?t=' + cacheBuster;
 
-            fetch(url, { cache: 'default' })
+            fetch(url, { cache: force ? 'no-cache' : 'default' })
                 .then(function(res) {
                     if (!res.ok) throw new Error('schedule.primary.json не найден (код ' + res.status + ')');
                     return res.json();
@@ -1450,7 +1452,7 @@
         function sortClasses(arr) {
             var letters = "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ";
             return arr.sort(function(a, b) {
-                var na = parseInt(a.match(/\d+/)?.[0] || 0), nb = parseInt(b.match(/\d+/)?.[0] || 0);
+                var na = parseInt(a.match(/\d+/)?.[0] || 0, 10), nb = parseInt(b.match(/\d+/)?.[0] || 0, 10);
                 if (na !== nb) return na - nb;
                 var la = a.match(/[А-Я]/)?.[0] || '', lb = b.match(/[А-Я]/)?.[0] || '';
                 return letters.indexOf(la) - letters.indexOf(lb);
@@ -1496,7 +1498,7 @@
             var tilesHeader = document.getElementById('tilesHeader');
             var tilesBody = document.getElementById('tilesBody');
 
-           if (!dayData || Object.keys(dayData).length === 0) {
+            if (!dayData || Object.keys(dayData).length === 0) {
                 tilesHeader.innerHTML = '';
                 tilesBody.innerHTML = '<div class="loading-overlay">📌 Нет расписания</div>';
                 return;
@@ -1656,8 +1658,8 @@
         function checkForMidnightRefresh() {
             var now = new Date();
             if (now.getHours() === 16 && now.getMinutes() === 0 && now.getSeconds() < 5) {
-                if (!nextScheduledRefresh || Date.now() - nextScheduledRefresh > 60000) {
-                    nextScheduledRefresh = Date.now();
+                if (!nextScheduledRefresh || OriginalDate.now() - nextScheduledRefresh > 60000) {
+                    nextScheduledRefresh = OriginalDate.now();
                     showTopNotification('🔄 Автообновление в 16:00', 'info');
                     loadData(true);
                 }
@@ -1777,8 +1779,6 @@
         // ================================================================
         // СТАРТ
         // ================================================================
-        var scheduleState = { currentEntry: null };
-
         document.addEventListener('DOMContentLoaded', function() {
             if (typeof initClock === 'function') initClock('clockContainer', 'clockSubRight');
             initTimeTesterUI();
