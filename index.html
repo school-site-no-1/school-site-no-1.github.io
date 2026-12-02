@@ -10,7 +10,8 @@
     <meta name="mobile-web-app-capable" content="yes">
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
     <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         :root {
             --primary: #1e3a5f;
@@ -684,7 +685,7 @@
     </div>
 
     <!-- Часы: oclock.js (initClock) -->
-    <script src="oclock.js"></script>
+    <script src="oclock.js" defer></script>
 
     <script>
         (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
