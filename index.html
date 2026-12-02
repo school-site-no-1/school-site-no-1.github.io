@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru" data-version="v5.1.1">
+<html lang="ru" data-version="v5.1.2">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -10,7 +10,7 @@
     <meta name="mobile-web-app-capable" content="yes">
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
     <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
-    <style>
+    <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=iKXcCm_CihqP56NOdHMSGNQIJFC9TITZguQ3dXMnxEyw04DrILt-gu_DssFAuz0GNXPhnRK3OUkoc3NjLQMQiNRSwnP8vrNrgjelyA14bf-4-izeddpxVZawH-VqEZZuKV9ttc2hL9LBzcmwiEvVATg-0MYW-YnTOjshXP56-7nKLlfuCNZ309uvwFMai3u1Z6TKWNGoa-Jqj450kGsNGPIwLPXfwcvUntTD7Vv0hUCxoCi22_aLRDvD1mC0k_KNxybUwYuM6JJEYd7lPMg7NUWw1AvY79GjTLAYkTvMpGTG_HpLDUZuX49j7mVnFAHRK7JsKhEMnIGCSbCdbKmbFw" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pBd05EZGhPVEU1T0RoaU5EWTVOalJrTURBd05qWXhZV001T1dObU9USTFNVEF4TlRjMFpqVTVPVEF3WVdZelptUVNDeElIRUpIN19PMnlEeGdCJmZpbGVuYW1lPXNjaGVkdWxlX21vYmlsZS5odG1sJm9waT0xMDMxMzUwNTA"/><style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         :root {
@@ -265,7 +265,7 @@
             padding: 8px 10px;
             border-radius: 8px;
             border: 1px solid var(--border);
-            border-left: 4px solid var(--accent);
+            border-left: 4px solid var(--subject-color, var(--accent));
             background: var(--card);
             text-align: left;
             overflow: hidden;
@@ -274,10 +274,6 @@
             box-shadow: 0 1px 2px rgba(0,0,0,0.04);
             position: relative;
         }
-
-        .tile-subject.subject-physics      { border-left-color: var(--success); }
-        .tile-subject.subject-informatics  { border-left-color: var(--purple); }
-        .tile-subject.subject-english      { border-left-color: var(--warning); }
 
         .tile-subject .subject-line {
             display: flex;
@@ -323,7 +319,7 @@
             position: absolute;
             bottom: 0; left: 0;
             height: 3px;
-            background: var(--accent);
+            background: var(--subject-color, var(--accent));
             width: 0%;
             transition: width 0.5s linear, background 0.3s;
             border-radius: 0 0 0 8px;
@@ -337,12 +333,19 @@
         }
 
         .tile-subject.active-lesson {
-            background: #f0fff4;
-            border-color: var(--success);
+            background: color-mix(in srgb, var(--subject-color, var(--success)) 10%, #ffffff);
+            border-color: var(--subject-color, var(--success));
+        }
+
+        @supports not (background: color-mix(in srgb, red 10%, white)) {
+            .tile-subject.active-lesson {
+                background: #f0fff4;
+                border-color: var(--success);
+            }
         }
 
         .tile-subject.active-lesson .lesson-progress-bar {
-            background: var(--success);
+            background: var(--subject-color, var(--success));
         }
 
         /* Пустая плитка / нет урока */
@@ -670,7 +673,7 @@
         </main>
 
         <footer class="footer no-print">
-            <span class="version">v<span id="appVersion">5.1.1</span></span>
+            <span class="version">v<span id="appVersion">5.1.2</span></span>
             <div class="footer-status" aria-label="Состояние расписания">
                 <span class="board-sync loading" id="boardSync" aria-live="off">Подключение…</span>
             </div>
@@ -701,7 +704,7 @@
     <noscript><div><img src="https://mc.yandex.ru/watch/110291320" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 
     <script>
-        var APP_VERSION = '5.1.1';
+        var APP_VERSION = '5.1.2';
         var LESSON_TIMES = [
             { num: 1, start: "08:30", end: "09:10" },
             { num: 2, start: "09:20", end: "10:00" },
@@ -729,6 +732,43 @@
         var lastStateKey = '';
 
         /* ============================
+           ЦВЕТА ПРЕДМЕТОВ
+           ============================ */
+        var SUBJECT_COLOR_MAP = [
+            { re: /физик/i,                color: '#553c9a' },
+            { re: /физ/i,                  color: '#2f855a' },
+            { re: /информ/i,               color: '#6b46c1' },
+            { re: /англ/i,                 color: '#c05621' },
+            { re: /матем|алгебр|геометр/i, color: '#2b6cb0' },
+            { re: /русск|литератур/i,      color: '#b83280' },
+            { re: /истор|обществ/i,        color: '#975a16' },
+            { re: /геогр/i,                color: '#2c7a7b' },
+            { re: /биолог|хим/i,           color: '#276749' },
+            { re: /музык|изо|мхк/i,        color: '#b7791f' },
+            { re: /труд|технолог/i,        color: '#9c4221' },
+            { re: /обж/i,                  color: '#c53030' }
+        ];
+
+        var FALLBACK_PALETTE = [
+            '#3182ce', '#2f855a', '#6b46c1', '#c05621', '#b83280',
+            '#2c7a7b', '#975a16', '#553c9a', '#b7791f', '#9c4221',
+            '#c53030', '#2b6cb0'
+        ];
+
+        function getSubjectColor(subject) {
+            var s = String(subject || '').trim();
+            if (!s) return '#a0aec0';
+            for (var i = 0; i < SUBJECT_COLOR_MAP.length; i++) {
+                if (SUBJECT_COLOR_MAP[i].re.test(s)) return SUBJECT_COLOR_MAP[i].color;
+            }
+            var hash = 0;
+            for (var j = 0; j < s.length; j++) {
+                hash = ((hash << 5) - hash + s.charCodeAt(j)) | 0;
+            }
+            return FALLBACK_PALETTE[Math.abs(hash) % FALLBACK_PALETTE.length];
+        }
+
+        /* ============================
            УТИЛИТЫ
            ============================ */
         function escapeHTML(value) {
@@ -742,7 +782,7 @@
 
         function parseTime(timeStr) {
             var parts = timeStr.split(':');
-            return parseInt(parts[0]) * 60 + parseInt(parts[1]);
+            return parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
         }
 
         function formatMinutes(minutes) {
@@ -778,21 +818,13 @@
         function sortClasses(classes) {
             var letters = "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ";
             return classes.sort(function(a, b) {
-                var numA = parseInt((a.match(/\d+/) || [0])[0]) || 0;
-                var numB = parseInt((b.match(/\d+/) || [0])[0]) || 0;
+                var numA = parseInt((a.match(/\d+/) || [0])[0], 10) || 0;
+                var numB = parseInt((b.match(/\d+/) || [0])[0], 10) || 0;
                 if (numA !== numB) return numA - numB;
                 var lA = (a.match(/[А-Я]/) || [''])[0];
                 var lB = (b.match(/[А-Я]/) || [''])[0];
                 return letters.indexOf(lA) - letters.indexOf(lB);
             });
-        }
-
-        function subjectClass(subject) {
-            var s = (subject || '').toLowerCase();
-            if (s.indexOf('физ') !== -1) return 'subject-physics';
-            if (s.indexOf('информ') !== -1) return 'subject-informatics';
-            if (s.indexOf('англ') !== -1) return 'subject-english';
-            return '';
         }
 
         /* ============================
@@ -879,9 +911,10 @@
             var now = new Date();
             var dayNum = now.getDay();
             var totalMinutes = now.getHours() * 60 + now.getMinutes();
+            var lastLessonEnd = parseTime(LESSON_TIMES[LESSON_TIMES.length - 1].end);
 
             var target = dayNum;
-            if (dayNum === 0 || totalMinutes >= 16 * 60) {
+            if (dayNum === 0 || totalMinutes >= lastLessonEnd) {
                 target = dayNum + 1;
                 if (target > 6) target = 1;
             }
@@ -1078,7 +1111,6 @@
 
                     var t = LESSON_TIMES[i];
                     var timeRange = t.start + '–' + t.end;
-                    var cls = hasContent ? subjectClass(subject) : '';
 
                     html += '<div class="tiles-row' + (isCurrent ? ' current-lesson-row' : '') + '">';
                     html += '<div class="tile-number">' + lessonNum + '</div>';
@@ -1086,7 +1118,8 @@
                     if (hasContent) {
                         var isActive = isCurrent && info.type === 'lesson';
                         var prog = isActive ? getProgress(t.start, t.end) : 0;
-                        html += '<div class="tile-subject ' + cls + (isActive ? ' active-lesson' : '') + '">';
+                        var color = getSubjectColor(subject);
+                        html += '<div class="tile-subject' + (isActive ? ' active-lesson' : '') + '" style="--subject-color:' + color + '">';
                         if (isActive) {
                             html += '<div class="lesson-progress-bar" data-start="' + t.start + '" data-end="' + t.end + '" style="width:' + prog.toFixed(1) + '%"></div>';
                         }
