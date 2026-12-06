@@ -7,20 +7,20 @@
       "room": "212"
     },
     {
-      "lesson": 5,
+      "lesson": 4,
       "class": "8Б",
+      "subject": "Химия",
+      "room": "212"
+    },
+    {
+      "lesson": 5,
+      "class": "11Б",
       "subject": "Химия",
       "room": "212"
     },
     {
       "lesson": 6,
       "class": "8В",
-      "subject": "Химия",
-      "room": "212"
-    },
-    {
-      "lesson": 7,
-      "class": "11Б",
       "subject": "Химия",
       "room": "212"
     },
@@ -130,5 +130,5 @@
     }
   ],
   "СБ": [],
-  "last_update": "2026-12-04 05:02:39"
+  "last_update": "2026-12-06 09:28:36"
 }

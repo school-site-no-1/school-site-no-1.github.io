@@ -104,12 +104,6 @@
       "room": "208"
     },
     {
-      "lesson": 1,
-      "class": "4Б",
-      "subject": "ИЗО",
-      "room": ""
-    },
-    {
       "lesson": 2,
       "class": "6Б",
       "subject": "ИЗО",
@@ -120,6 +114,12 @@
       "class": "2Б",
       "subject": "ИЗО",
       "room": "208"
+    },
+    {
+      "lesson": 4,
+      "class": "4Б",
+      "subject": "ИЗО",
+      "room": ""
     },
     {
       "lesson": 5,
@@ -135,5 +135,5 @@
     }
   ],
   "СБ": [],
-  "last_update": "2026-12-04 05:02:39"
+  "last_update": "2026-12-06 09:28:36"
 }

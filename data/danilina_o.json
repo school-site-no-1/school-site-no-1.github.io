@@ -10,11 +10,23 @@
       "lesson": 2,
       "class": "6А",
       "subject": "Труд",
-      "room": "112/204"
+      "room": "112"
     },
     {
       "lesson": 3,
       "class": "6А",
+      "subject": "Труд",
+      "room": "112"
+    },
+    {
+      "lesson": 3,
+      "class": "6Б",
+      "subject": "Труд",
+      "room": "112/204"
+    },
+    {
+      "lesson": 4,
+      "class": "6Б",
       "subject": "Труд",
       "room": "112/204"
     },
@@ -22,25 +34,13 @@
       "lesson": 4,
       "class": "6В",
       "subject": "Труд",
-      "room": "112/204"
+      "room": "112"
     },
     {
       "lesson": 5,
       "class": "6В",
       "subject": "Труд",
-      "room": "210/204"
-    },
-    {
-      "lesson": 6,
-      "class": "6Б",
-      "subject": "Труд",
-      "room": "112/204"
-    },
-    {
-      "lesson": 7,
-      "class": "6Б",
-      "subject": "Труд",
-      "room": "112/204"
+      "room": "112"
     }
   ],
   "ВТ": [
@@ -111,5 +111,5 @@
     }
   ],
   "СБ": [],
-  "last_update": "2026-12-04 05:02:39"
+  "last_update": "2026-12-06 09:28:36"
 }

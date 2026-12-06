@@ -7,22 +7,28 @@
       "room": "с/з"
     },
     {
+      "lesson": 3,
+      "class": "5А",
+      "subject": "Физ-ра",
+      "room": "с/з"
+    },
+    {
       "lesson": 4,
       "class": "3В",
       "subject": "Физ-ра",
       "room": "с/з"
     },
     {
-      "lesson": 7,
-      "class": "5А",
-      "subject": "Физ-ра",
-      "room": "с/з"
+      "lesson": 5,
+      "class": "10Б",
+      "subject": "ОБЗР",
+      "room": "311"
     },
     {
-      "lesson": 8,
+      "lesson": 7,
       "class": "11Б",
       "subject": "ОБЗР",
-      "room": "205"
+      "room": "204"
     }
   ],
   "ВТ": [
@@ -190,5 +196,5 @@
     }
   ],
   "СБ": [],
-  "last_update": "2026-12-04 05:02:39"
+  "last_update": "2026-12-06 09:28:36"
 }
