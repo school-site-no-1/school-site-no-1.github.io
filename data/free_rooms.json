@@ -1,5 +1,5 @@
 {
-  "last_update": "2026-12-07 16:14",
+  "last_update": "2026-12-07 16:20",
   "excluded_rooms": [
     "101",
     "102",
@@ -9851,10 +9851,6 @@
         {
           "id": "shaporeva_l",
           "name": "Шапорева Л.Д."
-        },
-        {
-          "id": "vasilьeva_m",
-          "name": "Васильева М.В."
         },
         {
           "id": "shtukaturova_n",
