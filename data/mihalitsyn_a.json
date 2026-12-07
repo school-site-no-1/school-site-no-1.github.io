@@ -66,13 +66,13 @@
       "lesson": 3,
       "class": "9А",
       "subject": "Физика",
-      "room": "211"
+      "room": "113"
     },
     {
       "lesson": 4,
       "class": "7А",
       "subject": "Физика",
-      "room": "211"
+      "room": "113"
     },
     {
       "lesson": 5,
@@ -84,7 +84,7 @@
       "lesson": 6,
       "class": "8В",
       "subject": "Физика",
-      "room": "211"
+      "room": "113"
     },
     {
       "lesson": 7,
@@ -96,7 +96,7 @@
       "lesson": 8,
       "class": "8А",
       "subject": "Физика",
-      "room": "211"
+      "room": "113"
     },
     {
       "lesson": 9,
@@ -268,5 +268,5 @@
     }
   ],
   "СБ": [],
-  "last_update": "2026-12-06 09:28:36"
+  "last_update": "2026-12-07 12:43:49"
 }
