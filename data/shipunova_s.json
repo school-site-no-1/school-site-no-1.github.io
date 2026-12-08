@@ -65,25 +65,25 @@
       "room": "207"
     },
     {
+      "lesson": 3,
+      "class": "10Б",
+      "subject": "Биология",
+      "room": "207"
+    },
+    {
       "lesson": 4,
       "class": "8В",
       "subject": "Биология",
       "room": "207"
     },
     {
-      "lesson": 7,
-      "class": "10Б",
-      "subject": "Биология",
-      "room": "207"
-    },
-    {
-      "lesson": 8,
+      "lesson": 5,
       "class": "10Б",
       "subject": "Вн.по биологии",
       "room": "207"
     },
     {
-      "lesson": 9,
+      "lesson": 6,
       "class": "10Б",
       "subject": "Вн.по биологии",
       "room": "207"
@@ -135,5 +135,5 @@
     }
   ],
   "СБ": [],
-  "last_update": "2026-12-08 12:06:56"
+  "last_update": "2026-12-08 13:48:09"
 }

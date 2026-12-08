@@ -6,31 +6,31 @@
       "lesson": 1,
       "class": "8В",
       "subject": "Труд",
-      "room": "112/302"
+      "room": "112/311"
     },
     {
       "lesson": 2,
       "class": "9Б",
       "subject": "Труд",
-      "room": "112/302"
+      "room": "112/311"
     },
     {
       "lesson": 3,
       "class": "8Б",
       "subject": "Труд",
-      "room": "112/302"
+      "room": "112/311"
+    },
+    {
+      "lesson": 4,
+      "class": "9В",
+      "subject": "Труд",
+      "room": "112"
     },
     {
       "lesson": 5,
       "class": "9А",
       "subject": "Труд",
-      "room": "112/302"
-    },
-    {
-      "lesson": 5,
-      "class": "9В",
-      "subject": "Труд",
-      "room": "112"
+      "room": "302"
     },
     {
       "lesson": 6,
@@ -42,5 +42,5 @@
   "ЧТ": [],
   "ПТ": [],
   "СБ": [],
-  "last_update": "2026-12-08 12:06:56"
+  "last_update": "2026-12-08 13:48:09"
 }

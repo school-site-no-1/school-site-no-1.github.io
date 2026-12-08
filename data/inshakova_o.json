@@ -59,25 +59,13 @@
   ],
   "СР": [
     {
-      "lesson": 3,
-      "class": "10Б",
-      "subject": "Химия",
-      "room": "212"
-    },
-    {
-      "lesson": 4,
-      "class": "10А",
-      "subject": "Химия",
-      "room": "212"
-    },
-    {
-      "lesson": 6,
+      "lesson": 5,
       "class": "11Б",
       "subject": "Химия",
       "room": "212"
     },
     {
-      "lesson": 7,
+      "lesson": 6,
       "class": "11Б",
       "subject": "Вн. по химии",
       "room": "212"
@@ -142,5 +130,5 @@
     }
   ],
   "СБ": [],
-  "last_update": "2026-12-08 12:06:56"
+  "last_update": "2026-12-08 13:48:09"
 }
