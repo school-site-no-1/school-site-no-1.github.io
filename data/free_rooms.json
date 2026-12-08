@@ -1,5 +1,5 @@
 {
-  "last_update": "2026-12-08 16:48",
+  "last_update": "2026-12-08 20:11",
   "excluded_rooms": [
     "101",
     "102",
@@ -10385,6 +10385,10 @@
           "name": "Шишминцева М.В."
         },
         {
+          "id": "galahov_v",
+          "name": "Галахов В.В."
+        },
+        {
           "id": "brazhnikov_a",
           "name": "Бражников А.П."
         },
@@ -10477,6 +10481,10 @@
         {
           "id": "shishmintseva_m",
           "name": "Шишминцева М.В."
+        },
+        {
+          "id": "galahov_v",
+          "name": "Галахов В.В."
         },
         {
           "id": "brazhnikov_a",
