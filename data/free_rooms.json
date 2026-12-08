@@ -1,5 +1,5 @@
 {
-  "last_update": "2026-12-08 20:11",
+  "last_update": "2026-12-08 20:14",
   "excluded_rooms": [
     "101",
     "102",
@@ -10475,10 +10475,6 @@
           "name": "Иванова Е.В."
         },
         {
-          "id": "karimova_s",
-          "name": "Каримова С.Х."
-        },
-        {
           "id": "shishmintseva_m",
           "name": "Шишминцева М.В."
         },
@@ -12463,10 +12459,6 @@
         {
           "id": "shtukaturova_n",
           "name": "Штукатурова Н.А."
-        },
-        {
-          "id": "karimova_s",
-          "name": "Каримова С.Х."
         },
         {
           "id": "shishmintseva_m",
