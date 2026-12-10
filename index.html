@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru" data-version="v5.1.2">
+<html lang="ru" data-version="v5.2.0">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -86,6 +86,16 @@
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
+        }
+
+        .header-info .line2.composing {
+            color: var(--warning);
+            animation: pulse-composing 1.4s ease-in-out infinite;
+        }
+
+        @keyframes pulse-composing {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.55; }
         }
 
         .header-clock {
@@ -499,6 +509,12 @@
             border-color: #feb2b2;
         }
 
+        .board-sync.online {
+            color: var(--success);
+            background: #f0fff4;
+            border-color: #9ae6b4;
+        }
+
         /* ============================
            УВЕДОМЛЕНИЕ
            ============================ */
@@ -673,7 +689,7 @@
         </main>
 
         <footer class="footer no-print">
-            <span class="version">v<span id="appVersion">5.1.2</span></span>
+            <span class="version">v<span id="appVersion">5.2.0</span></span>
             <div class="footer-status" aria-label="Состояние расписания">
                 <span class="board-sync loading" id="boardSync" aria-live="off">Подключение…</span>
             </div>
@@ -704,7 +720,7 @@
     <noscript><div><img src="https://mc.yandex.ru/watch/110291320" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 
     <script>
-        var APP_VERSION = '5.1.2';
+        var APP_VERSION = '5.2.0';
         var LESSON_TIMES = [
             { num: 1, start: "08:30", end: "09:10" },
             { num: 2, start: "09:20", end: "10:00" },
@@ -732,6 +748,22 @@
         var lastStateKey = '';
 
         /* ============================
+           КОНТРОЛЬ ОБНОВЛЕНИЯ В 17:00
+           ============================ */
+        var UPDATE_HOUR = 17;
+        var UPDATE_MINUTE = 0;
+        var CHECK_START_HOUR = 16;
+        var CHECK_START_MINUTE = 5;
+        var CHECK_INTERVAL_MS = 60000;
+
+        var updateCheckTimer = null;
+        var updateDeadlineTimer = null;
+        var lastKnownUpdated = null;
+        var updateConfirmed = false;
+        var updateNotified = false;
+        var lastUpdatedFormatted = null;
+
+        /* ============================
            ЦВЕТА ПРЕДМЕТОВ
            ============================ */
         var SUBJECT_COLOR_MAP = [
@@ -746,7 +778,7 @@
             { re: /биолог|хим/i,           color: '#276749' },
             { re: /музык|изо|мхк/i,        color: '#b7791f' },
             { re: /труд|технолог/i,        color: '#9c4221' },
-            { re: /обж/i,                  color: '#c53030' }
+            { re: /обж|обзр/i,             color: '#c53030' }
         ];
 
         var FALLBACK_PALETTE = [
@@ -886,6 +918,9 @@
         }
 
         function getPeriodText() {
+            var composeText = getUpdateStatusText();
+            if (composeText) return composeText;
+
             var info = getCurrentPeriodInfo();
             if (info.type === 'sunday') return 'Изменения на понедельник';
             if (info.type === 'lesson') return '📖 ' + info.num + '-й урок · ' + info.start + '–' + info.end;
@@ -959,6 +994,141 @@
         }
 
         /* ============================
+           УВЕДОМЛЕНИЯ
+           ============================ */
+        function showNotification(message, type) {
+            var n = document.getElementById('notification');
+            var m = document.getElementById('notificationMessage');
+            if (!n || !m) return;
+            m.textContent = message;
+            n.className = 'notification ' + (type || 'info');
+            n.classList.add('show');
+            clearTimeout(n._hideTimer);
+            n._hideTimer = setTimeout(function() {
+                n.classList.remove('show');
+            }, 6000);
+        }
+
+        function setBoardSync(state, message) {
+            var sync = document.getElementById('boardSync');
+            if (!sync) return;
+            sync.className = 'board-sync ' + state;
+            sync.textContent = message;
+        }
+
+        /* ============================
+           КОНТРОЛЬ ОБНОВЛЕНИЯ В 17:00
+           ============================ */
+        function todayStr() {
+            var d = new Date();
+            return d.getFullYear() + '-' +
+                   String(d.getMonth() + 1).padStart(2, '0') + '-' +
+                   String(d.getDate()).padStart(2, '0');
+        }
+
+        // Сравниваем календарные даты в Europe/Moscow (школа в Москве)
+        function isUpdatedToday(updated) {
+            if (!updated) return false;
+            var d = new Date(updated);
+            if (isNaN(d.getTime())) return false;
+            var fmt = function(x) {
+                return x.toLocaleDateString('ru-RU', { timeZone: 'Europe/Moscow' });
+            };
+            return fmt(d) === fmt(new Date());
+        }
+
+        // Находимся ли в окне «расписание составляется» (16:05–17:00)
+        function isComposingWindow() {
+            var now = new Date();
+            var start = new Date();
+            start.setHours(CHECK_START_HOUR, CHECK_START_MINUTE, 0, 0);
+            var deadline = new Date();
+            deadline.setHours(UPDATE_HOUR, UPDATE_MINUTE, 0, 0);
+            return now >= start && now < deadline;
+        }
+
+        // Вызывается при каждой успешной загрузке данных
+        function checkIfScheduleIsNew(updated) {
+            if (!updated) return;
+
+            // Метка изменилась — расписание реально обновилось
+            if (lastKnownUpdated !== null && updated !== lastKnownUpdated) {
+                updateConfirmed = true;
+                updateNotified = false;
+                showNotification('✅ Расписание обновлено!', 'success');
+                setBoardSync('online', 'Обновлено');
+            }
+
+            // Метка за сегодня — считаем, что обновление пришло
+            if (isUpdatedToday(updated)) {
+                updateConfirmed = true;
+            }
+
+            lastKnownUpdated = updated;
+        }
+
+        // Проверка после 17:00: обновилось ли расписание на сегодня
+        function checkUpdateDeadline() {
+            var now = new Date();
+            var deadline = new Date();
+            deadline.setHours(UPDATE_HOUR, UPDATE_MINUTE, 0, 0);
+
+            if (now >= deadline && !updateConfirmed && !updateNotified) {
+                updateNotified = true;
+                showNotification('⚠️ Расписание на сегодня ещё не обновилось. Проверьте позже.', 'warning');
+                setBoardSync('offline', 'Нет обновления');
+            }
+        }
+
+        // Планирование проверок: окно 16:05–17:00 + точный таймер на 17:00
+        function scheduleUpdateChecks() {
+            if (updateCheckTimer) { clearInterval(updateCheckTimer); updateCheckTimer = null; }
+            if (updateDeadlineTimer) { clearTimeout(updateDeadlineTimer); updateDeadlineTimer = null; }
+
+            var now = new Date();
+            var checkStart = new Date();
+            checkStart.setHours(CHECK_START_HOUR, CHECK_START_MINUTE, 0, 0);
+            var deadline = new Date();
+            deadline.setHours(UPDATE_HOUR, UPDATE_MINUTE, 0, 0);
+
+            // Если сейчас в окне 16:05–17:00 — раз в минуту проверяем файл
+            if (now >= checkStart && now < deadline) {
+                loadData();
+                updateCheckTimer = setInterval(function() {
+                    if (new Date() >= deadline) {
+                        clearInterval(updateCheckTimer);
+                        updateCheckTimer = null;
+                        checkUpdateDeadline();
+                        return;
+                    }
+                    loadData();
+                }, CHECK_INTERVAL_MS);
+            }
+
+            // Точный таймер на 17:00 — принудительная загрузка
+            var msUntilDeadline = deadline.getTime() - now.getTime();
+            if (msUntilDeadline > 0 && msUntilDeadline < 86400000) {
+                updateDeadlineTimer = setTimeout(function() {
+                    loadData();
+                    setTimeout(checkUpdateDeadline, 5000);
+                }, msUntilDeadline);
+            } else if (msUntilDeadline <= 0) {
+                // Уже после 17:00 — проверим через минуту
+                updateDeadlineTimer = setTimeout(function() {
+                    loadData();
+                    setTimeout(checkUpdateDeadline, 5000);
+                }, 60000);
+            }
+        }
+
+        // Текст статуса в шапке с учётом окна «составляется»
+        function getUpdateStatusText() {
+            if (isComposingWindow()) return '⏳ Расписание составляется…';
+            if (updateNotified) return '⚠️ Расписание ещё не обновилось';
+            return null;
+        }
+
+        /* ============================
            ЗАГРУЗКА ДАННЫХ
            ============================ */
         function loadData() {
@@ -968,7 +1138,11 @@
             if (statusEl) statusEl.textContent = 'Загружаем расписание…';
             setBoardSync('loading', 'Обновляем…');
 
-            var cacheBuster = Math.floor(Date.now() / 3600000);
+            // Кэш-бастер: в окне 16:05–17:00 обновляем раз в минуту, иначе раз в час
+            var cacheBuster = isComposingWindow()
+                ? Math.floor(Date.now() / 60000)
+                : Math.floor(Date.now() / 3600000);
+
             fetch('schedule.primary.json?t=' + cacheBuster)
                 .then(function(res) {
                     if (!res.ok) throw new Error('Код ' + res.status);
@@ -976,15 +1150,20 @@
                 })
                 .then(function(data) {
                     var updated = data.updated || data.last_update || (data.meta && data.meta.updated) || null;
+
+                    /* ===== Проверяем, новое ли расписание ===== */
+                    checkIfScheduleIsNew(updated);
+
                     if (updated) {
                         var d = new Date(updated);
                         var formatted = !isNaN(d.getTime())
                             ? d.toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })
                             : null;
-                        document.getElementById('scheduleUpdated').textContent = formatted ? '📅 ' + formatted : '📅 дата не указана';
+                        lastUpdatedFormatted = formatted ? '📅 ' + formatted : '📅 дата не указана';
                     } else {
-                        document.getElementById('scheduleUpdated').textContent = '📅 дата не указана';
+                        lastUpdatedFormatted = '📅 дата не указана';
                     }
+                    updateUpdatedLine();
 
                     var scheduleData = data.schedule
                         ? (data.schedule.primary || data.schedule)
@@ -1006,17 +1185,31 @@
 
                     if (statusEl) statusEl.textContent = 'Расписание обновлено.';
                     processLoadedData();
-                    setBoardSync('online', 'Актуально');
+                    if (!updateNotified) setBoardSync('online', 'Актуально');
                 })
                 .catch(function(err) {
                     console.warn('Ошибка загрузки:', err.message);
                     if (statusEl) statusEl.textContent = 'Не удалось обновить расписание.';
                     DAYS_LIST.forEach(function(d) { weekDays[d] = {}; });
-                    document.getElementById('scheduleUpdated').textContent = '📅 ошибка загрузки';
+                    lastUpdatedFormatted = '📅 ошибка загрузки';
+                    updateUpdatedLine();
                     setBoardSync('offline', 'Нет связи');
                     processLoadedData();
                 })
                 .finally(function() { dataRequestInFlight = false; });
+        }
+
+        // Обновляет вторую строку шапки: «составляется» или дата
+        function updateUpdatedLine() {
+            var el = document.getElementById('scheduleUpdated');
+            if (!el) return;
+            if (isComposingWindow()) {
+                el.textContent = '⏳ Расписание составляется…';
+                el.classList.add('composing');
+            } else {
+                el.textContent = lastUpdatedFormatted || '📅 загрузка…';
+                el.classList.remove('composing');
+            }
         }
 
         function processLoadedData() {
@@ -1165,19 +1358,14 @@
             lastStateKey = getStateKey();
         }
 
-        function setBoardSync(state, message) {
-            var sync = document.getElementById('boardSync');
-            if (!sync) return;
-            sync.className = 'board-sync ' + state;
-            sync.textContent = message;
-        }
-
         /* ============================
            ОБНОВЛЕНИЕ ПРОГРЕССА + ПЕРЕРИСОВКА
            ============================ */
         function tick() {
             var periodEl = document.getElementById('currentPeriod');
             if (periodEl) periodEl.textContent = getPeriodText();
+
+            updateUpdatedLine();
 
             if (!dataLoaded) return;
 
@@ -1208,7 +1396,6 @@
                 initClock('clockContainer');
             } else {
                 console.warn('oclock.js не загружен или initClock не найдена');
-                // fallback: простые часы
                 (function fallbackClock() {
                     var el = document.getElementById('clockContainer');
                     if (!el) return;
@@ -1243,12 +1430,19 @@
             setInterval(tick, 1000);
 
             loadData();
+            scheduleUpdateChecks();
             setInterval(loadData, DATA_REFRESH_INTERVAL_MS);
 
             document.addEventListener('visibilitychange', function() {
-                if (!document.hidden) loadData();
+                if (!document.hidden) {
+                    loadData();
+                    scheduleUpdateChecks();
+                }
             });
-            window.addEventListener('online', loadData);
+            window.addEventListener('online', function() {
+                loadData();
+                scheduleUpdateChecks();
+            });
 
             console.log('✅ Мобильное расписание v' + APP_VERSION);
         });
