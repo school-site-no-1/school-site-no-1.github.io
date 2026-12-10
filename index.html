@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru" data-version="v5.9.4">
+<html lang="ru" data-version="v5.9.6">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -751,7 +751,7 @@
         </main>
 
         <footer class="footer no-print">
-            <span class="version">v<span id="appVersion">5.9.4</span></span>
+            <span class="version">v<span id="appVersion">5.9.6</span></span>
             <div class="footer-status" aria-label="Состояние расписания">
                 <span class="board-sync loading" id="boardSync" aria-live="off">Подключение…</span>
             </div>
@@ -774,7 +774,7 @@
     <noscript><div><img src="https://mc.yandex.ru/watch/110291320" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 
     <script>
-        const APP_VERSION = '5.9.4';
+        const APP_VERSION = '5.9.6';
         const LESSON_TIMES = [
             { num: 1, start: "08:30", end: "09:10" },
             { num: 2, start: "09:20", end: "10:00" },
@@ -1132,7 +1132,6 @@
                     lastUpdatedFormatted = '📅 ошибка загрузки';
                     updateUpdatedLine();
                     setBoardSync('offline', 'Нет связи');
-                    // Всплывающее уведомление при ошибке убрано
                     if (!dataLoaded) renderTiles();
                 })
                 .finally(function() { dataRequestInFlight = false; });
@@ -1241,7 +1240,22 @@
             classes.forEach(function(cls) {
                 const lessons = dd[cls] || [];
                 html += '<div class="tiles-class-header"><span>' + escapeHTML(cls) + '</span><span class="class-day">' + escapeHTML(target.full) + '</span></div>';
-                for (let i = 0; i < MAX_LESSONS; i++) {
+
+                // 1. Находим индекс последнего реального урока
+                let lastLessonIndex = -1;
+                for (let i = MAX_LESSONS - 1; i >= 0; i--) {
+                    const l = lessons[i];
+                    if (l && !isEmptyLesson(Array.isArray(l) ? l[0] : (l.subject || l[0]))) {
+                        lastLessonIndex = i;
+                        break;
+                    }
+                }
+
+                // 2. Рендерим только до последнего урока (если уроков нет вообще, выводим одну пустую строку)
+                let limit = Math.max(0, lastLessonIndex + 1);
+                if (lastLessonIndex === -1) limit = 1;
+
+                for (let i = 0; i < limit; i++) {
                     const ln = i + 1, l = lessons[i] || ['', ''];
                     const sub = Array.isArray(l) ? l[0] : (l.subject || l[0] || '');
                     const cab = Array.isArray(l) ? l[1] : (l.room || l[1] || '');
