@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru" data-version="v6.0.4">
+<html lang="ru" data-version="v6.0.6">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -494,7 +494,7 @@
         }
 
         /* =====================================================
-           ПЛАШКИ: СОСТАВЛЯЕТСЯ / НЕ ОБНОВИЛОСЬ / ОШИБКА / ВОСКРЕСЕНЬЕ
+           ПЛАШКИ: НЕ ОБНОВИЛОСЬ / ОШИБКА / ОЖИДАНИЕ
            ===================================================== */
         .update-overlay {
             display: flex;
@@ -537,35 +537,6 @@
         }
 
         .update-overlay .update-subtitle strong { color: var(--primary); }
-
-        .update-overlay .update-progress {
-            width: 100%;
-            max-width: 300px;
-            height: 8px;
-            background: #d4e9ff;
-            border-radius: 999px;
-            overflow: hidden;
-            margin-top: 4px;
-        }
-
-        .update-overlay .update-progress-fill {
-            height: 100%;
-            width: 0%;
-            background: linear-gradient(90deg, var(--ice-1), var(--ice-2));
-            border-radius: 999px;
-            transition: width 1s linear;
-        }
-
-        .update-overlay .update-eta {
-            font-size: 0.8rem;
-            font-weight: 700;
-            color: var(--accent);
-            font-variant-numeric: tabular-nums;
-            background: #e6f2ff;
-            border: 1px solid var(--ice-2);
-            border-radius: 999px;
-            padding: 4px 14px;
-        }
 
         .update-overlay .update-dots {
             display: inline-flex;
@@ -816,7 +787,7 @@
         </main>
 
         <footer class="footer no-print">
-            <span class="version">v<span id="appVersion">6.0.4</span></span>
+            <span class="version">v<span id="appVersion">6.0.6</span></span>
             <div class="footer-status" aria-label="Состояние расписания">
                 <span class="board-sync loading" id="boardSync" aria-live="off">Подключение…</span>
             </div>
@@ -839,7 +810,7 @@
     <noscript><div><img src="https://mc.yandex.ru/watch/110291320" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 
     <script>
-        const APP_VERSION = '6.0.4';
+        const APP_VERSION = '6.0.6';
         const LESSON_TIMES = [
             { num: 1, start: "08:30", end: "09:10" },
             { num: 2, start: "09:20", end: "10:00" },
@@ -870,7 +841,7 @@
         const UPDATE_HOUR = 17;
         const UPDATE_MINUTE = 0;
         const CHECK_START_HOUR = 16;
-        const CHECK_START_MINUTE = 5;
+        const CHECK_START_MINUTE = 0;
         const CHECK_INTERVAL_MS = 60000;
         const SUNDAY_ACTIVE_HOUR = 16; // после 16:00 в воскресенье показываем расписание на понедельник
 
@@ -968,14 +939,31 @@
             return { type: 'unknown' };
         }
 
-        function isSundayBefore16() {
+        // Заглушка «понедельник после 16:00»: суббота с 16:00 до воскресенья 16:00
+        function isWeekendWaitWindow() {
             const n = new Date();
-            return n.getDay() === 0 && n.getHours() < SUNDAY_ACTIVE_HOUR;
+            const dow = n.getDay();
+            const t = n.getHours() * 60 + n.getMinutes();
+            const start = SUNDAY_ACTIVE_HOUR * 60; // 16:00
+            if (dow === 6) return t >= start;            // суббота с 16:00
+            if (dow === 0) return t < start;             // воскресенье до 16:00
+            return false;
         }
 
         function isSundayAfter16() {
             const n = new Date();
             return n.getDay() === 0 && n.getHours() >= SUNDAY_ACTIVE_HOUR;
+        }
+
+        // Заглушка «до 17:00»: будни (ПН–ПТ) с 16:00 до 17:00
+        function isWeekdayWaitWindow() {
+            const n = new Date();
+            const dow = n.getDay();
+            if (dow < 1 || dow > 5) return false;
+            const t = n.getHours() * 60 + n.getMinutes();
+            const start = CHECK_START_HOUR * 60 + CHECK_START_MINUTE; // 16:00
+            const end = UPDATE_HOUR * 60 + UPDATE_MINUTE;             // 17:00
+            return t >= start && t < end;
         }
 
         function getTargetDay() {
@@ -985,6 +973,9 @@
 
             if (dow === 0) {
                 // Воскресенье: показываем понедельник (после 16:00 — как актуальное).
+                target = 1;
+            } else if (dow === 6 && isWeekendWaitWindow()) {
+                // Суббота после 16:00: ждём расписание на понедельник.
                 target = 1;
             } else if (t >= lastEnd) {
                 target = dow + 1;
@@ -1022,16 +1013,6 @@
             return hash.toString();
         }
 
-        function isComposingWindow() {
-            const n = new Date(), s = new Date(), d = new Date();
-            // В воскресенье окно "составляется" не показываем:
-            // до 16:00 действует отдельная заглушка sunday_wait, после 16:00 — расписание.
-            if (n.getDay() === 0) return false;
-            s.setHours(CHECK_START_HOUR, CHECK_START_MINUTE, 0, 0);
-            d.setHours(UPDATE_HOUR, UPDATE_MINUTE, 0, 0);
-            return n >= s && n < d;
-        }
-
         function isUpdatedToday(u) {
             if (!u) return false;
             const d = new Date(u); if (isNaN(d.getTime())) return false;
@@ -1062,9 +1043,9 @@
         }
 
         function checkUpdateDeadline() {
-            // В воскресенье дедлайн обновления не проверяем:
-            // расписание на понедельник не обязано «обновиться сегодня».
-            if (new Date().getDay() === 0) return;
+            // В выходные дедлайн обновления не проверяем.
+            const dow = new Date().getDay();
+            if (dow === 0 || dow === 6) return;
 
             const now = new Date();
             const d = new Date();
@@ -1090,8 +1071,9 @@
             if (afterUpdateTimer) { clearTimeout(afterUpdateTimer); afterUpdateTimer = null; }
             afterUpdateIndex = 0;
 
-            // В воскресенье никаких проверок обновления не запускаем.
-            if (new Date().getDay() === 0) return;
+            // В выходные проверки обновления не запускаем.
+            const dow = new Date().getDay();
+            if (dow === 0 || dow === 6) return;
 
             const n = new Date(), s = new Date(), d = new Date();
             s.setHours(CHECK_START_HOUR, CHECK_START_MINUTE, 0, 0);
@@ -1149,8 +1131,8 @@
 
         function getUpdateStatusText() {
             if (hasLoadError && !dataLoaded) return '⚠️ Ошибка загрузки расписания';
-            if (isSundayBefore16()) return '⏳ Расписание на понедельник после 16:00';
-            if (isComposingWindow()) return '⏳ Расписание составляется…';
+            if (isWeekendWaitWindow()) return '⏳ Расписание на понедельник после 16:00';
+            if (isWeekdayWaitWindow()) return '⏳ Расписание на завтра после 17:00';
             if (updateNotified) return '⚠️ Расписание ещё не обновилось';
             return null;
         }
@@ -1180,7 +1162,7 @@
         function updateUpdatedLine() {
             const el = document.getElementById('scheduleUpdated');
             if (!el) return;
-            if (isComposingWindow() || isSundayBefore16()) { el.textContent = ''; el.classList.remove('composing'); }
+            if (isWeekendWaitWindow() || isWeekdayWaitWindow()) { el.textContent = ''; el.classList.remove('composing'); }
             else { el.textContent = lastUpdatedFormatted || '📅 загрузка…'; el.classList.remove('composing'); }
         }
 
@@ -1191,7 +1173,7 @@
             hasLoadError = false;
             setBoardSync('loading', 'Обновляем…');
 
-            const cb = (isComposingWindow() || isSundayBefore16()) ? Math.floor(Date.now() / 60000) : Math.floor(Date.now() / 3600000);
+            const cb = (isWeekendWaitWindow() || isWeekdayWaitWindow()) ? Math.floor(Date.now() / 60000) : Math.floor(Date.now() / 3600000);
 
             fetch('schedule.primary.json?t=' + cb, { cache: 'no-store' })
                 .then(function(r) { if (!r.ok) throw new Error('Код ' + r.status); return r.json(); })
@@ -1254,44 +1236,35 @@
             const sel = document.getElementById('mobileClassFilter');
             let overlayState = 'N';
             if (hasLoadError && !dataLoaded) overlayState = 'E';
-            else if (isSundayBefore16()) overlayState = 'S';
-            else if (isComposingWindow()) overlayState = 'C';
+            else if (isWeekendWaitWindow()) overlayState = 'S';
+            else if (isWeekdayWaitWindow()) overlayState = 'V';
             else if (updateNotified) overlayState = 'W';
             return target.key + '|' + info.type + '|' + active + '|' + breakKey + '|' + (sel ? sel.value : 'all') + '|' + overlayState;
         }
 
         function getUpdateOverlayState() {
             if (hasLoadError && !dataLoaded) return 'error';
-            if (isSundayBefore16()) return 'sunday_wait';
-            if (isComposingWindow()) return 'composing';
+            if (isWeekendWaitWindow()) return 'weekend_wait';
+            if (isWeekdayWaitWindow()) return 'weekday_wait';
             if (updateNotified) return 'warning';
             return null;
         }
 
         function buildUpdateOverlayHTML(state) {
-            const now = new Date(), d = new Date();
-            d.setHours(UPDATE_HOUR, UPDATE_MINUTE, 0, 0);
-
-            if (state === 'sunday_wait') {
+            if (state === 'weekend_wait') {
                 return '<div class="update-overlay">' +
                     '<div class="update-emoji">📅</div>' +
                     '<div class="update-title">Расписание на понедельник</div>' +
-                    '<div class="update-subtitle">Появится сегодня после <strong>16:00</strong>.</div>' +
+                    '<div class="update-subtitle">Появится в воскресенье после <strong>16:00</strong>.</div>' +
                     '<div class="update-dots"><span></span><span></span><span></span></div>' +
                 '</div>';
             }
 
-            if (state === 'composing') {
-                const s = new Date(); s.setHours(CHECK_START_HOUR, CHECK_START_MINUTE, 0, 0);
-                const total = d.getTime() - s.getTime(), el = now.getTime() - s.getTime();
-                const pct = Math.max(0, Math.min(100, (el / total) * 100));
-                const left = Math.max(0, Math.ceil((d.getTime() - now.getTime()) / 60000));
+            if (state === 'weekday_wait') {
                 return '<div class="update-overlay">' +
-                    '<div class="update-emoji">📝</div>' +
-                    '<div class="update-title">Расписание составляется…</div>' +
-                    '<div class="update-subtitle">Учителя вносят изменения. Обычно готово к <strong>17:00</strong>.</div>' +
-                    '<div class="update-progress"><div class="update-progress-fill" style="width:' + pct.toFixed(1) + '%"></div></div>' +
-                    '<div class="update-eta">Осталось ~ ' + left + ' мин</div>' +
+                    '<div class="update-emoji">📅</div>' +
+                    '<div class="update-title">Расписание на завтра</div>' +
+                    '<div class="update-subtitle">Появится сегодня после <strong>17:00</strong>.</div>' +
                     '<div class="update-dots"><span></span><span></span><span></span></div>' +
                 '</div>';
             }
@@ -1408,7 +1381,6 @@
             if (txt) return txt;
             const info = getCurrentPeriodInfo();
             if (info.type === 'sunday') {
-                // В воскресенье после 16:00 показываем расписание понедельника как актуальное
                 return isSundayAfter16() ? '📅 Расписание на понедельник' : '⏳ Расписание на понедельник после 16:00';
             }
             if (info.type === 'lesson') return '📖 ' + info.num + '-й урок · ' + info.start + '–' + info.end;
