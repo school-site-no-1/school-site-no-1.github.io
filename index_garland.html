@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ru" data-version="v6.0.7-winter">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Расписание 5-11</title>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#1e3a5f">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
+    
+    <!-- Скрипт снега (локальный файл) -->
+    <script src="Snow.min.js"></script> 
+    <link rel="stylesheet" href="snow.min.css">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #1e3a5f;
+            --primary-light: #2c5282;
+            --accent: #4299e1;
+            --accent-soft: #e6f2ff;
+            --success: #2f855a;
+            --danger: #c53030;
+            --warning: #c05621;
+            --border: #cbd5e0;
+            --bg: #f0f7ff;
+            --card: #ffffff;
+            --text: #1a202c;
+            --text-soft: #4a5568;
+            --tap: 44px;
+            --snow-1: #f7fbff;
+            --snow-2: #e8f3ff;
+            --ice-1: #4299e1;
+            --ice-2: #63b3ed;
+        }
+
+        html { -webkit-text-size-adjust: 100%; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(180deg, var(--snow-1) 0%, var(--snow-2) 100%);
+            background-attachment: fixed;
+            color: var(--text);
+            line-height: 1.5;
+            padding: 10px 10px 20px;
+            padding-left: max(10px, env(safe-area-inset-left));
+            padding-right: max(10px, env(safe-area-inset-right));
+            padding-bottom: max(20px, env(safe-area-inset-bottom));
+            min-height: 100dvh;
+        }
+
+        .container { max-width: 720px; margin: 0 auto; }
+
+        /* ============================
+           ШАПКА
+           ============================ */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 8px 10px;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #ffffff 0%, #f0f8ff 100%);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(30, 58, 95, 0.08), 0 1px 2px rgba(30, 58, 95, 0.04);
+            flex-wrap: wrap;
+        }
+
+        .header-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 auto; }
+        .header-info .line1 { font-size: 0.85rem; font-weight: 700; color: var(--primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .header-info .line2 { font-size: 0.72rem; font-weight: 600; color: var(--text-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        .header-clock { flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 1px; min-width: 90px; }
+        .header-clock .digital-time { font-size: 1.15rem; font-weight: 700; color: var(--primary); font-variant-numeric: tabular-nums; line-height: 1.15; white-space: nowrap; text-shadow: 0 1px 2px rgba(30, 58, 95, 0.1); }
+        .header-clock .digital-time .seconds { font-size: 0.75rem; font-weight: 600; color: var(--accent); margin-left: 1px; }
+        .header-clock .day { font-size: 0.7rem; font-weight: 700; color: var(--text-soft); text-transform: capitalize; letter-spacing: 0.02em; white-space: nowrap; }
+
+        .header-actions { display: flex; gap: 6px; width: 100%; order: 3; flex-wrap: wrap; }
+        .header-btn { display: inline-flex; align-items: center; gap: 4px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px; background: linear-gradient(180deg, #e6f2ff 0%, #d4e9ff 100%); color: var(--primary); font-size: 0.75rem; font-weight: 700; line-height: 1.2; text-decoration: none; white-space: nowrap; transition: background 0.15s, color 0.15s, border-color 0.15s; min-height: 34px; flex: 1 1 auto; justify-content: center; box-shadow: 0 1px 2px rgba(66, 153, 225, 0.1); }
+        .header-btn:hover, .header-btn:focus-visible { background: var(--accent); border-color: var(--accent); color: #fff; outline: none; box-shadow: 0 2px 6px rgba(66, 153, 225, 0.4); }
+        .header-btn .icon { font-size: 0.9rem; line-height: 1; }
+
+        .filter-bar { display: flex; align-items: center; gap: 8px; padding: 8px 10px; margin-bottom: 10px; background: linear-gradient(135deg, #ffffff 0%, #f0f8ff 100%); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 2px 6px rgba(30, 58, 95, 0.06); }
+        .filter-bar label { font-size: 0.8rem; font-weight: 600; color: var(--text-soft); flex-shrink: 0; }
+        .filter-bar select { flex: 1 1 auto; min-width: 0; min-height: 36px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px; background: #fff; color: var(--text); font: inherit; font-size: 0.85rem; cursor: pointer; }
+        .filter-bar select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.2); }
+
+        .tiles-view { display: flex; flex-direction: column; gap: 6px; position: relative; min-height: 300px; }
+
+        .tiles-class-header { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: linear-gradient(135deg, #1e3a5f 0%, #2c5282 40%, #4299e1 100%); color: #fff; font-weight: 700; font-size: 0.9rem; border-radius: 10px; margin-top: 8px; box-shadow: 0 3px 10px rgba(30, 58, 95, 0.25), inset 0 1px 0 rgba(255,255,255,0.15); position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,0.15); }
+        .tiles-class-header:first-child { margin-top: 0; }
+        .tiles-class-header::before, .tiles-class-header::after { content: '❄'; position: absolute; color: rgba(255, 255, 255, 0.25); font-size: 1.2rem; pointer-events: none; text-shadow: 0 0 6px rgba(255, 255, 255, 0.5); }
+        .tiles-class-header::before { top: -6px; left: 6px; transform: rotate(-15deg); opacity: 0.5; }
+        .tiles-class-header::after { bottom: -8px; right: 8px; transform: rotate(20deg); font-size: 1.4rem; opacity: 0.35; }
+        .tiles-class-header .snow-inner { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: rgba(255, 255, 255, 0.08); font-size: 2.2rem; pointer-events: none; line-height: 1; }
+        .tiles-class-header .class-name { position: relative; z-index: 2; display: flex; align-items: center; gap: 6px; text-shadow: 0 1px 3px rgba(0,0,0,0.3); }
+        .tiles-class-header .class-day { position: relative; z-index: 2; font-size: 0.7rem; font-weight: 600; color: rgba(255,255,255,0.85); text-transform: uppercase; letter-spacing: 0.05em; text-shadow: 0 1px 2px rgba(0,0,0,0.3); }
+
+        .tiles-row { display: flex; gap: 6px; align-items: stretch; }
+        .tile-number { flex: 0 0 36px; min-width: 36px; max-width: 36px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; color: var(--primary); background: linear-gradient(180deg, #e6f2ff 0%, #d4e9ff 100%); border: 1px solid var(--border); border-radius: 8px; min-height: var(--tap); }
+        .tile-subject { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: center; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); border-left: 4px solid var(--subject-color, var(--accent)); background: linear-gradient(135deg, #ffffff 0%, #f7fbff 100%); text-align: left; overflow: hidden; line-height: 1.3; min-height: var(--tap); box-shadow: 0 1px 3px rgba(30, 58, 95, 0.06); position: relative; }
+        .tile-subject .subject-line { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; width: 100%; }
+        .tile-subject .subject-name { font-weight: 600; font-size: 0.9rem; color: var(--text); text-align: left; line-height: 1.3; word-wrap: break-word; word-break: break-word; flex: 1 1 auto; min-width: 0; }
+        .tile-subject .lesson-meta { font-weight: 700; font-size: 0.66rem; color: var(--text-soft); white-space: nowrap; font-variant-numeric: tabular-nums; flex-shrink: 0; text-transform: uppercase; letter-spacing: 0.04em; }
+        .tile-subject .subject-room { font-weight: 600; font-size: 0.72rem; color: var(--text-soft); margin-top: 2px; white-space: nowrap; }
+        .tile-subject .lesson-progress-bar { position: absolute; bottom: 0; left: 0; height: 3px; background: linear-gradient(90deg, var(--ice-1), var(--ice-2)); width: 0%; transition: width 0.5s linear, background 0.3s; border-radius: 0 0 0 8px; }
+        .tiles-row.current-lesson-row .tile-number { background: linear-gradient(180deg, var(--ice-1) 0%, var(--ice-2) 100%); border-color: var(--ice-1); color: #fff; box-shadow: 0 2px 6px rgba(66, 153, 225, 0.3); }
+        .tile-subject.active-lesson { background: linear-gradient(135deg, #ffffff 0%, #e6f2ff 100%); border-color: var(--ice-1); box-shadow: 0 2px 8px rgba(66, 153, 225, 0.2); }
+        .tile-subject.active-lesson .lesson-progress-bar { background: linear-gradient(90deg, var(--ice-1), var(--ice-2)); }
+        .tile-subject.empty-tile { background: linear-gradient(135deg, #f7fbff 0%, #f0f7ff 100%); border: 1px dashed var(--border); border-left: 1px dashed var(--border); box-shadow: none; }
+        .tile-subject.empty-tile .subject-name { color: #a0aec0; font-style: italic; font-weight: 500; }
+        .tile-subject.empty-tile .lesson-meta { color: #a0aec0; }
+
+        .tiles-break-row { position: relative; height: 24px; border-radius: 6px; margin: 2px 0; background: #e6f2ff; overflow: hidden; display: none; align-items: center; }
+        .tiles-break-row.current-break-row { display: flex; }
+        .tiles-break-row .break-progress { position: absolute; top: 0; left: 0; height: 100%; background: linear-gradient(90deg, var(--ice-1), var(--ice-2)); width: 0%; transition: width 0.5s linear; z-index: 0; }
+        .break-content { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 0 8px; font-size: 0.66rem; font-weight: 700; color: var(--primary); white-space: nowrap; gap: 6px; }
+        .break-content .break-time { font-variant-numeric: tabular-nums; }
+        .break-content .break-right { display: flex; align-items: center; gap: 8px; }
+        .break-content .break-duration { color: var(--text-soft); }
+        .break-content .break-status { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.04em; animation: pulse-break 1.4s ease-in-out infinite; }
+        @keyframes pulse-break { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+
+        /* =====================================================
+           ТЕМНАЯ ПЛАШКА + ГИРЛЯНДА + ЛОКАЛЬНЫЙ СНЕГ
+           ===================================================== */
+        .update-overlay {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #1e3a5f 0%, #2c5282 100%);
+            border: 1px solid #4a5568;
+            border-radius: 14px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(30, 58, 95, 0.3);
+            margin-top: 4px;
+            position: relative;
+            overflow: hidden; /* Важно: обрезает снег по границам плашки */
+            color: #fff;
+            padding-top: 110px;
+            min-height: 300px; /* Чтобы было место для сугробов */
+        }
+
+        /* Контейнер для локального снега внутри плашки */
+        .overlay-snow-container {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        /* Переопределение позиций снега для работы ВНУТРИ плашки */
+        .update-overlay .snowflakes-box,
+        .update-overlay .snowball-box {
+            position: absolute !important; /* Было fixed */
+            top: 0 !important;
+            left: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            max-height: none !important;
+        }
+        
+        .update-overlay .snowflakes-box { z-index: 1 !important; }
+        .update-overlay .snowball-box { z-index: 2 !important; bottom: 0; top: auto !important; }
+
+        /* Контент плашки поверх снега */
+        .update-overlay > *:not(.overlay-snow-container):not(.b-head-decor) {
+            position: relative;
+            z-index: 10;
+        }
+
+        .update-overlay .update-title { font-size: 1.2rem; font-weight: 800; color: #fff; letter-spacing: 0.01em; }
+        .update-overlay .update-subtitle { font-size: 0.88rem; color: #e2e8f0; max-width: 340px; line-height: 1.5; }
+        .update-overlay .update-subtitle strong { color: #63b3ed; }
+        .update-overlay .update-dots span { width: 8px; height: 8px; border-radius: 50%; background: #63b3ed; animation: bounceDot 1.2s infinite ease-in-out; }
+        @keyframes bounceDot { 0%, 80%, 100% { transform: scale(0.7); opacity: 0.5; } 40% { transform: scale(1.1); opacity: 1; } }
+
+        .update-retry-btn { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 8px 18px; border: none; border-radius: 8px; background: linear-gradient(180deg, var(--accent) 0%, var(--ice-1) 100%); color: #fff; font-family: inherit; font-size: 0.85rem; font-weight: 700; cursor: pointer; transition: background 0.2s, box-shadow 0.2s; box-shadow: 0 2px 5px rgba(66, 153, 225, 0.3); }
+        .update-overlay.is-error { background: linear-gradient(135deg, #742a2a 0%, #9b2c2c 100%); border-color: #fc8181; }
+
+        /* --- ГИРЛЯНДА --- */
+        .update-overlay .b-head-decor{ position:absolute; z-index:20; top:0; left:0; display:block; height:112px; width:100%; overflow:hidden; pointer-events:none; background:url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiFEGFiCcIQ_PuCNGS1dXch6BHn_kN3CFVX5Cb_oA38_Ty7J1p-dl9BDNEyRSRsTdFBA5aE8VB_XiQX1YpksBBz4TFcVgthuRzDqKOeHRsFe2aWVnOML_thXb5ww678n-YWM_1h6TT0Y1c/s1600/el.png) repeat-x 0 0 }
+        .update-overlay .b-head-decor__inner{position:absolute;top:0;left:0;height:115px;display:block;width:373px}
+        .update-overlay .b-head-decor__inner_n2{left:373px} .update-overlay .b-head-decor__inner_n3{left:746px} .update-overlay .b-head-decor__inner_n4{left:1119px} .update-overlay .b-head-decor__inner_n5{left:1492px} .update-overlay .b-head-decor__inner_n6{left:1865px} .update-overlay .b-head-decor__inner_n7{left:2238px}
+        .update-overlay .b-ball{position:absolute; pointer-events:auto; cursor:pointer}
+        .update-overlay .b-ball_n1{top:0;left:3px;width:59px;height:83px} .update-overlay .b-ball_n2{top:-19px;left:51px;width:55px;height:70px} .update-overlay .b-ball_n3{top:9px;left:88px;width:49px;height:67px} .update-overlay .b-ball_n4{top:0;left:133px;width:57px;height:102px} .update-overlay .b-ball_n5{top:0;left:166px;width:49px;height:57px} .update-overlay .b-ball_n6{top:6px;left:200px;width:54px;height:70px} .update-overlay .b-ball_n7{top:0;left:240px;width:56px;height:67px} .update-overlay .b-ball_n8{top:0;left:283px;width:54px;height:53px} .update-overlay .b-ball_n9{top:10px;left:321px;width:49px;height:66px}
+        .update-overlay .b-ball_n1 .b-ball__i{background:url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhTmUsW6BfmmUax85jtZmcT9qXcisfiT1SjFvjGa0PGPC4O_IIlbKfZbO1DbqeyNyA1nabWKWRQf7BzkrAUj42zSUpZZkbnme7cP9eQ1LXBz5nRve6DpG8Kp56GES-fJyMXi7nbMj44Df8/s1600/b-ball_n1.png) no-repeat}
+        .update-overlay .b-ball_n2 .b-ball__i{background:url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjZctwijwH3KhK2M6VuTFHU3byRtWBp0O2P7zTM68723Mz0x1m8j26Wwx6KaznDIUQivTZKQiDlvcs4aGTlIma_Iha3OOtmkBRYMiyVKNPqxzG7N8Wf2fnbhnuC_rhUdCvtZ1TwywvgIsQ/s1600/b-ball_n2.png) no-repeat}
+        .update-overlay .b-ball_n3 .b-ball__i{background:url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjWUmrMLbg5omUbl80qA6_umLVXrO8eNYu_pJWwNscuNqNEBqkaGOIRBTgtPsxW7Z87PKkY4fFtt7RxM4oSwKPRQp5nw3tsOV8CC3zX7oChvx68urcgOyWgTjHYYKRWI8ToWTNKtJFhqik/s1600/b-ball_n3.png) no-repeat}
+        .update-overlay .b-ball_n4 .b-ball__i{background:url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiR8mMbj7JhyphenhyphenkL1feG-2puimJK9sdvxR4LynTZlJPwcRSb7ypcJrgsexPI_VjG5HMyGxhwEqmnUz-oQlwQaMLdP57SGipEV-InUKWufl_uEmFdcjFs5dywjiB36OQ8eJmJMNbcVswMbhgg/s1600/b-ball_n4.png) no-repeat}
+        .update-overlay .b-ball_n5 .b-ball__i{background:url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiHc7XSBWaNyyXxVhzE28JcD5VXENCkReokMFeh5npoMglyuF3ORTlgc9tjFNeoCiK_XxFm7FBu7TrA0vcVpistbrMnHSKaxxBdFWR9e8XnNC2R2j6e6hIu_b8UwW7-8UUYuVuoqHAoHl8/s1600/b-ball_n5.png) no-repeat}
+        .update-overlay .b-ball_n6 .b-ball__i{background:url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgTJGQ3HfBP28PUgffttDNRDp4r0BUuHpDGWEAv1P3-EKHypjvgYeGJeuGAsHhbt82fVUtHlwRDbVH0nh2msjwVoTcRNnRNAzHa2oxoWvAGXh69E6UIkqAd1IffiF3xUbdWpZW33ke0hPE/s1600/b-ball_n6.png) no-repeat}
+        .update-overlay .b-ball_n7 .b-ball__i{background:url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjWDGD0YuCE2hRzEGEOh7UNuhH2wDSyeXh8PCRtdTFmDAnzqvPCpqJJ9Qx-Wxd1KpaD5ftgxksmcEvlelvkAtMkyM2mRjNVEXaVCnzwIdNnCIdWAtdj7vXtZ5anTQ-d9s-qkLbZA1Ncw6g/s1600/b-ball_n7.png) no-repeat}
+        .update-overlay .b-ball_n8 .b-ball__i{background:url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgGJfib66X4QE4FhyphenhyphenV-vRLjO11uwBC6ZOalP6yevtHK9LLjYSc7sckq3KAfLfuN7TZpx6ckbwTNkcqEW31mL4913wdDR7_zzduL_k-oEbLbmeTzup4efD7tElgiafQ-SfgDhGR0v_6qps8/s1600/b-ball_n8.png) no-repeat}
+        .update-overlay .b-ball_n9 .b-ball__i{background:url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhaGbtUHCIEU74M_rmgGnmNMtAY25CBsThRVK6eLgIqa2Ovzi9oUiNyr0nuY5g8wB2_T05ucSvfpSTRQ9sem70MLAsKXZy5vjlxyVAD9CPKGi21kIUUi6c6QEBTmoHhc0uVgumCnXl1V2o/s1600/b-ball_n9.png) no-repeat}
+        .update-overlay .b-ball__i{ position:absolute; width:100%; height:100%; -webkit-transform-origin:50% 0; -moz-transform-origin:50% 0; -o-transform-origin:50% 0; transform-origin:50% 0; -webkit-transition:all .3s ease-in-out; -moz-transition:all .3s ease-in-out; -o-transition:all .3s ease-in-out; transition:all .3s ease-in-out; pointer-events:none }
+        .update-overlay .b-ball_bounce .b-ball__right{position:absolute;top:0;right:0;left:50%;bottom:0;z-index:9}
+        .update-overlay .b-ball_bounce:hover .b-ball__right{display:none}
+        .update-overlay .b-ball_bounce .b-ball__right:hover{left:0;display:block!important}
+        .update-overlay .b-ball.is-swinging > .b-ball__i { animation: garland-swing .85s ease-in-out; }
+        @keyframes garland-swing { 0%, 100% { transform:rotate(0deg); } 20% { transform:rotate(-9deg); } 45% { transform:rotate(7deg); } 70% { transform:rotate(-4deg); } }
+
+        /* Футер и прочее */
+        .footer { margin-top: 14px; padding: 8px 4px 0; border-top: 1px solid var(--border); color: var(--text-soft); text-align: center; font-size: 0.72rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+        .footer .version { font-weight: 700; color: var(--primary); }
+        .board-sync { display: inline-flex; align-items: center; gap: 5px; color: var(--primary); background: var(--accent-soft); border: 1px solid var(--border); border-radius: 999px; padding: 2px 9px; font-size: 0.7rem; font-weight: 700; line-height: 1.25; }
+        .board-sync::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+        .board-sync.loading { color: var(--warning); background: #fffaf0; border-color: #fbd38d; }
+        .board-sync.offline { color: var(--danger); background: #fff5f5; border-color: #feb2b2; }
+        .board-sync.online { color: var(--success); background: #f0fff4; border-color: #9ae6b4; }
+
+        .notification { position: fixed; top: 12px; left: 12px; right: 12px; padding: 12px 16px; background: #fff; border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 3px 15px rgba(0,0,0,0.12); transform: translateY(-160%); transition: transform 0.3s; z-index: 3000; color: var(--text); max-width: 400px; margin: 0 auto; }
+        .notification.show { transform: translateY(0); }
+        .notification.success { border-left: 4px solid var(--success); }
+        .notification.error { border-left: 4px solid var(--danger); }
+        .notification.info { border-left: 4px solid var(--accent); }
+        .notification.warning { border-left: 4px solid var(--warning); }
+
+        #pwaNotification { display: none; background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 10px; padding: 8px 14px; margin-bottom: 10px; text-align: center; }
+        #pwaNotification p { margin: 0; color: var(--primary); font-size: 0.82rem; }
+        #pwaNotification .small { font-size: 0.72rem; }
+
+        .visually-hidden { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; border: 0 !important; }
+        .skip-link { position: fixed; z-index: 1000; top: 8px; left: 8px; padding: 10px 14px; background: var(--primary); color: #fff; border-radius: 6px; text-decoration: none; font-weight: 700; transform: translateY(-160%); transition: transform 0.2s ease; }
+        .skip-link:focus { transform: translateY(0); outline: 3px solid var(--accent); outline-offset: 2px; }
+
+        @media (max-width: 380px) {
+            .header-info .line1 { font-size: 0.78rem; } .header-info .line2 { font-size: 0.66rem; }
+            .header-clock .digital-time { font-size: 1.05rem; } .header-clock .digital-time .seconds { font-size: 0.65rem; } .header-clock .day { font-size: 0.65rem; }
+            .header-btn { font-size: 0.7rem; padding: 5px 8px; } .header-btn .label { display: none; }
+            .tile-subject .subject-name { font-size: 0.84rem; } .tile-subject .lesson-meta { font-size: 0.6rem; }
+            .break-content { font-size: 0.6rem; } .break-content .break-duration { display: none; }
+            .update-overlay { padding: 28px 14px; gap: 12px; padding-top: 110px; }
+            .update-overlay .update-title { font-size: 1.05rem; } .update-overlay .update-subtitle { font-size: 0.8rem; }
+        }
+
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white !important; padding: 0 !important; }
+            .update-overlay { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <a class="skip-link" href="#mainContent">Перейти к расписанию</a>
+
+    <div class="container">
+        <header class="header no-print">
+            <h1 class="visually-hidden">Расписание уроков для 5–11 классов</h1>
+            <div class="header-info">
+                <span class="line1" id="currentPeriod">Загрузка…</span>
+                <span class="line2" id="scheduleUpdated">📅 загрузка…</span>
+            </div>
+            <div class="header-clock" id="clockContainer"></div>
+            <div class="header-actions">
+                <a class="header-btn" href="https://school-site-no-1.github.io/school-menu/viewer.html" target="_blank" rel="noopener noreferrer" aria-label="Открыть школьное меню в новой вкладке">
+                    <span class="icon" aria-hidden="true">🍽</span><span class="label">Меню</span>
+                </a>
+                <a class="header-btn" href="https://school-site-no-1.github.io/live-quiz/live-quiz.html" target="_blank" rel="noopener noreferrer" aria-label="Открыть Остановись на минутку в новой вкладке">
+                    <span class="icon" aria-hidden="true">⏸</span><span class="label">Пауза</span>
+                </a>
+            </div>
+        </header>
+
+        <div id="pwaNotification">
+            <p>📱 <strong>Установите приложение</strong><br><span class="small">Нажмите "Добавить на главный экран" в браузере</span></p>
+        </div>
+
+        <main id="mainContent" tabindex="-1">
+            <p id="scheduleStatus" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true">Загружаем расписание…</p>
+            <div class="filter-bar no-print" role="group" aria-labelledby="mobileFilterLabel">
+                <label id="mobileFilterLabel" for="mobileClassFilter">Класс:</label>
+                <select id="mobileClassFilter" aria-controls="tilesView">
+                    <option value="all">Все классы</option>
+                    <option value="5А">5А</option><option value="5Б">5Б</option><option value="6А">6А</option><option value="6Б">6Б</option><option value="6В">6В</option>
+                    <option value="7А">7А</option><option value="7Б">7Б</option><option value="7В">7В</option><option value="8А">8А</option><option value="8Б">8Б</option><option value="8В">8В</option>
+                    <option value="9А">9А</option><option value="9Б">9Б</option><option value="9В">9В</option><option value="10А">10А</option><option value="10Б">10Б</option><option value="11А">11А</option><option value="11Б">11Б</option>
+                </select>
+            </div>
+            <div class="tiles-view" id="tilesView" role="region" aria-labelledby="tilesScheduleHeading" aria-describedby="scheduleStatus">
+                <div class="loading-overlay">⏳ Загрузка…</div>
+            </div>
+        </main>
+
+        <footer class="footer no-print">
+            <span class="version">v<span id="appVersion">6.0.7</span></span>
+            <div class="footer-status" aria-label="Состояние расписания">
+                <span class="board-sync loading" id="boardSync" aria-live="off">Подключение…</span>
+            </div>
+        </footer>
+    </div>
+
+    <div id="notification" class="notification" role="status" aria-live="polite" aria-atomic="true"><span id="notificationMessage"></span></div>
+
+    <script>
+        (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)}; m[i].l=1*new Date(); for (let j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }} const k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)}) (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym"); ym(110291320, "init", { clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true });
+    </script>
+    <noscript><div><img src="https://mc.yandex.ru/watch/110291320" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+
+    <script>
+        const APP_VERSION = '6.0.7';
+        const LESSON_TIMES = [ { num: 1, start: "08:30", end: "09:10" }, { num: 2, start: "09:20", end: "10:00" }, { num: 3, start: "10:10", end: "10:50" }, { num: 4, start: "11:05", end: "11:45" }, { num: 5, start: "12:00", end: "12:40" }, { num: 6, start: "12:55", end: "13:35" }, { num: 7, start: "13:45", end: "14:25" }, { num: 8, start: "14:35", end: "15:15" }, { num: 9, start: "15:25", end: "16:05" } ];
+        const MAX_LESSONS = 9;
+        const PRIMARY_CLASSES = ['5А','5Б','6А','6Б','6В','7А','7Б','7В','8А','8Б','8В','9А','9Б','9В','10А','10Б','11А','11Б'];
+        const DAYS_SHORT = { 1: "ПН", 2: "ВТ", 3: "СР", 4: "ЧТ", 5: "ПТ", 6: "СБ", 0: "ВС" };
+        const DAYS_FULL = { 1: "Понедельник", 2: "Вторник", 3: "Среда", 4: "Четверг", 5: "Пятница", 6: "Суббота", 0: "Воскресенье" };
+        const DAYS_LIST = ['ПН', 'ВТ', 'СР', 'ЧТ', 'ПТ', 'СБ'];
+        const STORAGE_KEY_CLASS = 'schedule_selected_class';
+        const STORAGE_KEY_HASH = 'schedule_hash_content';
+
+        let weekDays = {}, dataLoaded = false, dataRequestInFlight = false, lastStateKey = '';
+        const DATA_REFRESH_INTERVAL_MS = 2400000;
+        const UPDATE_HOUR = 17, UPDATE_MINUTE = 0, CHECK_START_HOUR = 16, CHECK_START_MINUTE = 0, CHECK_INTERVAL_MS = 60000, SUNDAY_ACTIVE_HOUR = 16;
+        const AFTER_UPDATE_CHECKS_MIN = [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21];
+        let updateCheckTimer = null, updateDeadlineTimer = null, afterUpdateTimer = null, afterUpdateIndex = 0;
+        let updateConfirmed = false, updateNotified = false, lastUpdatedFormatted = null, currentScheduleUpdated = null, hasLoadError = false;
+
+        const SUBJECT_COLOR_MAP = [ { re: /физик/i, color: '#553c9a' }, { re: /физ/i, color: '#2f855a' }, { re: /информ/i, color: '#6b46c1' }, { re: /англ/i, color: '#c05621' }, { re: /матем|алгебр|геометр/i, color: '#2b6cb0' }, { re: /русск|литератур/i, color: '#b83280' }, { re: /истор|обществ/i, color: '#975a16' }, { re: /геогр/i, color: '#2c7a7b' }, { re: /биолог|хим/i, color: '#276749' }, { re: /музык|изо|мхк/i, color: '#b7791f' }, { re: /труд|технолог/i, color: '#9c4221' }, { re: /обж|обзр/i, color: '#c53030' } ];
+        const FALLBACK_PALETTE = ['#3182ce','#2f855a','#6b46c1','#c05621','#b83280','#2c7a7b','#975a16','#553c9a','#b7791f','#9c4221','#c53030','#2b6cb0'];
+
+        function getSubjectColor(subject) { const s = String(subject || '').trim(); if (!s) return '#a0aec0'; for (let i = 0; i < SUBJECT_COLOR_MAP.length; i++) { if (SUBJECT_COLOR_MAP[i].re.test(s)) return SUBJECT_COLOR_MAP[i].color; } let hash = 0; for (let j = 0; j < s.length; j++) { hash = ((hash << 5) - hash + s.charCodeAt(j)) | 0; } return FALLBACK_PALETTE[Math.abs(hash) % FALLBACK_PALETTE.length]; }
+        function escapeHTML(value) { return String(value == null ? '' : value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;'); }
+        function parseTime(timeStr) { const p = timeStr.split(':'); return parseInt(p[0], 10) * 60 + parseInt(p[1], 10); }
+        function getNowMinutes() { const d = new Date(); return d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60; }
+        function formatMinutes(minutes) { if (!minutes || minutes <= 0) return '0 мин'; const r = Math.ceil(minutes); if (r >= 60) { const h = Math.floor(r / 60); const m = r % 60; return m === 0 ? h + ' ч' : h + ' ч ' + m + ' мин'; } return r + ' мин'; }
+        function getProgress(s, e) { const n = getNowMinutes(), start = parseTime(s), end = parseTime(e); if (n < start) return 0; if (n > end) return 100; return ((n - start) / (end - start)) * 100; }
+        function isEmptyLesson(v) { const n = String(v == null ? '' : v).trim().toLowerCase(); return n === '' || n === 'нет урока' || n === 'нет' || n === '—' || n === '-'; }
+        function sortClasses(classes) { const letters = "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ"; return classes.sort(function(a, b) { const na = parseInt((a.match(/\d+/) || [0])[0], 10) || 0; const nb = parseInt((b.match(/\d+/) || [0])[0], 10) || 0; if (na !== nb) return na - nb; const la = (a.match(/[А-Я]/) || [''])[0]; const lb = (b.match(/[А-Я]/) || [''])[0]; return letters.indexOf(la) - letters.indexOf(lb); }); }
+        function getBreakInfo(idx) { if (idx < 0 || idx >= LESSON_TIMES.length - 1) return null; const cur = LESSON_TIMES[idx], next = LESSON_TIMES[idx + 1]; const dur = parseTime(next.start) - parseTime(cur.end); if (dur <= 0) return null; return { index: idx, start: cur.end, end: next.start, duration: dur, startMin: parseTime(cur.end), endMin: parseTime(next.start) }; }
+        function getCurrentPeriodInfo() { const now = new Date(), t = now.getHours() * 60 + now.getMinutes(), dow = now.getDay(); if (dow === 0) return { type: 'sunday' }; for (let i = 0; i < LESSON_TIMES.length; i++) { const l = LESSON_TIMES[i], s = parseTime(l.start), e = parseTime(l.end); if (t >= s && t < e) return { type: 'lesson', num: l.num, start: l.start, end: l.end }; } for (let i = 0; i < LESSON_TIMES.length; i++) { const l = LESSON_TIMES[i], s = parseTime(l.start); if (i > 0) { const pe = parseTime(LESSON_TIMES[i - 1].end); if (t >= pe && t < s) return { type: 'break', nextLesson: l.num, nextStart: l.start, remaining: s - t, breakIndex: i - 1 }; } if (i === 0 && t < s) return { type: 'before', nextLesson: l.num, nextStart: l.start, remaining: s - t }; } if (t >= parseTime(LESSON_TIMES[LESSON_TIMES.length - 1].end)) return { type: 'after' }; return { type: 'unknown' }; }
+        function isWeekendWaitWindow() { const n = new Date(), dow = n.getDay(), t = n.getHours() * 60 + n.getMinutes(), start = SUNDAY_ACTIVE_HOUR * 60; if (dow === 6) return t >= start; if (dow === 0) return t < start; return false; }
+        function isSundayAfter16() { const n = new Date(); return n.getDay() === 0 && n.getHours() >= SUNDAY_ACTIVE_HOUR; }
+        function isWeekdayWaitWindow() { const n = new Date(), dow = n.getDay(); if (dow < 1 || dow > 5) return false; const t = n.getHours() * 60 + n.getMinutes(), start = CHECK_START_HOUR * 60 + CHECK_START_MINUTE, end = UPDATE_HOUR * 60 + UPDATE_MINUTE; return t >= start && t < end; }
+        function getTargetDay() { const now = new Date(), dow = now.getDay(), t = now.getHours() * 60 + now.getMinutes(), lastEnd = parseTime(LESSON_TIMES[LESSON_TIMES.length - 1].end); let target = dow; if (dow === 0) target = 1; else if (dow === 6 && isWeekendWaitWindow()) target = 1; else if (t >= lastEnd) { target = dow + 1; if (target > 6) target = 1; } const key = DAYS_SHORT[target] || 'ПН', full = DAYS_FULL[target] || 'Понедельник'; if (!dataLoaded) return { key: key, full: full }; if (weekDays[key] && Object.keys(weekDays[key]).length > 0) return { key: key, full: full }; for (let i = 0; i < DAYS_LIST.length; i++) { const d = DAYS_LIST[i]; if (weekDays[d] && Object.keys(weekDays[d]).length > 0) { for (const num in DAYS_SHORT) { if (DAYS_SHORT[num] === d) return { key: d, full: DAYS_FULL[num] || d }; } return { key: d, full: d }; } } return { key: key, full: full }; }
+        function getScheduleHash(data) { const scheduleStr = JSON.stringify(data.schedule || data.primary || data); let hash = 0; for (let i = 0; i < scheduleStr.length; i++) { const char = scheduleStr.charCodeAt(i); hash = ((hash << 5) - hash) + char; hash = hash & hash; } return hash.toString(); }
+        function isUpdatedToday(u) { if (!u) return false; const d = new Date(u); if (isNaN(d.getTime())) return false; const fmt = function(x) { return x.toLocaleDateString('ru-RU', { timeZone: 'Europe/Moscow' }); }; return fmt(d) === fmt(new Date()); }
+        function checkIfScheduleIsNew(data) { if (!data) return; const currentHash = getScheduleHash(data); let storedHash = null; try { storedHash = localStorage.getItem(STORAGE_KEY_HASH); } catch(e) {} const updated = data.updated || data.last_update || (data.meta && data.meta.updated) || null; currentScheduleUpdated = updated; if (storedHash && storedHash !== currentHash) { updateConfirmed = true; updateNotified = false; hasLoadError = false; showNotification('✅ Расписание обновлено!', 'success'); setBoardSync('online', 'Обновлено'); } else if (storedHash === null) updateConfirmed = true; try { localStorage.setItem(STORAGE_KEY_HASH, currentHash); } catch(e) {} }
+        function checkUpdateDeadline() { const dow = new Date().getDay(); if (dow === 0 || dow === 6) return; const now = new Date(), d = new Date(); d.setHours(UPDATE_HOUR, UPDATE_MINUTE, 0, 0); if (now >= d) { if (!isUpdatedToday(currentScheduleUpdated)) { if (!updateNotified) { updateNotified = true; showNotification('⚠️ Расписание на сегодня ещё не обновилось. Проверьте позже.', 'warning'); setBoardSync('offline', 'Нет обновления'); } } else { updateNotified = false; updateConfirmed = true; } } }
+        function scheduleUpdateChecks() { if (updateCheckTimer) clearInterval(updateCheckTimer); if (updateDeadlineTimer) clearTimeout(updateDeadlineTimer); if (afterUpdateTimer) clearTimeout(afterUpdateTimer); afterUpdateIndex = 0; const dow = new Date().getDay(); if (dow === 0 || dow === 6) return; const n = new Date(), s = new Date(), d = new Date(); s.setHours(CHECK_START_HOUR, CHECK_START_MINUTE, 0, 0); d.setHours(UPDATE_HOUR, UPDATE_MINUTE, 0, 0); if (n >= s && n < d) { loadData(); updateCheckTimer = setInterval(function() { if (new Date() >= d) { clearInterval(updateCheckTimer); updateCheckTimer = null; checkUpdateDeadline(); return; } loadData(); }, CHECK_INTERVAL_MS); } const ms = d.getTime() - n.getTime(); if (ms > 0 && ms < 86400000) updateDeadlineTimer = setTimeout(function() { loadData(); setTimeout(checkUpdateDeadline, 5000); startAfterUpdateChecks(); }, ms); else if (ms <= 0) startAfterUpdateChecks(); }
+        function startAfterUpdateChecks() { if (afterUpdateTimer) clearTimeout(afterUpdateTimer); afterUpdateIndex = 0; runNextAfterUpdateCheck(); }
+        function runNextAfterUpdateCheck() { if (afterUpdateIndex >= AFTER_UPDATE_CHECKS_MIN.length) return; const minuteOffset = AFTER_UPDATE_CHECKS_MIN[afterUpdateIndex], now = new Date(), target = new Date(); target.setHours(UPDATE_HOUR, UPDATE_MINUTE, 0, 0); target.setMinutes(target.getMinutes() + minuteOffset); const delay = target.getTime() - now.getTime(); if (delay <= 0) { afterUpdateIndex++; loadData(); setTimeout(checkUpdateDeadline, 3000); runNextAfterUpdateCheck(); return; } afterUpdateTimer = setTimeout(function() { afterUpdateIndex++; loadData(); setTimeout(checkUpdateDeadline, 3000); runNextAfterUpdateCheck(); }, delay); }
+        function getUpdateStatusText() { if (hasLoadError && !dataLoaded) return '⚠️ Ошибка загрузки расписания'; if (isWeekendWaitWindow()) return '⏳ Расписание на понедельник после 16:00'; if (isWeekdayWaitWindow()) return '⏳ Расписание на завтра после 17:00'; if (updateNotified) return '⚠️ Расписание ещё не обновилось'; return null; }
+        function saveSelectedClass(v) { try { if (v === 'all') localStorage.removeItem(STORAGE_KEY_CLASS); else localStorage.setItem(STORAGE_KEY_CLASS, v); } catch (e) {} }
+        function restoreSelectedClass() { try { const s = localStorage.getItem(STORAGE_KEY_CLASS), el = document.getElementById('mobileClassFilter'); if (el && s) { for (let i = 0; i < el.options.length; i++) { if (el.options[i].value === s) { el.value = s; return s; } } } } catch (e) {} return 'all'; }
+        function showNotification(m, t) { const n = document.getElementById('notification'), e = document.getElementById('notificationMessage'); if (!n || !e) return; e.textContent = m; n.className = 'notification ' + (t || 'info'); n.classList.add('show'); clearTimeout(n._h); n._h = setTimeout(function() { n.classList.remove('show'); }, 6000); }
+        function setBoardSync(st, msg) { const s = document.getElementById('boardSync'); if (!s) return; s.className = 'board-sync ' + st; s.textContent = msg; }
+        function updateUpdatedLine() { const el = document.getElementById('scheduleUpdated'); if (!el) return; if (isWeekendWaitWindow() || isWeekdayWaitWindow()) { el.textContent = ''; el.classList.remove('composing'); } else { el.textContent = lastUpdatedFormatted || '📅 загрузка…'; el.classList.remove('composing'); } }
+        function loadData() { dataRequestInFlight = false; const statusEl = document.getElementById('scheduleStatus'); if (statusEl) statusEl.textContent = 'Загружаем расписание…'; hasLoadError = false; setBoardSync('loading', 'Обновляем…'); const cb = (isWeekendWaitWindow() || isWeekdayWaitWindow()) ? Math.floor(Date.now() / 60000) : Math.floor(Date.now() / 3600000); fetch('schedule.primary.json?t=' + cb, { cache: 'no-store' }).then(function(r) { if (!r.ok) throw new Error('Код ' + r.status); return r.json(); }).then(function(data) { const u = data.updated || data.last_update || (data.meta && data.meta.updated) || null; checkIfScheduleIsNew(data); if (u) { const d = new Date(u), f = !isNaN(d.getTime()) ? d.toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : null; lastUpdatedFormatted = f ? '📅 ' + f : '📅 дата не указана'; } else lastUpdatedFormatted = '📅 дата не указана'; updateUpdatedLine(); const sd = data.schedule ? (data.schedule.primary || data.schedule) : (data.primary || data); let hasDays = false; DAYS_LIST.forEach(function(day) { if (sd && sd[day]) { hasDays = true; const filtered = {}; Object.keys(sd[day]).forEach(function(cls) { if (PRIMARY_CLASSES.indexOf(cls) !== -1) filtered[cls] = sd[day][cls]; }); weekDays[day] = Object.keys(filtered).length > 0 ? filtered : {}; } }); if (!hasDays) DAYS_LIST.forEach(function(d) { weekDays[d] = {}; }); if (statusEl) statusEl.textContent = 'Расписание обновлено.'; processLoadedData(); if (!updateNotified) setBoardSync('online', 'Актуально'); }).catch(function(e) { console.warn('Ошибка:', e.message); hasLoadError = true; if (statusEl) statusEl.textContent = 'Не удалось загрузить расписание.'; lastUpdatedFormatted = '📅 ошибка загрузки'; updateUpdatedLine(); setBoardSync('offline', 'Нет связи'); if (!dataLoaded) renderTiles(); }).finally(function() { dataRequestInFlight = false; }); }
+        function processLoadedData() { DAYS_LIST.forEach(function(day) { const dd = weekDays[day] || {}; PRIMARY_CLASSES.forEach(function(cls) { if (!dd[cls]) { dd[cls] = []; for (let i = 0; i < MAX_LESSONS; i++) dd[cls].push(['', '']); } else while (dd[cls].length < MAX_LESSONS) dd[cls].push(['', '']); }); weekDays[day] = dd; }); dataLoaded = true; renderTiles(); }
+        function getStateKey() { const target = getTargetDay(), info = getCurrentPeriodInfo(); let active = 0, breakKey = ''; if (info.type === 'lesson') active = info.num; else if (info.type === 'break') { active = Math.max(0, info.nextLesson - 1); breakKey = 'b' + info.breakIndex; } else if (info.type === 'before') active = Math.max(0, info.nextLesson - 1); const sel = document.getElementById('mobileClassFilter'); let overlayState = 'N'; if (hasLoadError && !dataLoaded) overlayState = 'E'; else if (isWeekendWaitWindow()) overlayState = 'S'; else if (isWeekdayWaitWindow()) overlayState = 'V'; else if (updateNotified) overlayState = 'W'; return target.key + '|' + info.type + '|' + active + '|' + breakKey + '|' + (sel ? sel.value : 'all') + '|' + overlayState; }
+        function getUpdateOverlayState() { if (hasLoadError && !dataLoaded) return 'error'; if (isWeekendWaitWindow()) return 'weekend_wait'; if (isWeekdayWaitWindow()) return 'weekday_wait'; if (updateNotified) return 'warning'; return null; }
+
+        // Функция создания гирлянды
+        function createGarland(container) {
+            if (!container || container.querySelector('.b-head-decor')) return;
+            const mount = document.createElement('div'); mount.className = 'b-head-decor';
+            const segmentCount = 7, ballsPerSegment = 9;
+            for (let segment = 1; segment <= segmentCount; segment++) {
+                const inner = document.createElement('div'); inner.className = 'b-head-decor__inner b-head-decor__inner_n' + segment;
+                for (let number = 1; number <= ballsPerSegment; number++) {
+                    const ball = document.createElement('div'); ball.className = 'b-ball b-ball_n' + number + ' b-ball_bounce'; ball.tabIndex = 0; ball.setAttribute('role', 'presentation');
+                    const hitArea = document.createElement('span'); hitArea.className = 'b-ball__right';
+                    const ornament = document.createElement('span'); ornament.className = 'b-ball__i';
+                    ball.append(hitArea, ornament);
+                    ball.addEventListener('pointerenter', () => swing(ball));
+                    ball.addEventListener('focus', () => swing(ball));
+                    inner.appendChild(ball);
+                }
+                mount.appendChild(inner);
+            }
+            container.prepend(mount);
+        }
+        function swing(ball) { if (ball.classList.contains('is-swinging')) return; ball.classList.add('is-swinging'); window.setTimeout(() => ball.classList.remove('is-swinging'), 900); }
+
+        // Функция создания локального снега внутри контейнера
+        function createLocalSnow(container) {
+            if (!container || container.querySelector('.overlay-snow-container')) return;
+            
+            const snowWrapper = document.createElement('div');
+            snowWrapper.className = 'overlay-snow-container';
+            
+            // Инициализация Snow.min.js именно в этот контейнер
+            if (typeof Snow !== 'undefined') {
+                try {
+                    // Создаем экземпляр снега, привязанный к этому div
+                    // Параметры подобраны для компактного отображения
+                    new Snow({
+                        target: snowWrapper, // Указываем целевой контейнер
+                        iconColor: '#ffffff',
+                        iconSize: 10,
+                        showSnowflakes: true,
+                        countSnowflake: 40,
+                        showSnowBalls: true,
+                        showSnowBallsIsMobile: true,
+                        snowBallsLength: 5,
+                        snowBallIterations: 20,
+                        snowBallupNum: 1,
+                        snowBallIterationsInterval: 2000,
+                        clearSnowBalls: 10000,
+                        reset: -6
+                    });
+                } catch(e) { console.warn('Ошибка локального снега', e); }
+            }
+            
+            container.prepend(snowWrapper);
+        }
+
+        function buildUpdateOverlayHTML(state) {
+            let content = '';
+            // Дед Мороз убран из всех состояний
+            if (state === 'weekend_wait') {
+                content = '<div class="update-title">Расписание на понедельник</div>' +
+                    '<div class="update-subtitle">Появится в воскресенье после <strong>16:00</strong>.</div>' +
+                    '<div class="update-dots"><span></span><span></span><span></span></div>';
+            } else if (state === 'weekday_wait') {
+                content = '<div class="update-title">Расписание на завтра</div>' +
+                    '<div class="update-subtitle">Появится сегодня после <strong>17:00</strong>.</div>' +
+                    '<div class="update-dots"><span></span><span></span><span></span></div>';
+            } else if (state === 'error') {
+                content = '<div class="update-emoji">📡</div>' +
+                    '<div class="update-title">Ошибка загрузки</div>' +
+                    '<div class="update-subtitle">Не удалось получить файл расписания. Проверьте интернет-соединение.</div>' +
+                    '<button class="update-retry-btn" onclick="loadData()">🔄 Повторить попытку</button>';
+            } else {
+                content = '<div class="update-title">Расписание ещё не обновилось</div>' +
+                    '<div class="update-subtitle">Попробуйте перезагрузить страницу позже</div>' +
+                    '<div class="update-dots"><span></span><span></span><span></span></div>';
+            }
+
+            const tempDiv = document.createElement('div');
+            tempDiv.className = 'update-overlay' + (state === 'error' ? ' is-error' : '');
+            tempDiv.innerHTML = content;
+            
+            createGarland(tempDiv);
+            createLocalSnow(tempDiv); // Добавляем снег внутрь плашки
+            
+            return tempDiv.outerHTML;
+        }
+
+        function renderTiles() {
+            const tv = document.getElementById('tilesView'); if (!tv) return;
+            const os = getUpdateOverlayState();
+            if (os) {
+                tv.innerHTML = buildUpdateOverlayHTML(os);
+                const newOverlay = tv.querySelector('.update-overlay');
+                if(newOverlay) {
+                    newOverlay.querySelectorAll('.b-ball').forEach(ball => { ball.addEventListener('pointerenter', () => swing(ball)); });
+                }
+                lastStateKey = getStateKey(); return;
+            }
+            if (!dataLoaded && Object.keys(weekDays).length === 0) return;
+            const target = getTargetDay(), dayKey = target.key; let currentLesson = 0;
+            const info = getCurrentPeriodInfo();
+            if (info.type === 'lesson') currentLesson = info.num; else if (info.type === 'break' || info.type === 'before') { currentLesson = info.nextLesson - 1; if (currentLesson < 0) currentLesson = 0; }
+            document.getElementById('currentPeriod').textContent = getPeriodText();
+            const dd = weekDays[dayKey];
+            if (!dd || Object.keys(dd).length === 0) { tv.innerHTML = '<div class="schedule-empty">📌 Нет расписания на ' + target.full + '</div>'; return; }
+            let classes = Object.keys(dd).filter(function(c) { return PRIMARY_CLASSES.indexOf(c) !== -1; });
+            if (classes.length === 0) classes = PRIMARY_CLASSES.slice(); classes = sortClasses(classes);
+            const sel = document.getElementById('mobileClassFilter'), selected = sel ? sel.value : 'all';
+            if (selected !== 'all' && classes.indexOf(selected) !== -1) classes = [selected];
+            const activeBreak = (info.type === 'break') ? info.breakIndex : -1; let html = '';
+            classes.forEach(function(cls) {
+                const lessons = dd[cls] || [];
+                html += '<div class="tiles-class-header"><span class="snow-inner">❄</span><span class="class-name">❄ ' + escapeHTML(cls) + '</span><span class="class-day">' + escapeHTML(target.full) + '</span></div>';
+                let lastLessonIndex = -1;
+                for (let i = MAX_LESSONS - 1; i >= 0; i--) { const l = lessons[i]; if (l && !isEmptyLesson(Array.isArray(l) ? l[0] : (l.subject || l[0]))) { lastLessonIndex = i; break; } }
+                let limit = Math.max(0, lastLessonIndex + 1); if (lastLessonIndex === -1) limit = 1;
+                for (let i = 0; i < limit; i++) {
+                    const ln = i + 1, l = lessons[i] || ['', ''], sub = Array.isArray(l) ? l[0] : (l.subject || l[0] || ''), cab = Array.isArray(l) ? l[1] : (l.room || l[1] || '');
+                    const has = !isEmptyLesson(sub), isCur = (ln === currentLesson), t = LESSON_TIMES[i], tr = t.start + '–' + t.end;
+                    html += '<div class="tiles-row' + (isCur ? ' current-lesson-row' : '') + '"><div class="tile-number">' + ln + '</div>';
+                    if (has) {
+                        const isAct = isCur && info.type === 'lesson', prog = isAct ? getProgress(t.start, t.end) : 0, color = getSubjectColor(sub);
+                        html += '<div class="tile-subject' + (isAct ? ' active-lesson' : '') + '" style="--subject-color:' + color + '">';
+                        if (isAct) html += '<div class="lesson-progress-bar" data-start="' + t.start + '" data-end="' + t.end + '" style="width:' + prog.toFixed(1) + '%"></div>';
+                        html += '<div class="subject-line"><span class="subject-name">' + escapeHTML(sub) + '</span><span class="lesson-meta">' + tr + '</span></div>';
+                        if (cab && cab.trim() !== '') html += '<span class="subject-room">каб. ' + escapeHTML(cab) + '</span>'; html += '</div>';
+                    } else html += '<div class="tile-subject empty-tile"><div class="subject-line"><span class="subject-name">нет урока</span><span class="lesson-meta">' + tr + '</span></div></div>';
+                    html += '</div>';
+                    if (ln < MAX_LESSONS && i === activeBreak) { const b = getBreakInfo(i); if (b) { const bp = getProgress(b.start, b.end); html += '<div class="tiles-break-row current-break-row"><div class="break-progress" data-start="' + b.start + '" data-end="' + b.end + '" style="width:' + bp.toFixed(1) + '%"></div><div class="break-content"><span class="break-time">⏸ ' + b.start + '–' + b.end + '</span><span class="break-right"><span class="break-duration">' + b.duration + ' мин</span><span class="break-status">идёт</span></span></div></div>'; } }
+                }
+            });
+            tv.innerHTML = html; lastStateKey = getStateKey();
+        }
+
+        function getPeriodText() { const txt = getUpdateStatusText(); if (txt) return txt; const info = getCurrentPeriodInfo(); if (info.type === 'sunday') return isSundayAfter16() ? '📅 Расписание на понедельник' : '⏳ Расписание на понедельник после 16:00'; if (info.type === 'lesson') return '📖 ' + info.num + '-й урок · ' + info.start + '–' + info.end; if (info.type === 'break') { const b = getBreakInfo(info.breakIndex), t = b ? (b.start + '–' + b.end) : ''; return '⏸ Перемена · ' + t + ' · осталось ' + formatMinutes(info.remaining); } if (info.type === 'before') return '⏳ До начала · ' + formatMinutes(info.remaining); if (info.type === 'after') { const n = new Date(), nd = n.getDay() + 1; if (nd > 6) nd = 1; return 'Изменения на ' + (DAYS_FULL[nd] || '').toLowerCase(); } return 'Загрузка…'; }
+        function tick() { const p = document.getElementById('currentPeriod'); if (p) p.textContent = getPeriodText(); updateUpdatedLine(); const os = getUpdateOverlayState(); if (os) { const tv = document.getElementById('tilesView'); if (os === 'error' && tv && tv.querySelector('.update-overlay.is-error')) return; if (tv && tv.querySelector('.update-overlay')) { const existingOverlay = tv.querySelector('.update-overlay'); if (!existingOverlay.querySelector('.b-head-decor')) createGarland(existingOverlay); } else renderTiles(); return; } if (!dataLoaded) return; const key = getStateKey(); if (key !== lastStateKey) { renderTiles(); return; } document.querySelectorAll('.lesson-progress-bar').forEach(function(b) { if (b.dataset.start && b.dataset.end) b.style.width = getProgress(b.dataset.start, b.dataset.end).toFixed(1) + '%'; }); document.querySelectorAll('.tiles-break-row.current-break-row .break-progress').forEach(function(b) { if (b.dataset.start && b.dataset.end) b.style.width = getProgress(b.dataset.start, b.dataset.end).toFixed(1) + '%'; }); }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('appVersion').textContent = APP_VERSION;
+            (function startClock() { const el = document.getElementById('clockContainer'); if (!el) return; function pad(n) { return String(n).padStart(2, '0'); } function upd() { const d = new Date(); el.innerHTML = '<span class="digital-time">' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + '<span class="seconds">:' + pad(d.getSeconds()) + '</span></span><span class="day">' + (DAYS_FULL[d.getDay()] || '') + '</span>'; } upd(); setInterval(upd, 1000); })();
+            window.addEventListener('beforeinstallprompt', function(e) { e.preventDefault(); const p = document.getElementById('pwaNotification'); if (p) p.style.display = 'block'; });
+            restoreSelectedClass(); const sel = document.getElementById('mobileClassFilter'); if (sel) sel.addEventListener('change', function() { saveSelectedClass(this.value); renderTiles(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+            setInterval(tick, 1000); loadData(); scheduleUpdateChecks(); setInterval(loadData, DATA_REFRESH_INTERVAL_MS);
+            document.addEventListener('visibilitychange', function() { if (!document.hidden) { loadData(); scheduleUpdateChecks(); } });
+            window.addEventListener('online', function() { loadData(); scheduleUpdateChecks(); });
+            console.log('✅ Расписание v' + APP_VERSION);
+        });
+    </script>
+</body>
+</html>
