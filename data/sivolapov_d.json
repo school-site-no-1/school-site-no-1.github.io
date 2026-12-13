@@ -1,7 +1,7 @@
 {
   "ПН": [
     {
-      "lesson": 1,
+      "lesson": 2,
       "class": "9В",
       "subject": "Разговор о важном",
       "room": "211"
@@ -11,12 +11,6 @@
       "class": "4А",
       "subject": "Физ-ра",
       "room": "с/з"
-    },
-    {
-      "lesson": 4,
-      "class": "8В",
-      "subject": "Физ-ра",
-      "room": "206"
     },
     {
       "lesson": 5,
@@ -29,9 +23,27 @@
       "class": "7А",
       "subject": "Физ-ра",
       "room": "с/з"
+    },
+    {
+      "lesson": 7,
+      "class": "8В",
+      "subject": "Физ-ра",
+      "room": "Док"
+    },
+    {
+      "lesson": 8,
+      "class": "8В",
+      "subject": "Физ-ра",
+      "room": "Док"
     }
   ],
   "ВТ": [
+    {
+      "lesson": 1,
+      "class": "10А",
+      "subject": "Физ-ра",
+      "room": "с/з"
+    },
     {
       "lesson": 2,
       "class": "5А",
@@ -101,10 +113,16 @@
       "room": "с/з"
     },
     {
-      "lesson": 5,
+      "lesson": 7,
       "class": "7А",
       "subject": "Физ-ра",
-      "room": "с/з"
+      "room": "Док"
+    },
+    {
+      "lesson": 8,
+      "class": "7А",
+      "subject": "Физ-ра",
+      "room": "Док"
     }
   ],
   "ЧТ": [
@@ -131,6 +149,12 @@
       "class": "4А",
       "subject": "Физ-ра",
       "room": "с/з"
+    },
+    {
+      "lesson": 7,
+      "class": "10А",
+      "subject": "Физ-ра",
+      "room": "с/з"
     }
   ],
   "ПТ": [
@@ -151,8 +175,20 @@
       "class": "4Б",
       "subject": "Физ-ра",
       "room": "с/з"
+    },
+    {
+      "lesson": 7,
+      "class": "8В",
+      "subject": "Физ-ра",
+      "room": "с/з"
+    },
+    {
+      "lesson": 8,
+      "class": "10Б",
+      "subject": "Физ-ра",
+      "room": "с/з"
     }
   ],
   "СБ": [],
-  "last_update": "2026-12-10 13:37:30"
+  "last_update": "2026-12-13 09:14:01"
 }

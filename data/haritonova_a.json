@@ -34,16 +34,16 @@
   ],
   "СР": [
     {
+      "lesson": 1,
+      "class": "5Б",
+      "subject": "ИЗО",
+      "room": "208"
+    },
+    {
       "lesson": 2,
       "class": "1Б",
       "subject": "ИЗО",
       "room": ""
-    },
-    {
-      "lesson": 3,
-      "class": "5Б",
-      "subject": "ИЗО",
-      "room": "208"
     },
     {
       "lesson": 4,
@@ -93,13 +93,13 @@
   "ПТ": [
     {
       "lesson": 1,
-      "class": "6Б",
+      "class": "7А",
       "subject": "ИЗО",
       "room": "208"
     },
     {
       "lesson": 2,
-      "class": "7А",
+      "class": "6Б",
       "subject": "ИЗО",
       "room": "208"
     },
@@ -129,5 +129,5 @@
     }
   ],
   "СБ": [],
-  "last_update": "2026-12-10 13:37:30"
+  "last_update": "2026-12-13 09:14:01"
 }

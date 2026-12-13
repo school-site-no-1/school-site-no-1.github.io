@@ -1,16 +1,16 @@
 {
   "ПН": [
     {
-      "lesson": 4,
+      "lesson": 6,
       "class": "5А",
       "subject": "Биология",
-      "room": "303"
+      "room": "208"
     },
     {
       "lesson": 7,
       "class": "5Б",
       "subject": "Биология",
-      "room": "303"
+      "room": "208"
     }
   ],
   "ВТ": [
@@ -56,37 +56,31 @@
       "lesson": 4,
       "class": "5А",
       "subject": "Биология",
-      "room": "303"
+      "room": "302"
     },
     {
       "lesson": 5,
       "class": "5Б",
       "subject": "Биология",
-      "room": "303"
+      "room": "212"
     }
   ],
   "ЧТ": [
     {
       "lesson": 1,
-      "class": "7Б",
+      "class": "9Б",
       "subject": "Биология",
       "room": "207"
     },
     {
       "lesson": 2,
-      "class": "9А",
+      "class": "7В",
       "subject": "Биология",
       "room": "207"
     },
     {
       "lesson": 3,
       "class": "7А",
-      "subject": "Биология",
-      "room": "207"
-    },
-    {
-      "lesson": 4,
-      "class": "7В",
       "subject": "Биология",
       "room": "207"
     },
@@ -98,12 +92,18 @@
     },
     {
       "lesson": 6,
-      "class": "9Б",
+      "class": "7Б",
+      "subject": "Биология",
+      "room": "207"
+    },
+    {
+      "lesson": 7,
+      "class": "9А",
       "subject": "Биология",
       "room": "207"
     }
   ],
   "ПТ": [],
   "СБ": [],
-  "last_update": "2026-12-10 13:37:30"
+  "last_update": "2026-12-13 09:14:01"
 }

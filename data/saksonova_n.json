@@ -40,36 +40,18 @@
   "ВТ": [
     {
       "lesson": 4,
-      "class": "7Б",
+      "class": "7В",
       "subject": "Русский язык",
       "room": "305"
     },
     {
       "lesson": 5,
-      "class": "7В",
+      "class": "7Б",
       "subject": "Русский язык",
-      "room": "305"
-    },
-    {
-      "lesson": 6,
-      "class": "9В",
-      "subject": "Литература",
       "room": "305"
     }
   ],
   "СР": [
-    {
-      "lesson": 3,
-      "class": "7Б",
-      "subject": "Русский язык",
-      "room": "305"
-    },
-    {
-      "lesson": 4,
-      "class": "7В",
-      "subject": "Литература",
-      "room": "305"
-    },
     {
       "lesson": 5,
       "class": "7Б",
@@ -97,13 +79,13 @@
       "room": "305"
     },
     {
-      "lesson": 3,
+      "lesson": 4,
       "class": "7В",
       "subject": "Русский язык",
       "room": "305"
     },
     {
-      "lesson": 6,
+      "lesson": 5,
       "class": "7Б",
       "subject": "Русский язык",
       "room": "305"
@@ -115,8 +97,20 @@
       "class": "7Б",
       "subject": "Русский язык",
       "room": "305"
+    },
+    {
+      "lesson": 6,
+      "class": "9В",
+      "subject": "Русский язык",
+      "room": "305"
+    },
+    {
+      "lesson": 7,
+      "class": "7В",
+      "subject": "Русский язык",
+      "room": "305"
     }
   ],
   "СБ": [],
-  "last_update": "2026-12-10 13:37:30"
+  "last_update": "2026-12-13 09:14:01"
 }

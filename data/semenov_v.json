@@ -1,10 +1,10 @@
 {
   "ПН": [
     {
-      "lesson": 2,
-      "class": "8А",
+      "lesson": 4,
+      "class": "9Б",
       "subject": "Физ-ра",
-      "room": "301"
+      "room": "211"
     },
     {
       "lesson": 5,
@@ -17,6 +17,18 @@
       "class": "2А",
       "subject": "Физ-ра",
       "room": "с/з"
+    },
+    {
+      "lesson": 7,
+      "class": "8А",
+      "subject": "Физ-ра",
+      "room": "Док"
+    },
+    {
+      "lesson": 8,
+      "class": "8А",
+      "subject": "Физ-ра",
+      "room": "Док"
     }
   ],
   "ВТ": [
@@ -80,7 +92,7 @@
       "lesson": 3,
       "class": "9Б",
       "subject": "Физ-ра",
-      "room": "с/з"
+      "room": "207"
     },
     {
       "lesson": 5,
@@ -91,6 +103,12 @@
     {
       "lesson": 6,
       "class": "3А",
+      "subject": "Физ-ра",
+      "room": "с/з"
+    },
+    {
+      "lesson": 8,
+      "class": "9А",
       "subject": "Физ-ра",
       "room": "с/з"
     }
@@ -142,5 +160,5 @@
     }
   ],
   "СБ": [],
-  "last_update": "2026-12-10 13:37:30"
+  "last_update": "2026-12-13 09:14:01"
 }

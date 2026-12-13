@@ -3,6 +3,12 @@
   "ВТ": [
     {
       "lesson": 1,
+      "class": "8В",
+      "subject": "ДКП",
+      "room": "310"
+    },
+    {
+      "lesson": 1,
       "class": "4Б",
       "subject": "ОПК",
       "room": ""
@@ -18,12 +24,6 @@
       "class": "4А",
       "subject": "ОПК",
       "room": ""
-    },
-    {
-      "lesson": 4,
-      "class": "8В",
-      "subject": "ДКП",
-      "room": "310"
     },
     {
       "lesson": 5,
@@ -46,6 +46,18 @@
   ],
   "СР": [
     {
+      "lesson": 1,
+      "class": "5А",
+      "subject": "ДКП",
+      "room": "310"
+    },
+    {
+      "lesson": 2,
+      "class": "6Б",
+      "subject": "ДКП",
+      "room": "310"
+    },
+    {
       "lesson": 5,
       "class": "8Б",
       "subject": "ДКП",
@@ -60,7 +72,7 @@
   ],
   "ЧТ": [
     {
-      "lesson": 2,
+      "lesson": 1,
       "class": "7В",
       "subject": "ДКП",
       "room": "310"
@@ -80,5 +92,5 @@
   ],
   "ПТ": [],
   "СБ": [],
-  "last_update": "2026-12-10 13:37:30"
+  "last_update": "2026-12-13 09:14:01"
 }

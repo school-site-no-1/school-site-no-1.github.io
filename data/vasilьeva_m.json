@@ -2,16 +2,16 @@
   "ПН": [],
   "ВТ": [
     {
-      "lesson": 1,
-      "class": "10А",
-      "subject": "География",
-      "room": "204"
-    },
-    {
       "lesson": 2,
       "class": "5Б",
       "subject": "География",
       "room": "206"
+    },
+    {
+      "lesson": 3,
+      "class": "10Б",
+      "subject": "География",
+      "room": "204"
     },
     {
       "lesson": 4,
@@ -21,34 +21,28 @@
     },
     {
       "lesson": 6,
+      "class": "10А",
+      "subject": "География",
+      "room": "304"
+    },
+    {
+      "lesson": 6,
       "class": "5А",
       "subject": "География",
       "room": "204"
-    },
-    {
-      "lesson": 7,
-      "class": "10Б",
-      "subject": "География",
-      "room": "212"
     }
   ],
   "СР": [],
   "ЧТ": [
     {
       "lesson": 1,
-      "class": "5А",
-      "subject": "География",
-      "room": "206"
-    },
-    {
-      "lesson": 2,
       "class": "5Б",
       "subject": "География",
       "room": "206"
     },
     {
-      "lesson": 3,
-      "class": "11Б",
+      "lesson": 2,
+      "class": "5А",
       "subject": "География",
       "room": "206"
     },
@@ -68,10 +62,16 @@
       "lesson": 6,
       "class": "6Б",
       "subject": "География",
+      "room": "301"
+    },
+    {
+      "lesson": 8,
+      "class": "11Б",
+      "subject": "География",
       "room": "206"
     }
   ],
   "ПТ": [],
   "СБ": [],
-  "last_update": "2026-12-10 13:37:30"
+  "last_update": "2026-12-13 09:14:01"
 }
