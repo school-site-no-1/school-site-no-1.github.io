@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru" data-version="v6.0.6">
+<html lang="ru" data-version="v6.0.7">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -787,7 +787,7 @@
         </main>
 
         <footer class="footer no-print">
-            <span class="version">v<span id="appVersion">6.0.6</span></span>
+            <span class="version">v<span id="appVersion">6.0.7</span></span>
             <div class="footer-status" aria-label="Состояние расписания">
                 <span class="board-sync loading" id="boardSync" aria-live="off">Подключение…</span>
             </div>
@@ -810,7 +810,7 @@
     <noscript><div><img src="https://mc.yandex.ru/watch/110291320" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 
     <script>
-        const APP_VERSION = '6.0.6';
+        const APP_VERSION = '6.0.7';
         const LESSON_TIMES = [
             { num: 1, start: "08:30", end: "09:10" },
             { num: 2, start: "09:20", end: "10:00" },
@@ -1253,7 +1253,7 @@
         function buildUpdateOverlayHTML(state) {
             if (state === 'weekend_wait') {
                 return '<div class="update-overlay">' +
-                    '<div class="update-emoji">📅</div>' +
+                    '<div class="update-emoji">🎅</div>' +
                     '<div class="update-title">Расписание на понедельник</div>' +
                     '<div class="update-subtitle">Появится в воскресенье после <strong>16:00</strong>.</div>' +
                     '<div class="update-dots"><span></span><span></span><span></span></div>' +
@@ -1262,7 +1262,7 @@
 
             if (state === 'weekday_wait') {
                 return '<div class="update-overlay">' +
-                    '<div class="update-emoji">📅</div>' +
+                    '<div class="update-emoji">🎅</div>' +
                     '<div class="update-title">Расписание на завтра</div>' +
                     '<div class="update-subtitle">Появится сегодня после <strong>17:00</strong>.</div>' +
                     '<div class="update-dots"><span></span><span></span><span></span></div>' +
