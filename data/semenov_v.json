@@ -77,22 +77,22 @@
       "room": "с/з"
     },
     {
-      "lesson": 2,
-      "class": "9В",
-      "subject": "Физ-ра",
-      "room": "с/з"
-    },
-    {
       "lesson": 3,
       "class": "9Б",
       "subject": "Физ-ра",
       "room": "207"
     },
     {
-      "lesson": 5,
+      "lesson": 4,
       "class": "1В",
       "subject": "Физ-ра",
       "room": "с/з"
+    },
+    {
+      "lesson": 5,
+      "class": "9В",
+      "subject": "Физ-ра",
+      "room": "206"
     },
     {
       "lesson": 6,
@@ -154,5 +154,5 @@
     }
   ],
   "СБ": [],
-  "last_update": "2026-12-14 13:41:37"
+  "last_update": "2026-12-15 12:55:55"
 }

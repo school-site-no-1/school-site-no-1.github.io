@@ -46,16 +46,16 @@
       "room": ""
     },
     {
-      "lesson": 4,
-      "class": "1А",
+      "lesson": 3,
+      "class": "2А",
       "subject": "ИЗО",
       "room": "208"
     },
     {
-      "lesson": 5,
-      "class": "2А",
+      "lesson": 4,
+      "class": "1А",
       "subject": "ИЗО",
-      "room": "208"
+      "room": ""
     }
   ],
   "ЧТ": [
@@ -129,5 +129,5 @@
     }
   ],
   "СБ": [],
-  "last_update": "2026-12-14 13:41:37"
+  "last_update": "2026-12-15 12:55:55"
 }
