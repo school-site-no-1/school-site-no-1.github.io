@@ -66,25 +66,25 @@
   ],
   "ЧТ": [
     {
-      "lesson": 1,
+      "lesson": 2,
       "class": "7В",
       "subject": "ДКП",
       "room": "310"
     },
     {
       "lesson": 3,
-      "class": "6А",
+      "class": "7А",
       "subject": "ДКП",
       "room": "310"
     },
     {
-      "lesson": 7,
-      "class": "7А",
+      "lesson": 4,
+      "class": "6А",
       "subject": "ДКП",
       "room": "310"
     }
   ],
   "ПТ": [],
   "СБ": [],
-  "last_update": "2026-12-15 12:55:55"
+  "last_update": "2026-12-16 10:22:29"
 }

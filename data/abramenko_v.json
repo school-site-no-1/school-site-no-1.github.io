@@ -97,31 +97,31 @@
   ],
   "ЧТ": [
     {
+      "lesson": 1,
+      "class": "6А",
+      "subject": "Математика",
+      "room": "205"
+    },
+    {
       "lesson": 2,
       "class": "8Б",
       "subject": "Геометрия",
       "room": "205"
     },
     {
-      "lesson": 4,
+      "lesson": 3,
       "class": "9Б",
       "subject": "Геометрия",
       "room": "205"
     },
     {
-      "lesson": 5,
-      "class": "6А",
-      "subject": "Математика",
-      "room": "205"
-    },
-    {
-      "lesson": 6,
+      "lesson": 4,
       "class": "9В",
       "subject": "Геометрия",
       "room": "205"
     },
     {
-      "lesson": 7,
+      "lesson": 5,
       "class": "9В",
       "subject": "Вн.по матем.",
       "room": "205"
@@ -160,5 +160,5 @@
     }
   ],
   "СБ": [],
-  "last_update": "2026-12-15 12:55:55"
+  "last_update": "2026-12-16 10:22:29"
 }
