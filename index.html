@@ -14,7 +14,6 @@
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         :root {
-            /* Зимняя палитра */
             --primary: #1e3a5f;
             --primary-light: #2c5282;
             --accent: #4299e1;
@@ -51,9 +50,6 @@
 
         .container { max-width: 720px; margin: 0 auto; }
 
-        /* ============================
-           ШАПКА
-           ============================ */
         .header {
             display: flex;
             align-items: center;
@@ -129,9 +125,6 @@
             white-space: nowrap;
         }
 
-        /* ============================
-           КНОПКИ-ССЫЛКИ
-           ============================ */
         .header-actions {
             display: flex;
             gap: 6px;
@@ -177,9 +170,6 @@
 
         .header-btn .icon { font-size: 0.9rem; line-height: 1; }
 
-        /* ============================
-           ФИЛЬТР КЛАССА
-           ============================ */
         .filter-bar {
             display: flex;
             align-items: center;
@@ -219,9 +209,6 @@
             box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.2);
         }
 
-        /* ============================
-           ПЛИТОЧНАЯ СЕТКА
-           ============================ */
         .tiles-view {
             display: flex;
             flex-direction: column;
@@ -230,7 +217,6 @@
             min-height: 300px;
         }
 
-        /* === СНЕЖНАЯ ШАПКА КЛАССА === */
         .tiles-class-header {
             display: flex;
             align-items: center;
@@ -250,7 +236,6 @@
 
         .tiles-class-header:first-child { margin-top: 0; }
 
-        /* Снежинки — декоративные псевдоэлементы */
         .tiles-class-header::before,
         .tiles-class-header::after {
             content: '❄';
@@ -276,7 +261,6 @@
             opacity: 0.35;
         }
 
-        /* Дополнительная снежинка по центру (через отдельный спан) */
         .tiles-class-header .snow-inner {
             position: absolute;
             top: 50%;
@@ -430,9 +414,6 @@
 
         .tile-subject.empty-tile .lesson-meta { color: #a0aec0; }
 
-        /* ==========================================
-           ПЕРЕМЕНА
-           ========================================== */
         .tiles-break-row {
             position: relative;
             height: 24px;
@@ -493,9 +474,6 @@
             50% { opacity: 0.55; }
         }
 
-        /* =====================================================
-           ПЛАШКИ: НЕ ОБНОВИЛОСЬ / ОШИБКА / ОЖИДАНИЕ
-           ===================================================== */
         .update-overlay {
             display: flex;
             flex-direction: column;
@@ -601,9 +579,6 @@
         .update-overlay.is-error .update-title { color: var(--danger); }
         .update-overlay.is-error .update-emoji { animation: none; }
 
-        /* ============================
-           ФУТЕР
-           ============================ */
         .footer {
             margin-top: 14px;
             padding: 8px 4px 0;
@@ -646,9 +621,6 @@
         .board-sync.offline { color: var(--danger); background: #fff5f5; border-color: #feb2b2; }
         .board-sync.online { color: var(--success); background: #f0fff4; border-color: #9ae6b4; }
 
-        /* ============================
-           УВЕДОМЛЕНИЕ
-           ============================ */
         .notification {
             position: fixed;
             top: 12px;
@@ -673,9 +645,6 @@
         .notification.info { border-left: 4px solid var(--accent); }
         .notification.warning { border-left: 4px solid var(--warning); }
 
-        /* ============================
-           PWA + ДОСТУПНОСТЬ + АДАПТИВ
-           ============================ */
         #pwaNotification {
             display: none; background: var(--accent-soft); border: 1px solid var(--accent);
             border-radius: 10px; padding: 8px 14px; margin-bottom: 10px; text-align: center;
@@ -798,672 +767,672 @@
         <span id="notificationMessage"></span>
     </div>
 
-    <script>
-        (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-        m[i].l=1*new Date();
-        for (let j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-        const k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
-        (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+    <!-- Yandex.Metrika counter -->
+    <script type="text/javascript">
+        (function(m,e,t,r,i,k,a){
+            m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+            m[i].l=1*new Date();
+            for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+            k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+        })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=110291320', 'ym');
 
-        ym(110291320, "init", { clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true });
+        ym(110291320, 'init', {webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
     </script>
     <noscript><div><img src="https://mc.yandex.ru/watch/110291320" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+    <!-- /Yandex.Metrika counter -->
 
     <script>
-        const APP_VERSION = '6.0.7';
-        const LESSON_TIMES = [
-            { num: 1, start: "08:30", end: "09:10" },
-            { num: 2, start: "09:20", end: "10:00" },
-            { num: 3, start: "10:10", end: "10:50" },
-            { num: 4, start: "11:05", end: "11:45" },
-            { num: 5, start: "12:00", end: "12:40" },
-            { num: 6, start: "12:55", end: "13:35" },
-            { num: 7, start: "13:45", end: "14:25" },
-            { num: 8, start: "14:35", end: "15:15" },
-            { num: 9, start: "15:25", end: "16:05" }
-        ];
+        (function () {
+            'use strict';
 
-        const MAX_LESSONS = 9;
-        const PRIMARY_CLASSES = ['5А','5Б','6А','6Б','6В','7А','7Б','7В','8А','8Б','8В','9А','9Б','9В','10А','10Б','11А','11Б'];
-        const DAYS_SHORT = { 1: "ПН", 2: "ВТ", 3: "СР", 4: "ЧТ", 5: "ПТ", 6: "СБ", 0: "ВС" };
-        const DAYS_FULL = { 1: "Понедельник", 2: "Вторник", 3: "Среда", 4: "Четверг", 5: "Пятница", 6: "Суббота", 0: "Воскресенье" };
-        const DAYS_LIST = ['ПН', 'ВТ', 'СР', 'ЧТ', 'ПТ', 'СБ'];
+            const APP_VERSION = '6.0.7';
+            const LESSON_TIMES = [
+                { num: 1, start: "08:30", end: "09:10" },
+                { num: 2, start: "09:20", end: "10:00" },
+                { num: 3, start: "10:10", end: "10:50" },
+                { num: 4, start: "11:05", end: "11:45" },
+                { num: 5, start: "12:00", end: "12:40" },
+                { num: 6, start: "12:55", end: "13:35" },
+                { num: 7, start: "13:45", end: "14:25" },
+                { num: 8, start: "14:35", end: "15:15" },
+                { num: 9, start: "15:25", end: "16:05" }
+            ];
 
-        const STORAGE_KEY_CLASS = 'schedule_selected_class';
-        const STORAGE_KEY_HASH = 'schedule_hash_content';
+            const MAX_LESSONS = 9;
+            const PRIMARY_CLASSES = ['5А','5Б','6А','6Б','6В','7А','7Б','7В','8А','8Б','8В','9А','9Б','9В','10А','10Б','11А','11Б'];
+            const DAYS_SHORT = { 1: "ПН", 2: "ВТ", 3: "СР", 4: "ЧТ", 5: "ПТ", 6: "СБ", 0: "ВС" };
+            const DAYS_FULL = { 1: "Понедельник", 2: "Вторник", 3: "Среда", 4: "Четверг", 5: "Пятница", 6: "Суббота", 0: "Воскресенье" };
+            const DAYS_LIST = ['ПН', 'ВТ', 'СР', 'ЧТ', 'ПТ', 'СБ'];
 
-        let weekDays = {};
-        let dataLoaded = false;
-        let dataRequestInFlight = false;
-        const DATA_REFRESH_INTERVAL_MS = 2400000;
-        let lastStateKey = '';
+            const STORAGE_KEY_CLASS = 'schedule_selected_class';
+            const STORAGE_KEY_HASH = 'schedule_hash_content';
 
-        const UPDATE_HOUR = 17;
-        const UPDATE_MINUTE = 0;
-        const CHECK_START_HOUR = 16;
-        const CHECK_START_MINUTE = 0;
-        const CHECK_INTERVAL_MS = 60000;
-        const SUNDAY_ACTIVE_HOUR = 16; // после 16:00 в воскресенье показываем расписание на понедельник
+            let weekDays = {};
+            let dataLoaded = false;
+            let dataRequestInFlight = false;
+            const DATA_REFRESH_INTERVAL_MS = 2400000;
+            let lastStateKey = '';
 
-        const AFTER_UPDATE_CHECKS_MIN = [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21];
+            const UPDATE_HOUR = 17;
+            const UPDATE_MINUTE = 0;
+            const CHECK_START_HOUR = 16;
+            const CHECK_START_MINUTE = 0;
+            const CHECK_INTERVAL_MS = 60000;
+            const SUNDAY_ACTIVE_HOUR = 16;
 
-        let updateCheckTimer = null;
-        let updateDeadlineTimer = null;
-        let afterUpdateTimer = null;
-        let afterUpdateIndex = 0;
-        let lastKnownUpdated = null;
-        let updateConfirmed = false;
-        let updateNotified = false;
-        let lastUpdatedFormatted = null;
-        let currentScheduleUpdated = null;
+            const AFTER_UPDATE_CHECKS_MIN = [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21];
 
-        let hasLoadError = false;
+            let updateCheckTimer = null;
+            let updateDeadlineTimer = null;
+            let afterUpdateTimer = null;
+            let afterUpdateIndex = 0;
+            let lastKnownUpdated = null;
+            let updateConfirmed = false;
+            let updateNotified = false;
+            let lastUpdatedFormatted = null;
+            let currentScheduleUpdated = null;
 
-        const SUBJECT_COLOR_MAP = [
-            { re: /физик/i, color: '#553c9a' }, { re: /физ/i, color: '#2f855a' },
-            { re: /информ/i, color: '#6b46c1' }, { re: /англ/i, color: '#c05621' },
-            { re: /матем|алгебр|геометр/i, color: '#2b6cb0' }, { re: /русск|литератур/i, color: '#b83280' },
-            { re: /истор|обществ/i, color: '#975a16' }, { re: /геогр/i, color: '#2c7a7b' },
-            { re: /биолог|хим/i, color: '#276749' }, { re: /музык|изо|мхк/i, color: '#b7791f' },
-            { re: /труд|технолог/i, color: '#9c4221' }, { re: /обж|обзр/i, color: '#c53030' }
-        ];
-        const FALLBACK_PALETTE = ['#3182ce','#2f855a','#6b46c1','#c05621','#b83280','#2c7a7b','#975a16','#553c9a','#b7791f','#9c4221','#c53030','#2b6cb0'];
+            let hasLoadError = false;
 
-        function getSubjectColor(subject) {
-            const s = String(subject || '').trim();
-            if (!s) return '#a0aec0';
-            for (let i = 0; i < SUBJECT_COLOR_MAP.length; i++) {
-                if (SUBJECT_COLOR_MAP[i].re.test(s)) return SUBJECT_COLOR_MAP[i].color;
-            }
-            let hash = 0;
-            for (let j = 0; j < s.length; j++) { hash = ((hash << 5) - hash + s.charCodeAt(j)) | 0; }
-            return FALLBACK_PALETTE[Math.abs(hash) % FALLBACK_PALETTE.length];
-        }
+            const SUBJECT_COLOR_MAP = [
+                { re: /физик/i, color: '#553c9a' }, { re: /физ/i, color: '#2f855a' },
+                { re: /информ/i, color: '#6b46c1' }, { re: /англ/i, color: '#c05621' },
+                { re: /матем|алгебр|геометр/i, color: '#2b6cb0' }, { re: /русск|литератур/i, color: '#b83280' },
+                { re: /истор|обществ/i, color: '#975a16' }, { re: /геогр/i, color: '#2c7a7b' },
+                { re: /биолог|хим/i, color: '#276749' }, { re: /музык|изо|мхк/i, color: '#b7791f' },
+                { re: /труд|технолог/i, color: '#9c4221' }, { re: /обж|обзр/i, color: '#c53030' }
+            ];
+            const FALLBACK_PALETTE = ['#3182ce','#2f855a','#6b46c1','#c05621','#b83280','#2c7a7b','#975a16','#553c9a','#b7791f','#9c4221','#c53030','#2b6cb0'];
 
-        function escapeHTML(value) {
-            return String(value == null ? '' : value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
-        }
-        function parseTime(timeStr) { const p = timeStr.split(':'); return parseInt(p[0], 10) * 60 + parseInt(p[1], 10); }
-        function getNowMinutes() { const d = new Date(); return d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60; }
-        function formatMinutes(minutes) {
-            if (!minutes || minutes <= 0) return '0 мин';
-            const r = Math.ceil(minutes);
-            if (r >= 60) { const h = Math.floor(r / 60); const m = r % 60; return m === 0 ? h + ' ч' : h + ' ч ' + m + ' мин'; }
-            return r + ' мин';
-        }
-        function getProgress(s, e) {
-            const n = getNowMinutes(), start = parseTime(s), end = parseTime(e);
-            if (n < start) return 0; if (n > end) return 100;
-            return ((n - start) / (end - start)) * 100;
-        }
-        function isEmptyLesson(v) {
-            const n = String(v == null ? '' : v).trim().toLowerCase();
-            return n === '' || n === 'нет урока' || n === 'нет' || n === '—' || n === '-';
-        }
-        function sortClasses(classes) {
-            const letters = "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ";
-            return classes.sort(function(a, b) {
-                const na = parseInt((a.match(/\d+/) || [0])[0], 10) || 0;
-                const nb = parseInt((b.match(/\d+/) || [0])[0], 10) || 0;
-                if (na !== nb) return na - nb;
-                const la = (a.match(/[А-Я]/) || [''])[0];
-                const lb = (b.match(/[А-Я]/) || [''])[0];
-                return letters.indexOf(la) - letters.indexOf(lb);
-            });
-        }
-
-        function getBreakInfo(idx) {
-            if (idx < 0 || idx >= LESSON_TIMES.length - 1) return null;
-            const cur = LESSON_TIMES[idx], next = LESSON_TIMES[idx + 1];
-            const dur = parseTime(next.start) - parseTime(cur.end);
-            if (dur <= 0) return null;
-            return { index: idx, start: cur.end, end: next.start, duration: dur, startMin: parseTime(cur.end), endMin: parseTime(next.start) };
-        }
-
-        function getCurrentPeriodInfo() {
-            const now = new Date(), t = now.getHours() * 60 + now.getMinutes(), dow = now.getDay();
-            if (dow === 0) return { type: 'sunday' };
-            for (let i = 0; i < LESSON_TIMES.length; i++) {
-                const l = LESSON_TIMES[i], s = parseTime(l.start), e = parseTime(l.end);
-                if (t >= s && t < e) return { type: 'lesson', num: l.num, start: l.start, end: l.end };
-            }
-            for (let i = 0; i < LESSON_TIMES.length; i++) {
-                const l = LESSON_TIMES[i], s = parseTime(l.start);
-                if (i > 0) {
-                    const pe = parseTime(LESSON_TIMES[i - 1].end);
-                    if (t >= pe && t < s) return { type: 'break', nextLesson: l.num, nextStart: l.start, remaining: s - t, breakIndex: i - 1 };
+            function getSubjectColor(subject) {
+                const s = String(subject || '').trim();
+                if (!s) return '#a0aec0';
+                for (let i = 0; i < SUBJECT_COLOR_MAP.length; i++) {
+                    if (SUBJECT_COLOR_MAP[i].re.test(s)) return SUBJECT_COLOR_MAP[i].color;
                 }
-                if (i === 0 && t < s) return { type: 'before', nextLesson: l.num, nextStart: l.start, remaining: s - t };
-            }
-            if (t >= parseTime(LESSON_TIMES[LESSON_TIMES.length - 1].end)) return { type: 'after' };
-            return { type: 'unknown' };
-        }
-
-        // Заглушка «понедельник после 16:00»: суббота с 16:00 до воскресенья 16:00
-        function isWeekendWaitWindow() {
-            const n = new Date();
-            const dow = n.getDay();
-            const t = n.getHours() * 60 + n.getMinutes();
-            const start = SUNDAY_ACTIVE_HOUR * 60; // 16:00
-            if (dow === 6) return t >= start;            // суббота с 16:00
-            if (dow === 0) return t < start;             // воскресенье до 16:00
-            return false;
-        }
-
-        function isSundayAfter16() {
-            const n = new Date();
-            return n.getDay() === 0 && n.getHours() >= SUNDAY_ACTIVE_HOUR;
-        }
-
-        // Заглушка «до 17:00»: будни (ПН–ПТ) с 16:00 до 17:00
-        function isWeekdayWaitWindow() {
-            const n = new Date();
-            const dow = n.getDay();
-            if (dow < 1 || dow > 5) return false;
-            const t = n.getHours() * 60 + n.getMinutes();
-            const start = CHECK_START_HOUR * 60 + CHECK_START_MINUTE; // 16:00
-            const end = UPDATE_HOUR * 60 + UPDATE_MINUTE;             // 17:00
-            return t >= start && t < end;
-        }
-
-        function getTargetDay() {
-            const now = new Date(), dow = now.getDay(), t = now.getHours() * 60 + now.getMinutes();
-            const lastEnd = parseTime(LESSON_TIMES[LESSON_TIMES.length - 1].end);
-            let target = dow;
-
-            if (dow === 0) {
-                // Воскресенье: показываем понедельник (после 16:00 — как актуальное).
-                target = 1;
-            } else if (dow === 6 && isWeekendWaitWindow()) {
-                // Суббота после 16:00: ждём расписание на понедельник.
-                target = 1;
-            } else if (t >= lastEnd) {
-                target = dow + 1;
-                if (target > 6) target = 1;
+                let hash = 0;
+                for (let j = 0; j < s.length; j++) { hash = ((hash << 5) - hash + s.charCodeAt(j)) | 0; }
+                return FALLBACK_PALETTE[Math.abs(hash) % FALLBACK_PALETTE.length];
             }
 
-            const key = DAYS_SHORT[target] || 'ПН';
-            const full = DAYS_FULL[target] || 'Понедельник';
+            function escapeHTML(value) {
+                return String(value == null ? '' : value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+            }
+            function parseTime(timeStr) { const p = timeStr.split(':'); return parseInt(p[0], 10) * 60 + parseInt(p[1], 10); }
+            function getNowMinutes() { const d = new Date(); return d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60; }
+            function formatMinutes(minutes) {
+                if (!minutes || minutes <= 0) return '0 мин';
+                const r = Math.ceil(minutes);
+                if (r >= 60) { const h = Math.floor(r / 60); const m = r % 60; return m === 0 ? h + ' ч' : h + ' ч ' + m + ' мин'; }
+                return r + ' мин';
+            }
+            function getProgress(s, e) {
+                const n = getNowMinutes(), start = parseTime(s), end = parseTime(e);
+                if (n < start) return 0; if (n > end) return 100;
+                return ((n - start) / (end - start)) * 100;
+            }
+            function isEmptyLesson(v) {
+                const n = String(v == null ? '' : v).trim().toLowerCase();
+                return n === '' || n === 'нет урока' || n === 'нет' || n === '—' || n === '-';
+            }
+            function sortClasses(classes) {
+                const letters = "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ";
+                return classes.sort(function(a, b) {
+                    const na = parseInt((a.match(/\d+/) || [0])[0], 10) || 0;
+                    const nb = parseInt((b.match(/\d+/) || [0])[0], 10) || 0;
+                    if (na !== nb) return na - nb;
+                    const la = (a.match(/[А-Я]/) || [''])[0];
+                    const lb = (b.match(/[А-Я]/) || [''])[0];
+                    return letters.indexOf(la) - letters.indexOf(lb);
+                });
+            }
 
-            if (!dataLoaded) return { key: key, full: full };
+            function getBreakInfo(idx) {
+                if (idx < 0 || idx >= LESSON_TIMES.length - 1) return null;
+                const cur = LESSON_TIMES[idx], next = LESSON_TIMES[idx + 1];
+                const dur = parseTime(next.start) - parseTime(cur.end);
+                if (dur <= 0) return null;
+                return { index: idx, start: cur.end, end: next.start, duration: dur, startMin: parseTime(cur.end), endMin: parseTime(next.start) };
+            }
 
-            if (weekDays[key] && Object.keys(weekDays[key]).length > 0) return { key: key, full: full };
-            for (let i = 0; i < DAYS_LIST.length; i++) {
-                const d = DAYS_LIST[i];
-                if (weekDays[d] && Object.keys(weekDays[d]).length > 0) {
-                    for (const num in DAYS_SHORT) {
-                        if (DAYS_SHORT[num] === d) {
-                            return { key: d, full: DAYS_FULL[num] || d };
+            function getCurrentPeriodInfo() {
+                const now = new Date(), t = now.getHours() * 60 + now.getMinutes(), dow = now.getDay();
+                if (dow === 0) return { type: 'sunday' };
+                for (let i = 0; i < LESSON_TIMES.length; i++) {
+                    const l = LESSON_TIMES[i], s = parseTime(l.start), e = parseTime(l.end);
+                    if (t >= s && t < e) return { type: 'lesson', num: l.num, start: l.start, end: l.end };
+                }
+                for (let i = 0; i < LESSON_TIMES.length; i++) {
+                    const l = LESSON_TIMES[i], s = parseTime(l.start);
+                    if (i > 0) {
+                        const pe = parseTime(LESSON_TIMES[i - 1].end);
+                        if (t >= pe && t < s) return { type: 'break', nextLesson: l.num, nextStart: l.start, remaining: s - t, breakIndex: i - 1 };
+                    }
+                    if (i === 0 && t < s) return { type: 'before', nextLesson: l.num, nextStart: l.start, remaining: s - t };
+                }
+                if (t >= parseTime(LESSON_TIMES[LESSON_TIMES.length - 1].end)) return { type: 'after' };
+                return { type: 'unknown' };
+            }
+
+            function isWeekendWaitWindow() {
+                const n = new Date();
+                const dow = n.getDay();
+                const t = n.getHours() * 60 + n.getMinutes();
+                const start = SUNDAY_ACTIVE_HOUR * 60;
+                if (dow === 6) return t >= start;
+                if (dow === 0) return t < start;
+                return false;
+            }
+
+            function isSundayAfter16() {
+                const n = new Date();
+                return n.getDay() === 0 && n.getHours() >= SUNDAY_ACTIVE_HOUR;
+            }
+
+            function isWeekdayWaitWindow() {
+                const n = new Date();
+                const dow = n.getDay();
+                if (dow < 1 || dow > 5) return false;
+                const t = n.getHours() * 60 + n.getMinutes();
+                const start = CHECK_START_HOUR * 60 + CHECK_START_MINUTE;
+                const end = UPDATE_HOUR * 60 + UPDATE_MINUTE;
+                return t >= start && t < end;
+            }
+
+            function getTargetDay() {
+                const now = new Date(), dow = now.getDay(), t = now.getHours() * 60 + now.getMinutes();
+                const lastEnd = parseTime(LESSON_TIMES[LESSON_TIMES.length - 1].end);
+                let target = dow;
+
+                if (dow === 0) {
+                    target = 1;
+                } else if (dow === 6 && isWeekendWaitWindow()) {
+                    target = 1;
+                } else if (t >= lastEnd) {
+                    target = dow + 1;
+                    if (target > 6) target = 1;
+                }
+
+                const key = DAYS_SHORT[target] || 'ПН';
+                const full = DAYS_FULL[target] || 'Понедельник';
+
+                if (!dataLoaded) return { key: key, full: full };
+
+                if (weekDays[key] && Object.keys(weekDays[key]).length > 0) return { key: key, full: full };
+                for (let i = 0; i < DAYS_LIST.length; i++) {
+                    const d = DAYS_LIST[i];
+                    if (weekDays[d] && Object.keys(weekDays[d]).length > 0) {
+                        for (const num in DAYS_SHORT) {
+                            if (DAYS_SHORT[num] === d) {
+                                return { key: d, full: DAYS_FULL[num] || d };
+                            }
                         }
+                        return { key: d, full: d };
                     }
-                    return { key: d, full: d };
                 }
-            }
-            return { key: key, full: full };
-        }
-
-        function getScheduleHash(data) {
-            const scheduleStr = JSON.stringify(data.schedule || data.primary || data);
-            let hash = 0;
-            for (let i = 0; i < scheduleStr.length; i++) {
-                const char = scheduleStr.charCodeAt(i);
-                hash = ((hash << 5) - hash) + char;
-                hash = hash & hash;
-            }
-            return hash.toString();
-        }
-
-        function isUpdatedToday(u) {
-            if (!u) return false;
-            const d = new Date(u); if (isNaN(d.getTime())) return false;
-            const fmt = function(x) { return x.toLocaleDateString('ru-RU', { timeZone: 'Europe/Moscow' }); };
-            return fmt(d) === fmt(new Date());
-        }
-
-        function checkIfScheduleIsNew(data) {
-            if (!data) return;
-            const currentHash = getScheduleHash(data);
-            let storedHash = null;
-            try { storedHash = localStorage.getItem(STORAGE_KEY_HASH); } catch(e) {}
-
-            const updated = data.updated || data.last_update || (data.meta && data.meta.updated) || null;
-            currentScheduleUpdated = updated;
-
-            if (storedHash && storedHash !== currentHash) {
-                updateConfirmed = true;
-                updateNotified = false;
-                hasLoadError = false;
-                showNotification('✅ Расписание обновлено!', 'success');
-                setBoardSync('online', 'Обновлено');
-            } else if (storedHash === null) {
-                updateConfirmed = true;
+                return { key: key, full: full };
             }
 
-            try { localStorage.setItem(STORAGE_KEY_HASH, currentHash); } catch(e) {}
-        }
+            function getScheduleHash(data) {
+                const scheduleStr = JSON.stringify(data.schedule || data.primary || data);
+                let hash = 0;
+                for (let i = 0; i < scheduleStr.length; i++) {
+                    const char = scheduleStr.charCodeAt(i);
+                    hash = ((hash << 5) - hash) + char;
+                    hash = hash & hash;
+                }
+                return hash.toString();
+            }
 
-        function checkUpdateDeadline() {
-            // В выходные дедлайн обновления не проверяем.
-            const dow = new Date().getDay();
-            if (dow === 0 || dow === 6) return;
+            function isUpdatedToday(u) {
+                if (!u) return false;
+                const d = new Date(u); if (isNaN(d.getTime())) return false;
+                const fmt = function(x) { return x.toLocaleDateString('ru-RU', { timeZone: 'Europe/Moscow' }); };
+                return fmt(d) === fmt(new Date());
+            }
 
-            const now = new Date();
-            const d = new Date();
-            d.setHours(UPDATE_HOUR, UPDATE_MINUTE, 0, 0);
+            function checkIfScheduleIsNew(data) {
+                if (!data) return;
+                const currentHash = getScheduleHash(data);
+                let storedHash = null;
+                try { storedHash = localStorage.getItem(STORAGE_KEY_HASH); } catch(e) {}
 
-            if (now >= d) {
-                if (!isUpdatedToday(currentScheduleUpdated)) {
-                    if (!updateNotified) {
-                        updateNotified = true;
-                        showNotification('⚠️ Расписание на сегодня ещё не обновилось. Проверьте позже.', 'warning');
-                        setBoardSync('offline', 'Нет обновления');
-                    }
-                } else {
+                const updated = data.updated || data.last_update || (data.meta && data.meta.updated) || null;
+                currentScheduleUpdated = updated;
+
+                if (storedHash && storedHash !== currentHash) {
+                    updateConfirmed = true;
                     updateNotified = false;
+                    hasLoadError = false;
+                    showNotification('✅ Расписание обновлено!', 'success');
+                    setBoardSync('online', 'Обновлено');
+                } else if (storedHash === null) {
                     updateConfirmed = true;
                 }
-            }
-        }
 
-        function scheduleUpdateChecks() {
-            if (updateCheckTimer) { clearInterval(updateCheckTimer); updateCheckTimer = null; }
-            if (updateDeadlineTimer) { clearTimeout(updateDeadlineTimer); updateDeadlineTimer = null; }
-            if (afterUpdateTimer) { clearTimeout(afterUpdateTimer); afterUpdateTimer = null; }
-            afterUpdateIndex = 0;
-
-            // В выходные проверки обновления не запускаем.
-            const dow = new Date().getDay();
-            if (dow === 0 || dow === 6) return;
-
-            const n = new Date(), s = new Date(), d = new Date();
-            s.setHours(CHECK_START_HOUR, CHECK_START_MINUTE, 0, 0);
-            d.setHours(UPDATE_HOUR, UPDATE_MINUTE, 0, 0);
-
-            if (n >= s && n < d) {
-                loadData();
-                updateCheckTimer = setInterval(function() {
-                    if (new Date() >= d) { clearInterval(updateCheckTimer); updateCheckTimer = null; checkUpdateDeadline(); return; }
-                    loadData();
-                }, CHECK_INTERVAL_MS);
-            }
-            const ms = d.getTime() - n.getTime();
-            if (ms > 0 && ms < 86400000) {
-                updateDeadlineTimer = setTimeout(function() {
-                    loadData();
-                    setTimeout(checkUpdateDeadline, 5000);
-                    startAfterUpdateChecks();
-                }, ms);
-            } else if (ms <= 0) {
-                startAfterUpdateChecks();
-            }
-        }
-
-        function startAfterUpdateChecks() {
-            if (afterUpdateTimer) { clearTimeout(afterUpdateTimer); afterUpdateTimer = null; }
-            afterUpdateIndex = 0;
-            runNextAfterUpdateCheck();
-        }
-
-        function runNextAfterUpdateCheck() {
-            if (afterUpdateIndex >= AFTER_UPDATE_CHECKS_MIN.length) return;
-            const minuteOffset = AFTER_UPDATE_CHECKS_MIN[afterUpdateIndex];
-            const now = new Date();
-            const target = new Date();
-            target.setHours(UPDATE_HOUR, UPDATE_MINUTE, 0, 0);
-            target.setMinutes(target.getMinutes() + minuteOffset);
-            const delay = target.getTime() - now.getTime();
-
-            if (delay <= 0) {
-                afterUpdateIndex++;
-                loadData();
-                setTimeout(checkUpdateDeadline, 3000);
-                runNextAfterUpdateCheck();
-                return;
+                try { localStorage.setItem(STORAGE_KEY_HASH, currentHash); } catch(e) {}
             }
 
-            afterUpdateTimer = setTimeout(function() {
-                afterUpdateIndex++;
-                loadData();
-                setTimeout(checkUpdateDeadline, 3000);
-                runNextAfterUpdateCheck();
-            }, delay);
-        }
+            function checkUpdateDeadline() {
+                const dow = new Date().getDay();
+                if (dow === 0 || dow === 6) return;
 
-        function getUpdateStatusText() {
-            if (hasLoadError && !dataLoaded) return '⚠️ Ошибка загрузки расписания';
-            if (isWeekendWaitWindow()) return '⏳ Расписание на понедельник после 16:00';
-            if (isWeekdayWaitWindow()) return '⏳ Расписание на завтра после 17:00';
-            if (updateNotified) return '⚠️ Расписание ещё не обновилось';
-            return null;
-        }
+                const now = new Date();
+                const d = new Date();
+                d.setHours(UPDATE_HOUR, UPDATE_MINUTE, 0, 0);
 
-        function saveSelectedClass(v) { try { if (v === 'all') localStorage.removeItem(STORAGE_KEY_CLASS); else localStorage.setItem(STORAGE_KEY_CLASS, v); } catch (e) {} }
-        function restoreSelectedClass() {
-            try {
-                const s = localStorage.getItem(STORAGE_KEY_CLASS), el = document.getElementById('mobileClassFilter');
-                if (el && s) { for (let i = 0; i < el.options.length; i++) { if (el.options[i].value === s) { el.value = s; return s; } } }
-            } catch (e) {}
-            return 'all';
-        }
-
-        function showNotification(m, t) {
-            const n = document.getElementById('notification'), e = document.getElementById('notificationMessage');
-            if (!n || !e) return;
-            e.textContent = m; n.className = 'notification ' + (t || 'info');
-            n.classList.add('show'); clearTimeout(n._h);
-            n._h = setTimeout(function() { n.classList.remove('show'); }, 6000);
-        }
-        function setBoardSync(st, msg) {
-            const s = document.getElementById('boardSync');
-            if (!s) return;
-            s.className = 'board-sync ' + st; s.textContent = msg;
-        }
-
-        function updateUpdatedLine() {
-            const el = document.getElementById('scheduleUpdated');
-            if (!el) return;
-            if (isWeekendWaitWindow() || isWeekdayWaitWindow()) { el.textContent = ''; el.classList.remove('composing'); }
-            else { el.textContent = lastUpdatedFormatted || '📅 загрузка…'; el.classList.remove('composing'); }
-        }
-
-        function loadData() {
-            dataRequestInFlight = false;
-            const statusEl = document.getElementById('scheduleStatus');
-            if (statusEl) statusEl.textContent = 'Загружаем расписание…';
-            hasLoadError = false;
-            setBoardSync('loading', 'Обновляем…');
-
-            const cb = (isWeekendWaitWindow() || isWeekdayWaitWindow()) ? Math.floor(Date.now() / 60000) : Math.floor(Date.now() / 3600000);
-
-            fetch('schedule.primary.json?t=' + cb, { cache: 'no-store' })
-                .then(function(r) { if (!r.ok) throw new Error('Код ' + r.status); return r.json(); })
-                .then(function(data) {
-                    const u = data.updated || data.last_update || (data.meta && data.meta.updated) || null;
-                    checkIfScheduleIsNew(data);
-                    if (u) {
-                        const d = new Date(u), f = !isNaN(d.getTime()) ? d.toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : null;
-                        lastUpdatedFormatted = f ? '📅 ' + f : '📅 дата не указана';
-                    } else { lastUpdatedFormatted = '📅 дата не указана'; }
-                    updateUpdatedLine();
-
-                    const sd = data.schedule ? (data.schedule.primary || data.schedule) : (data.primary || data);
-                    let hasDays = false;
-                    DAYS_LIST.forEach(function(day) {
-                        if (sd && sd[day]) {
-                            hasDays = true;
-                            const filtered = {};
-                            Object.keys(sd[day]).forEach(function(cls) { if (PRIMARY_CLASSES.indexOf(cls) !== -1) filtered[cls] = sd[day][cls]; });
-                            weekDays[day] = Object.keys(filtered).length > 0 ? filtered : {};
+                if (now >= d) {
+                    if (!isUpdatedToday(currentScheduleUpdated)) {
+                        if (!updateNotified) {
+                            updateNotified = true;
+                            showNotification('⚠️ Расписание на сегодня ещё не обновилось. Проверьте позже.', 'warning');
+                            setBoardSync('offline', 'Нет обновления');
                         }
-                    });
-                    if (!hasDays) DAYS_LIST.forEach(function(d) { weekDays[d] = {}; });
-
-                    if (statusEl) statusEl.textContent = 'Расписание обновлено.';
-                    processLoadedData();
-                    if (!updateNotified) setBoardSync('online', 'Актуально');
-                })
-                .catch(function(e) {
-                    console.warn('Ошибка:', e.message);
-                    hasLoadError = true;
-                    if (statusEl) statusEl.textContent = 'Не удалось загрузить расписание.';
-                    lastUpdatedFormatted = '📅 ошибка загрузки';
-                    updateUpdatedLine();
-                    setBoardSync('offline', 'Нет связи');
-                    if (!dataLoaded) renderTiles();
-                })
-                .finally(function() { dataRequestInFlight = false; });
-        }
-
-        function processLoadedData() {
-            DAYS_LIST.forEach(function(day) {
-                const dd = weekDays[day] || {};
-                PRIMARY_CLASSES.forEach(function(cls) {
-                    if (!dd[cls]) { dd[cls] = []; for (let i = 0; i < MAX_LESSONS; i++) dd[cls].push(['', '']); }
-                    else { while (dd[cls].length < MAX_LESSONS) dd[cls].push(['', '']); }
-                });
-                weekDays[day] = dd;
-            });
-            dataLoaded = true;
-            renderTiles();
-        }
-
-        function getStateKey() {
-            const target = getTargetDay(), info = getCurrentPeriodInfo();
-            let active = 0, breakKey = '';
-            if (info.type === 'lesson') active = info.num;
-            else if (info.type === 'break') { active = Math.max(0, info.nextLesson - 1); breakKey = 'b' + info.breakIndex; }
-            else if (info.type === 'before') active = Math.max(0, info.nextLesson - 1);
-            const sel = document.getElementById('mobileClassFilter');
-            let overlayState = 'N';
-            if (hasLoadError && !dataLoaded) overlayState = 'E';
-            else if (isWeekendWaitWindow()) overlayState = 'S';
-            else if (isWeekdayWaitWindow()) overlayState = 'V';
-            else if (updateNotified) overlayState = 'W';
-            return target.key + '|' + info.type + '|' + active + '|' + breakKey + '|' + (sel ? sel.value : 'all') + '|' + overlayState;
-        }
-
-        function getUpdateOverlayState() {
-            if (hasLoadError && !dataLoaded) return 'error';
-            if (isWeekendWaitWindow()) return 'weekend_wait';
-            if (isWeekdayWaitWindow()) return 'weekday_wait';
-            if (updateNotified) return 'warning';
-            return null;
-        }
-
-        function buildUpdateOverlayHTML(state) {
-            if (state === 'weekend_wait') {
-                return '<div class="update-overlay">' +
-                    '<div class="update-emoji">🎅</div>' +
-                    '<div class="update-title">Расписание на понедельник</div>' +
-                    '<div class="update-subtitle">Появится в воскресенье после <strong>16:00</strong>.</div>' +
-                    '<div class="update-dots"><span></span><span></span><span></span></div>' +
-                '</div>';
-            }
-
-            if (state === 'weekday_wait') {
-                return '<div class="update-overlay">' +
-                    '<div class="update-emoji">🎅</div>' +
-                    '<div class="update-title">Расписание на завтра</div>' +
-                    '<div class="update-subtitle">Появится сегодня после <strong>17:00</strong>.</div>' +
-                    '<div class="update-dots"><span></span><span></span><span></span></div>' +
-                '</div>';
-            }
-
-            if (state === 'error') {
-                return '<div class="update-overlay is-error">' +
-                    '<div class="update-emoji">📡</div>' +
-                    '<div class="update-title">Ошибка загрузки</div>' +
-                    '<div class="update-subtitle">Не удалось получить файл расписания. Проверьте интернет-соединение.</div>' +
-                    '<button class="update-retry-btn" onclick="loadData()">🔄 Повторить попытку</button>' +
-                '</div>';
-            }
-
-            return '<div class="update-overlay is-warning">' +
-                '<div class="update-title">Расписание ещё не обновилось</div>' +
-                '<div class="update-subtitle">Попробуйте перезагрузить страницу позже</div>' +
-                '<div class="update-dots"><span></span><span></span><span></span></div>' +
-            '</div>';
-        }
-
-        function renderTiles() {
-            const tv = document.getElementById('tilesView');
-            if (!tv) return;
-
-            const os = getUpdateOverlayState();
-            if (os) {
-                tv.innerHTML = buildUpdateOverlayHTML(os);
-                lastStateKey = getStateKey();
-                return;
-            }
-
-            if (!dataLoaded && Object.keys(weekDays).length === 0) return;
-
-            const target = getTargetDay(), dayKey = target.key;
-            let currentLesson = 0;
-            const info = getCurrentPeriodInfo();
-            if (info.type === 'lesson') currentLesson = info.num;
-            else if (info.type === 'break' || info.type === 'before') { currentLesson = info.nextLesson - 1; if (currentLesson < 0) currentLesson = 0; }
-
-            document.getElementById('currentPeriod').textContent = getPeriodText();
-
-            const dd = weekDays[dayKey];
-            if (!dd || Object.keys(dd).length === 0) { tv.innerHTML = '<div class="schedule-empty">📌 Нет расписания на ' + target.full + '</div>'; return; }
-
-            let classes = Object.keys(dd).filter(function(c) { return PRIMARY_CLASSES.indexOf(c) !== -1; });
-            if (classes.length === 0) classes = PRIMARY_CLASSES.slice();
-            classes = sortClasses(classes);
-
-            const sel = document.getElementById('mobileClassFilter'), selected = sel ? sel.value : 'all';
-            if (selected !== 'all' && classes.indexOf(selected) !== -1) classes = [selected];
-
-            const activeBreak = (info.type === 'break') ? info.breakIndex : -1;
-            let html = '';
-
-            classes.forEach(function(cls) {
-                const lessons = dd[cls] || [];
-                // Снежная шапка с декоративными снежинками
-                html += '<div class="tiles-class-header">' +
-                            '<span class="snow-inner">❄</span>' +
-                            '<span class="class-name">❄ ' + escapeHTML(cls) + '</span>' +
-                            '<span class="class-day">' + escapeHTML(target.full) + '</span>' +
-                        '</div>';
-
-                let lastLessonIndex = -1;
-                for (let i = MAX_LESSONS - 1; i >= 0; i--) {
-                    const l = lessons[i];
-                    if (l && !isEmptyLesson(Array.isArray(l) ? l[0] : (l.subject || l[0]))) {
-                        lastLessonIndex = i;
-                        break;
-                    }
-                }
-
-                let limit = Math.max(0, lastLessonIndex + 1);
-                if (lastLessonIndex === -1) limit = 1;
-
-                for (let i = 0; i < limit; i++) {
-                    const ln = i + 1, l = lessons[i] || ['', ''];
-                    const sub = Array.isArray(l) ? l[0] : (l.subject || l[0] || '');
-                    const cab = Array.isArray(l) ? l[1] : (l.room || l[1] || '');
-                    const has = !isEmptyLesson(sub), isCur = (ln === currentLesson);
-                    const t = LESSON_TIMES[i], tr = t.start + '–' + t.end;
-
-                    html += '<div class="tiles-row' + (isCur ? ' current-lesson-row' : '') + '"><div class="tile-number">' + ln + '</div>';
-                    if (has) {
-                        const isAct = isCur && info.type === 'lesson';
-                        const prog = isAct ? getProgress(t.start, t.end) : 0;
-                        const color = getSubjectColor(sub);
-                        html += '<div class="tile-subject' + (isAct ? ' active-lesson' : '') + '" style="--subject-color:' + color + '">';
-                        if (isAct) html += '<div class="lesson-progress-bar" data-start="' + t.start + '" data-end="' + t.end + '" style="width:' + prog.toFixed(1) + '%"></div>';
-                        html += '<div class="subject-line"><span class="subject-name">' + escapeHTML(sub) + '</span><span class="lesson-meta">' + tr + '</span></div>';
-                        if (cab && cab.trim() !== '') html += '<span class="subject-room">каб. ' + escapeHTML(cab) + '</span>';
-                        html += '</div>';
                     } else {
-                        html += '<div class="tile-subject empty-tile"><div class="subject-line"><span class="subject-name">нет урока</span><span class="lesson-meta">' + tr + '</span></div></div>';
-                    }
-                    html += '</div>';
-
-                    if (ln < MAX_LESSONS && i === activeBreak) {
-                        const b = getBreakInfo(i);
-                        if (b) {
-                            const bp = getProgress(b.start, b.end);
-                            html += '<div class="tiles-break-row current-break-row"><div class="break-progress" data-start="' + b.start + '" data-end="' + b.end + '" style="width:' + bp.toFixed(1) + '%"></div><div class="break-content"><span class="break-time">⏸ ' + b.start + '–' + b.end + '</span><span class="break-right"><span class="break-duration">' + b.duration + ' мин</span><span class="break-status">идёт</span></span></div></div>';
-                        }
+                        updateNotified = false;
+                        updateConfirmed = true;
                     }
                 }
-            });
-
-            tv.innerHTML = html;
-            lastStateKey = getStateKey();
-        }
-
-        function getPeriodText() {
-            const txt = getUpdateStatusText();
-            if (txt) return txt;
-            const info = getCurrentPeriodInfo();
-            if (info.type === 'sunday') {
-                return isSundayAfter16() ? '📅 Расписание на понедельник' : '⏳ Расписание на понедельник после 16:00';
             }
-            if (info.type === 'lesson') return '📖 ' + info.num + '-й урок · ' + info.start + '–' + info.end;
-            if (info.type === 'break') { const b = getBreakInfo(info.breakIndex), t = b ? (b.start + '–' + b.end) : ''; return '⏸ Перемена · ' + t + ' · осталось ' + formatMinutes(info.remaining); }
-            if (info.type === 'before') return '⏳ До начала · ' + formatMinutes(info.remaining);
-            if (info.type === 'after') { const n = new Date(), nd = n.getDay() + 1; if (nd > 6) nd = 1; return 'Изменения на ' + (DAYS_FULL[nd] || '').toLowerCase(); }
-            return 'Загрузка…';
-        }
 
-        function tick() {
-            const p = document.getElementById('currentPeriod');
-            if (p) p.textContent = getPeriodText();
-            updateUpdatedLine();
+            function scheduleUpdateChecks() {
+                if (updateCheckTimer) { clearInterval(updateCheckTimer); updateCheckTimer = null; }
+                if (updateDeadlineTimer) { clearTimeout(updateDeadlineTimer); updateDeadlineTimer = null; }
+                if (afterUpdateTimer) { clearTimeout(afterUpdateTimer); afterUpdateTimer = null; }
+                afterUpdateIndex = 0;
 
-            const os = getUpdateOverlayState();
-            if (os) {
-                const tv = document.getElementById('tilesView');
-                if (os === 'error' && tv && tv.querySelector('.update-overlay.is-error')) {
+                const dow = new Date().getDay();
+                if (dow === 0 || dow === 6) return;
+
+                const n = new Date(), s = new Date(), d = new Date();
+                s.setHours(CHECK_START_HOUR, CHECK_START_MINUTE, 0, 0);
+                d.setHours(UPDATE_HOUR, UPDATE_MINUTE, 0, 0);
+
+                if (n >= s && n < d) {
+                    loadData();
+                    updateCheckTimer = setInterval(function() {
+                        if (new Date() >= d) { clearInterval(updateCheckTimer); updateCheckTimer = null; checkUpdateDeadline(); return; }
+                        loadData();
+                    }, CHECK_INTERVAL_MS);
+                }
+                const ms = d.getTime() - n.getTime();
+                if (ms > 0 && ms < 86400000) {
+                    updateDeadlineTimer = setTimeout(function() {
+                        loadData();
+                        setTimeout(checkUpdateDeadline, 5000);
+                        startAfterUpdateChecks();
+                    }, ms);
+                } else if (ms <= 0) {
+                    startAfterUpdateChecks();
+                }
+            }
+
+            function startAfterUpdateChecks() {
+                if (afterUpdateTimer) { clearTimeout(afterUpdateTimer); afterUpdateTimer = null; }
+                afterUpdateIndex = 0;
+                runNextAfterUpdateCheck();
+            }
+
+            function runNextAfterUpdateCheck() {
+                if (afterUpdateIndex >= AFTER_UPDATE_CHECKS_MIN.length) return;
+                const minuteOffset = AFTER_UPDATE_CHECKS_MIN[afterUpdateIndex];
+                const now = new Date();
+                const target = new Date();
+                target.setHours(UPDATE_HOUR, UPDATE_MINUTE, 0, 0);
+                target.setMinutes(target.getMinutes() + minuteOffset);
+                const delay = target.getTime() - now.getTime();
+
+                if (delay <= 0) {
+                    afterUpdateIndex++;
+                    loadData();
+                    setTimeout(checkUpdateDeadline, 3000);
+                    runNextAfterUpdateCheck();
                     return;
                 }
-                if (tv && tv.querySelector('.update-overlay')) {
-                    tv.innerHTML = buildUpdateOverlayHTML(os);
-                } else {
-                    renderTiles();
-                }
-                return;
+
+                afterUpdateTimer = setTimeout(function() {
+                    afterUpdateIndex++;
+                    loadData();
+                    setTimeout(checkUpdateDeadline, 3000);
+                    runNextAfterUpdateCheck();
+                }, delay);
             }
 
-            if (!dataLoaded) return;
+            function getUpdateStatusText() {
+                if (hasLoadError && !dataLoaded) return '⚠️ Ошибка загрузки расписания';
+                if (isWeekendWaitWindow()) return '⏳ Расписание на понедельник после 16:00';
+                if (isWeekdayWaitWindow()) return '⏳ Расписание на завтра после 17:00';
+                if (updateNotified) return '⚠️ Расписание ещё не обновилось';
+                return null;
+            }
 
-            const key = getStateKey();
-            if (key !== lastStateKey) { renderTiles(); return; }
+            function saveSelectedClass(v) { try { if (v === 'all') localStorage.removeItem(STORAGE_KEY_CLASS); else localStorage.setItem(STORAGE_KEY_CLASS, v); } catch (e) {} }
+            function restoreSelectedClass() {
+                try {
+                    const s = localStorage.getItem(STORAGE_KEY_CLASS), el = document.getElementById('mobileClassFilter');
+                    if (el && s) { for (let i = 0; i < el.options.length; i++) { if (el.options[i].value === s) { el.value = s; return s; } } }
+                } catch (e) {}
+                return 'all';
+            }
 
-            document.querySelectorAll('.lesson-progress-bar').forEach(function(b) {
-                if (b.dataset.start && b.dataset.end) b.style.width = getProgress(b.dataset.start, b.dataset.end).toFixed(1) + '%';
-            });
-            document.querySelectorAll('.tiles-break-row.current-break-row .break-progress').forEach(function(b) {
-                if (b.dataset.start && b.dataset.end) b.style.width = getProgress(b.dataset.start, b.dataset.end).toFixed(1) + '%';
-            });
-        }
+            function showNotification(m, t) {
+                const n = document.getElementById('notification'), e = document.getElementById('notificationMessage');
+                if (!n || !e) return;
+                e.textContent = m; n.className = 'notification ' + (t || 'info');
+                n.classList.add('show'); clearTimeout(n._h);
+                n._h = setTimeout(function() { n.classList.remove('show'); }, 6000);
+            }
+            function setBoardSync(st, msg) {
+                const s = document.getElementById('boardSync');
+                if (!s) return;
+                s.className = 'board-sync ' + st; s.textContent = msg;
+            }
 
-        document.addEventListener('DOMContentLoaded', function() {
-            document.getElementById('appVersion').textContent = APP_VERSION;
-
-            (function startClock() {
-                const el = document.getElementById('clockContainer');
+            function updateUpdatedLine() {
+                const el = document.getElementById('scheduleUpdated');
                 if (!el) return;
-                function pad(n) { return String(n).padStart(2, '0'); }
-                function upd() {
-                    const d = new Date();
-                    el.innerHTML = '<span class="digital-time">' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + '<span class="seconds">:' + pad(d.getSeconds()) + '</span></span><span class="day">' + (DAYS_FULL[d.getDay()] || '') + '</span>';
+                if (isWeekendWaitWindow() || isWeekdayWaitWindow()) { el.textContent = ''; el.classList.remove('composing'); }
+                else { el.textContent = lastUpdatedFormatted || '📅 загрузка…'; el.classList.remove('composing'); }
+            }
+
+            function loadData() {
+                dataRequestInFlight = false;
+                const statusEl = document.getElementById('scheduleStatus');
+                if (statusEl) statusEl.textContent = 'Загружаем расписание…';
+                hasLoadError = false;
+                setBoardSync('loading', 'Обновляем…');
+
+                const cb = (isWeekendWaitWindow() || isWeekdayWaitWindow()) ? Math.floor(Date.now() / 60000) : Math.floor(Date.now() / 3600000);
+
+                fetch('schedule.primary.json?t=' + cb, { cache: 'no-store' })
+                    .then(function(r) { if (!r.ok) throw new Error('Код ' + r.status); return r.json(); })
+                    .then(function(data) {
+                        const u = data.updated || data.last_update || (data.meta && data.meta.updated) || null;
+                        checkIfScheduleIsNew(data);
+                        if (u) {
+                            const d = new Date(u), f = !isNaN(d.getTime()) ? d.toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : null;
+                            lastUpdatedFormatted = f ? '📅 ' + f : '📅 дата не указана';
+                        } else { lastUpdatedFormatted = '📅 дата не указана'; }
+                        updateUpdatedLine();
+
+                        const sd = data.schedule ? (data.schedule.primary || data.schedule) : (data.primary || data);
+                        let hasDays = false;
+                        DAYS_LIST.forEach(function(day) {
+                            if (sd && sd[day]) {
+                                hasDays = true;
+                                const filtered = {};
+                                Object.keys(sd[day]).forEach(function(cls) { if (PRIMARY_CLASSES.indexOf(cls) !== -1) filtered[cls] = sd[day][cls]; });
+                                weekDays[day] = Object.keys(filtered).length > 0 ? filtered : {};
+                            }
+                        });
+                        if (!hasDays) DAYS_LIST.forEach(function(d) { weekDays[d] = {}; });
+
+                        if (statusEl) statusEl.textContent = 'Расписание обновлено.';
+                        processLoadedData();
+                        if (!updateNotified) setBoardSync('online', 'Актуально');
+                    })
+                    .catch(function(e) {
+                        console.warn('Ошибка:', e.message);
+                        hasLoadError = true;
+                        if (statusEl) statusEl.textContent = 'Не удалось загрузить расписание.';
+                        lastUpdatedFormatted = '📅 ошибка загрузки';
+                        updateUpdatedLine();
+                        setBoardSync('offline', 'Нет связи');
+                        if (!dataLoaded) renderTiles();
+                    })
+                    .finally(function() { dataRequestInFlight = false; });
+            }
+
+            function processLoadedData() {
+                DAYS_LIST.forEach(function(day) {
+                    const dd = weekDays[day] || {};
+                    PRIMARY_CLASSES.forEach(function(cls) {
+                        if (!dd[cls]) { dd[cls] = []; for (let i = 0; i < MAX_LESSONS; i++) dd[cls].push(['', '']); }
+                        else { while (dd[cls].length < MAX_LESSONS) dd[cls].push(['', '']); }
+                    });
+                    weekDays[day] = dd;
+                });
+                dataLoaded = true;
+                renderTiles();
+            }
+
+            function getStateKey() {
+                const target = getTargetDay(), info = getCurrentPeriodInfo();
+                let active = 0, breakKey = '';
+                if (info.type === 'lesson') active = info.num;
+                else if (info.type === 'break') { active = Math.max(0, info.nextLesson - 1); breakKey = 'b' + info.breakIndex; }
+                else if (info.type === 'before') active = Math.max(0, info.nextLesson - 1);
+                const sel = document.getElementById('mobileClassFilter');
+                let overlayState = 'N';
+                if (hasLoadError && !dataLoaded) overlayState = 'E';
+                else if (isWeekendWaitWindow()) overlayState = 'S';
+                else if (isWeekdayWaitWindow()) overlayState = 'V';
+                else if (updateNotified) overlayState = 'W';
+                return target.key + '|' + info.type + '|' + active + '|' + breakKey + '|' + (sel ? sel.value : 'all') + '|' + overlayState;
+            }
+
+            function getUpdateOverlayState() {
+                if (hasLoadError && !dataLoaded) return 'error';
+                if (isWeekendWaitWindow()) return 'weekend_wait';
+                if (isWeekdayWaitWindow()) return 'weekday_wait';
+                if (updateNotified) return 'warning';
+                return null;
+            }
+
+            function buildUpdateOverlayHTML(state) {
+                if (state === 'weekend_wait') {
+                    return '<div class="update-overlay">' +
+                        '<div class="update-emoji">🎅</div>' +
+                        '<div class="update-title">Расписание на понедельник</div>' +
+                        '<div class="update-subtitle">Появится в воскресенье после <strong>16:00</strong>.</div>' +
+                        '<div class="update-dots"><span></span><span></span><span></span></div>' +
+                    '</div>';
                 }
-                upd(); setInterval(upd, 1000);
-            })();
 
-            window.addEventListener('beforeinstallprompt', function(e) {
-                e.preventDefault();
-                const p = document.getElementById('pwaNotification');
-                if (p) p.style.display = 'block';
-            });
+                if (state === 'weekday_wait') {
+                    return '<div class="update-overlay">' +
+                        '<div class="update-emoji">🎅</div>' +
+                        '<div class="update-title">Расписание на завтра</div>' +
+                        '<div class="update-subtitle">Появится сегодня после <strong>17:00</strong>.</div>' +
+                        '<div class="update-dots"><span></span><span></span><span></span></div>' +
+                    '</div>';
+                }
 
-            restoreSelectedClass();
-            const sel = document.getElementById('mobileClassFilter');
-            if (sel) {
-                sel.addEventListener('change', function() {
-                    saveSelectedClass(this.value);
-                    renderTiles();
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                if (state === 'error') {
+                    return '<div class="update-overlay is-error">' +
+                        '<div class="update-emoji">📡</div>' +
+                        '<div class="update-title">Ошибка загрузки</div>' +
+                        '<div class="update-subtitle">Не удалось получить файл расписания. Проверьте интернет-соединение.</div>' +
+                        '<button class="update-retry-btn" onclick="loadData()">🔄 Повторить попытку</button>' +
+                    '</div>';
+                }
+
+                return '<div class="update-overlay is-warning">' +
+                    '<div class="update-title">Расписание ещё не обновилось</div>' +
+                    '<div class="update-subtitle">Попробуйте перезагрузить страницу позже</div>' +
+                    '<div class="update-dots"><span></span><span></span><span></span></div>' +
+                '</div>';
+            }
+
+            function renderTiles() {
+                const tv = document.getElementById('tilesView');
+                if (!tv) return;
+
+                const os = getUpdateOverlayState();
+                if (os) {
+                    tv.innerHTML = buildUpdateOverlayHTML(os);
+                    lastStateKey = getStateKey();
+                    return;
+                }
+
+                if (!dataLoaded && Object.keys(weekDays).length === 0) return;
+
+                const target = getTargetDay(), dayKey = target.key;
+                let currentLesson = 0;
+                const info = getCurrentPeriodInfo();
+                if (info.type === 'lesson') currentLesson = info.num;
+                else if (info.type === 'break' || info.type === 'before') { currentLesson = info.nextLesson - 1; if (currentLesson < 0) currentLesson = 0; }
+
+                document.getElementById('currentPeriod').textContent = getPeriodText();
+
+                const dd = weekDays[dayKey];
+                if (!dd || Object.keys(dd).length === 0) { tv.innerHTML = '<div class="schedule-empty">📌 Нет расписания на ' + target.full + '</div>'; return; }
+
+                let classes = Object.keys(dd).filter(function(c) { return PRIMARY_CLASSES.indexOf(c) !== -1; });
+                if (classes.length === 0) classes = PRIMARY_CLASSES.slice();
+                classes = sortClasses(classes);
+
+                const sel = document.getElementById('mobileClassFilter'), selected = sel ? sel.value : 'all';
+                if (selected !== 'all' && classes.indexOf(selected) !== -1) classes = [selected];
+
+                const activeBreak = (info.type === 'break') ? info.breakIndex : -1;
+                let html = '';
+
+                classes.forEach(function(cls) {
+                    const lessons = dd[cls] || [];
+                    html += '<div class="tiles-class-header">' +
+                                '<span class="snow-inner">❄</span>' +
+                                '<span class="class-name">❄ ' + escapeHTML(cls) + '</span>' +
+                                '<span class="class-day">' + escapeHTML(target.full) + '</span>' +
+                            '</div>';
+
+                    let lastLessonIndex = -1;
+                    for (let i = MAX_LESSONS - 1; i >= 0; i--) {
+                        const l = lessons[i];
+                        if (l && !isEmptyLesson(Array.isArray(l) ? l[0] : (l.subject || l[0]))) {
+                            lastLessonIndex = i;
+                            break;
+                        }
+                    }
+
+                    let limit = Math.max(0, lastLessonIndex + 1);
+                    if (lastLessonIndex === -1) limit = 1;
+
+                    for (let i = 0; i < limit; i++) {
+                        const ln = i + 1, l = lessons[i] || ['', ''];
+                        const sub = Array.isArray(l) ? l[0] : (l.subject || l[0] || '');
+                        const cab = Array.isArray(l) ? l[1] : (l.room || l[1] || '');
+                        const has = !isEmptyLesson(sub), isCur = (ln === currentLesson);
+                        const t = LESSON_TIMES[i], tr = t.start + '–' + t.end;
+
+                        html += '<div class="tiles-row' + (isCur ? ' current-lesson-row' : '') + '"><div class="tile-number">' + ln + '</div>';
+                        if (has) {
+                            const isAct = isCur && info.type === 'lesson';
+                            const prog = isAct ? getProgress(t.start, t.end) : 0;
+                            const color = getSubjectColor(sub);
+                            html += '<div class="tile-subject' + (isAct ? ' active-lesson' : '') + '" style="--subject-color:' + color + '">';
+                            if (isAct) html += '<div class="lesson-progress-bar" data-start="' + t.start + '" data-end="' + t.end + '" style="width:' + prog.toFixed(1) + '%"></div>';
+                            html += '<div class="subject-line"><span class="subject-name">' + escapeHTML(sub) + '</span><span class="lesson-meta">' + tr + '</span></div>';
+                            if (cab && cab.trim() !== '') html += '<span class="subject-room">каб. ' + escapeHTML(cab) + '</span>';
+                            html += '</div>';
+                        } else {
+                            html += '<div class="tile-subject empty-tile"><div class="subject-line"><span class="subject-name">нет урока</span><span class="lesson-meta">' + tr + '</span></div></div>';
+                        }
+                        html += '</div>';
+
+                        if (ln < MAX_LESSONS && i === activeBreak) {
+                            const b = getBreakInfo(i);
+                            if (b) {
+                                const bp = getProgress(b.start, b.end);
+                                html += '<div class="tiles-break-row current-break-row"><div class="break-progress" data-start="' + b.start + '" data-end="' + b.end + '" style="width:' + bp.toFixed(1) + '%"></div><div class="break-content"><span class="break-time">⏸ ' + b.start + '–' + b.end + '</span><span class="break-right"><span class="break-duration">' + b.duration + ' мин</span><span class="break-status">идёт</span></span></div></div>';
+                            }
+                        }
+                    }
+                });
+
+                tv.innerHTML = html;
+                lastStateKey = getStateKey();
+            }
+
+            function getPeriodText() {
+                const txt = getUpdateStatusText();
+                if (txt) return txt;
+                const info = getCurrentPeriodInfo();
+                if (info.type === 'sunday') {
+                    return isSundayAfter16() ? '📅 Расписание на понедельник' : '⏳ Расписание на понедельник после 16:00';
+                }
+                if (info.type === 'lesson') return '📖 ' + info.num + '-й урок · ' + info.start + '–' + info.end;
+                if (info.type === 'break') { const b = getBreakInfo(info.breakIndex), t = b ? (b.start + '–' + b.end) : ''; return '⏸ Перемена · ' + t + ' · осталось ' + formatMinutes(info.remaining); }
+                if (info.type === 'before') return '⏳ До начала · ' + formatMinutes(info.remaining);
+                if (info.type === 'after') { const n = new Date(), nd = n.getDay() + 1; if (nd > 6) nd = 1; return 'Изменения на ' + (DAYS_FULL[nd] || '').toLowerCase(); }
+                return 'Загрузка…';
+            }
+
+            function tick() {
+                const p = document.getElementById('currentPeriod');
+                if (p) p.textContent = getPeriodText();
+                updateUpdatedLine();
+
+                const os = getUpdateOverlayState();
+                if (os) {
+                    const tv = document.getElementById('tilesView');
+                    if (os === 'error' && tv && tv.querySelector('.update-overlay.is-error')) {
+                        return;
+                    }
+                    if (tv && tv.querySelector('.update-overlay')) {
+                        tv.innerHTML = buildUpdateOverlayHTML(os);
+                    } else {
+                        renderTiles();
+                    }
+                    return;
+                }
+
+                if (!dataLoaded) return;
+
+                const key = getStateKey();
+                if (key !== lastStateKey) { renderTiles(); return; }
+
+                document.querySelectorAll('.lesson-progress-bar').forEach(function(b) {
+                    if (b.dataset.start && b.dataset.end) b.style.width = getProgress(b.dataset.start, b.dataset.end).toFixed(1) + '%';
+                });
+                document.querySelectorAll('.tiles-break-row.current-break-row .break-progress').forEach(function(b) {
+                    if (b.dataset.start && b.dataset.end) b.style.width = getProgress(b.dataset.start, b.dataset.end).toFixed(1) + '%';
                 });
             }
 
-            setInterval(tick, 1000);
-            loadData();
-            scheduleUpdateChecks();
-            setInterval(loadData, DATA_REFRESH_INTERVAL_MS);
+            document.addEventListener('DOMContentLoaded', function() {
+                document.getElementById('appVersion').textContent = APP_VERSION;
 
-            document.addEventListener('visibilitychange', function() {
-                if (!document.hidden) { loadData(); scheduleUpdateChecks(); }
+                (function startClock() {
+                    const el = document.getElementById('clockContainer');
+                    if (!el) return;
+                    function pad(n) { return String(n).padStart(2, '0'); }
+                    function upd() {
+                        const d = new Date();
+                        el.innerHTML = '<span class="digital-time">' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + '<span class="seconds">:' + pad(d.getSeconds()) + '</span></span><span class="day">' + (DAYS_FULL[d.getDay()] || '') + '</span>';
+                    }
+                    upd(); setInterval(upd, 1000);
+                })();
+
+                window.addEventListener('beforeinstallprompt', function(e) {
+                    e.preventDefault();
+                    const p = document.getElementById('pwaNotification');
+                    if (p) p.style.display = 'block';
+                });
+
+                restoreSelectedClass();
+                const sel = document.getElementById('mobileClassFilter');
+                if (sel) {
+                    sel.addEventListener('change', function() {
+                        saveSelectedClass(this.value);
+                        renderTiles();
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    });
+                }
+
+                setInterval(tick, 1000);
+                loadData();
+                scheduleUpdateChecks();
+                setInterval(loadData, DATA_REFRESH_INTERVAL_MS);
+
+                document.addEventListener('visibilitychange', function() {
+                    if (!document.hidden) { loadData(); scheduleUpdateChecks(); }
+                });
+                window.addEventListener('online', function() { loadData(); scheduleUpdateChecks(); });
+
+                console.log('✅ Расписание v' + APP_VERSION);
             });
-            window.addEventListener('online', function() { loadData(); scheduleUpdateChecks(); });
-
-            console.log('✅ Расписание v' + APP_VERSION);
-        });
+        })();
     </script>
 </body>
 </html>
