@@ -13,8 +13,29 @@
     --accent-soft: #ebf4ff; --success: #2f855a; --danger: #c53030;
     --warning: #c05621; --purple: #6b46c1; --border: #e2e8f0;
     --bg: #f7fafc; --card: #ffffff; --text: #2d3748; --text-soft: #718096;
+    --grid-bg: #ffffff;
   }
   html { -webkit-text-size-adjust: 100%; }
+
+  /* ===== ТЁМНАЯ ТЕМА ===== */
+  html.dark {
+    --primary: #90cdf4;
+    --day-bg: #1a2a3f;
+    --primary-light: #63b3ed;
+    --accent: #4299e1;
+    --accent-soft: #1a365d;
+    --success: #48bb78;
+    --danger: #fc8181;
+    --warning: #ed8936;
+    --purple: #b794f4;
+    --border: #2d3748;
+    --bg: #1a202c;
+    --card: #252f3f;
+    --text: #e2e8f0;
+    --text-soft: #a0aec0;
+    --grid-bg: #252f3f;
+  }
+
   body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     background: var(--bg); color: var(--text); line-height: 1.5;
@@ -22,14 +43,22 @@
     padding-left: max(16px, env(safe-area-inset-left));
     padding-right: max(16px, env(safe-area-inset-right));
     min-height: 100%;
+    transition: background 0.3s, color 0.3s;
   }
-  .container { max-width: 1200px; margin: 0 auto; }
-  
+  .container { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+
+  /* Снег */
+  #snowCanvas {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 9999;
+  }
+  html.no-snow #snowCanvas { display: none; }
+
   .schedule-toolbar { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
   .schedule-label { font-weight: 600; color: var(--text-soft); font-size: 0.85rem; }
   .schedule-select {
     font-family: inherit; font-size: 0.85rem; padding: 6px 10px;
-    border: 1px solid var(--border); border-radius: 8px; background: #fff;
+    border: 1px solid var(--border); border-radius: 8px; background: var(--card);
     color: var(--text); cursor: pointer; min-width: 200px; min-height: 36px;
   }
   .schedule-select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(49,130,206,0.15); }
@@ -42,13 +71,22 @@
     color: #fff; background: var(--accent); min-height: 36px; transition: filter 0.12s;
   }
   button.btn-export:hover { filter: brightness(1.08); }
-  
+
+  /* Кнопка темы */
+  .btn-theme {
+    font-family: inherit; font-size: 0.85rem; font-weight: 600;
+    padding: 7px 12px; border: 1px solid var(--border); border-radius: 8px;
+    cursor: pointer; color: var(--text); background: var(--card);
+    min-height: 36px; transition: all 0.15s;
+  }
+  .btn-theme:hover { border-color: var(--accent); }
+
   /* Фильтр по дням */
   .day-filter { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
   .day-chip {
     font-family: inherit; font-size: 0.82rem; font-weight: 600;
     padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border);
-    background: #fff; color: var(--text-soft); cursor: pointer;
+    background: var(--card); color: var(--text-soft); cursor: pointer;
     transition: all 0.15s ease; min-height: 34px; white-space: nowrap; position: relative;
   }
   .day-chip:hover { border-color: var(--accent); color: var(--primary); }
@@ -61,7 +99,7 @@
   }
   .day-chip.active.is-today::after { background: #fff; }
 
-  .table-wrap { background: var(--card); border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04); }
+  .table-wrap { background: var(--grid-bg); border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04); transition: background 0.3s; }
   .schedule-grid { padding: 16px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   
   .schedule-table { 
@@ -80,7 +118,6 @@
   }
   .schedule-table td { vertical-align: top; padding: 0; }
 
-  /* Бейджи для десктопа */
   .header-badge {
     display: inline-block;
     padding: 2px 8px;
@@ -91,33 +128,32 @@
     text-transform: none;
     letter-spacing: 0.05em;
     vertical-align: middle;
-    background: #48bb78; /* ЗЕЛЁНЫЙ ЦВЕТ ДЛЯ ВСЕХ */
+    background: #48bb78;
     color: #fff;
   }
   
   .card {
-    background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--accent);
+    background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--accent);
     border-radius: 8px; padding: 8px 10px; font-size: 0.8rem; line-height: 1.35;
     box-shadow: 0 1px 2px rgba(0,0,0,0.04); position: relative; overflow: hidden;
     width: 100%; height: 100%; display: flex; flex-direction: column;
-    transition: opacity 0.3s, filter 0.3s;
+    transition: opacity 0.3s, filter 0.3s, background 0.3s;
   }
   
-  /* Стиль для прошедших уроков */
   .card.past-lesson {
     opacity: 0.5;
-    background: #fcfcfc;
-    border-color: #e2e8f0;
-    border-left-color: #cbd5e0;
+    background: var(--bg);
+    border-color: var(--border);
+    border-left-color: var(--text-soft);
   }
   .card.past-lesson .c-main .c-class-badge {
-    background: #f7fafc;
-    border-color: #edf2f7;
-    color: #a0aec0;
+    background: var(--bg);
+    border-color: var(--border);
+    color: var(--text-soft);
   }
-  .card.past-lesson .c-subject { color: #a0aec0; }
-  .card.past-lesson .c-room { color: #cbd5e0; }
-  .card.past-lesson .c-lesson-time { color: #cbd5e0; }
+  .card.past-lesson .c-subject { color: var(--text-soft); }
+  .card.past-lesson .c-room { color: var(--text-soft); }
+  .card.past-lesson .c-lesson-time { color: var(--text-soft); }
   .card.past-lesson .lesson-progress-bar { display: none; }
 
   .card .c-lesson-time { font-weight: 700; color: var(--text-soft); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 2px; }
@@ -132,7 +168,7 @@
   
   .card .c-main .c-class-badge {
     display: inline-block; padding: 0px 5px; margin: 1px 1px;
-    background: #edf2f7; border: 1px solid #cbd5e0; border-radius: 5px;
+    background: var(--accent-soft); border: 1px solid var(--border); border-radius: 5px;
     font-size: 0.8rem; font-weight: 700; color: var(--primary); line-height: 1.3; white-space: nowrap;
   }
   .card.active-lesson .c-main .c-class-badge { background: #c6f6d5; border-color: #68d391; color: #22543d; }
@@ -145,14 +181,14 @@
   }
   .card.active-lesson .lesson-progress-bar { background: var(--success); }
   .card.active-lesson { background: #f0fff4; border-color: var(--success); }
-  .card.card-gap { border-left-color: #cbd5e0; background: #fafafa; border-style: dashed; color: #a0aec0; }
-  .card.card-gap .c-lesson-time { color: #a0aec0; }
-  .card.card-gap .c-gap-text { color: #a0aec0; font-style: italic; font-size: 0.82rem; margin-top: 2px; }
+  html.dark .card.active-lesson { background: #1c3a2a; border-color: var(--success); }
+  .card.card-gap { border-left-color: var(--border); background: var(--bg); border-style: dashed; color: var(--text-soft); }
+  .card.card-gap .c-lesson-time { color: var(--text-soft); }
+  .card.card-gap .c-gap-text { color: var(--text-soft); font-style: italic; font-size: 0.82rem; margin-top: 2px; }
   .card.c-sat { border-left-color: var(--accent); padding: 10px; }
   .schedule-empty { text-align: center; color: var(--text-soft); padding: 30px 10px; font-size: 0.95rem; }
   .schedule-empty.err { color: var(--danger); }
   
-  /* Мобильная версия */
   .schedule-list { display: none; }
   .day-block { margin-bottom: 14px; }
   .day-block:last-child { margin-bottom: 0; }
@@ -164,33 +200,32 @@
     display: flex; align-items: center; justify-content: space-between;
   }
   .day-title .today-badge, .day-title .tomorrow-badge {
-    font-size: 0.65rem; font-weight: 700; color: #fff; background: #48bb78; /* ЗЕЛЁНЫЙ */
+    font-size: 0.65rem; font-weight: 700; color: #fff; background: #48bb78;
     padding: 2px 8px; border-radius: 999px; letter-spacing: 0.05em; text-transform: none;
   }
   
   .day-lessons { display: flex; flex-direction: column; gap: 6px; }
   .m-card {
-    display: flex; align-items: stretch; background: #fff;
+    display: flex; align-items: stretch; background: var(--card);
     border: 1px solid var(--border); border-left: 4px solid var(--accent);
     border-radius: 10px; box-shadow: 0 1px 2px rgba(0,0,0,0.04); position: relative;
-    transition: opacity 0.3s, filter 0.3s;
+    transition: opacity 0.3s, filter 0.3s, background 0.3s;
   }
   
-  /* Стиль для прошедших уроков (мобильный) */
   .m-card.past-lesson {
     opacity: 0.5;
-    background: #fcfcfc;
-    border-color: #e2e8f0;
-    border-left-color: #cbd5e0;
+    background: var(--bg);
+    border-color: var(--border);
+    border-left-color: var(--text-soft);
   }
   .m-card.past-lesson .m-main .m-class-badge {
-    background: #f7fafc;
-    border-color: #edf2f7;
-    color: #a0aec0;
+    background: var(--bg);
+    border-color: var(--border);
+    color: var(--text-soft);
   }
-  .m-card.past-lesson .m-subject { color: #a0aec0; }
-  .m-card.past-lesson .m-room { color: #cbd5e0; }
-  .m-card.past-lesson .m-lesson-time { color: #cbd5e0; }
+  .m-card.past-lesson .m-subject { color: var(--text-soft); }
+  .m-card.past-lesson .m-room { color: var(--text-soft); }
+  .m-card.past-lesson .m-lesson-time { color: var(--text-soft); }
   .m-card.past-lesson .lesson-progress-bar { display: none; }
 
   .m-card .m-body { flex: 1; padding: 8px 10px; min-width: 0; }
@@ -204,7 +239,7 @@
   .m-card.subject-english      { border-left-color: var(--warning); }
   .m-card .m-main .m-class-badge {
     display: inline-block; padding: 0px 6px; margin: 1px 1px;
-    background: #edf2f7; border: 1px solid #cbd5e0; border-radius: 5px;
+    background: var(--accent-soft); border: 1px solid var(--border); border-radius: 5px;
     font-size: 0.85rem; font-weight: 700; color: var(--primary); line-height: 1.3; white-space: nowrap;
   }
   .m-card.active-lesson .m-main .m-class-badge { background: #c6f6d5; border-color: #68d391; color: #22543d; }
@@ -216,13 +251,14 @@
   }
   .m-card.active-lesson .lesson-progress-bar { background: var(--success); }
   .m-card.active-lesson { background: #f0fff4; border-color: var(--success); }
-  .m-card.m-gap { border-left-color: #cbd5e0; background: #fafafa; border-style: dashed; }
-  .m-card.m-gap .m-lesson-time { color: #a0aec0; }
-  .m-card.m-gap .m-gap-text { padding: 8px 10px; color: #a0aec0; font-size: 0.82rem; font-style: italic; align-self: center; }
+  html.dark .m-card.active-lesson { background: #1c3a2a; border-color: var(--success); }
+  .m-card.m-gap { border-left-color: var(--border); background: var(--bg); border-style: dashed; }
+  .m-card.m-gap .m-lesson-time { color: var(--text-soft); }
+  .m-card.m-gap .m-gap-text { padding: 8px 10px; color: var(--text-soft); font-size: 0.82rem; font-style: italic; align-self: center; }
   .m-card.m-sat .m-body { padding: 10px 12px; }
   .break-row {
     height: 20px; border-radius: 6px; margin: 2px 0 4px 0;
-    background: #edf2f7; position: relative; overflow: hidden; display: flex; align-items: center;
+    background: var(--border); position: relative; overflow: hidden; display: flex; align-items: center;
   }
   .break-row-fill {
     height: 100%; background: linear-gradient(90deg, var(--success), #48bb78);
@@ -233,8 +269,10 @@
     color: #22543d; padding: 0 8px; width: 100%;
     display: flex; justify-content: space-between; align-items: center; white-space: nowrap;
   }
+  html.dark .break-row-text { color: #c6f6d5; }
   .break-row-text .bp-time { color: #276749; }
-  .day-empty { color: #cbd5e0; font-size: 0.85rem; padding: 6px 12px; font-style: italic; }
+  html.dark .break-row-text .bp-time { color: #9ae6b4; }
+  .day-empty { color: var(--text-soft); font-size: 0.85rem; padding: 6px 12px; font-style: italic; }
   .schedule-footer { margin-top: 12px; padding: 0 4px; font-size: 0.75rem; color: var(--text-soft); text-align: right; }
   
   @media (max-width: 768px) {
@@ -252,11 +290,14 @@
 </head>
 <body>
 
+<canvas id="snowCanvas"></canvas>
+
 <div class="container">
   <div class="schedule-toolbar">
     <label for="teacherSelect" class="schedule-label">Учитель:</label>
     <select id="teacherSelect" class="schedule-select"></select>
     <button class="btn-export" id="reloadScheduleBtn" title="Перезагрузить файлы">⟳</button>
+    <button class="btn-theme" id="themeToggle" title="Переключить тему">🌙 Тема</button>
     <span class="schedule-status" id="scheduleStatus"></span>
   </div>
 
@@ -281,6 +322,108 @@
 
   <div class="schedule-footer" id="scheduleInfo" hidden></div>
 </div>
+
+<script>
+  /* ===== ТЕМА ===== */
+  const THEME_KEY = 'schedule_theme';
+  const themeToggle = document.getElementById('themeToggle');
+  function applyTheme(dark) {
+    document.documentElement.classList.toggle('dark', dark);
+    themeToggle.textContent = dark ? '☀️ Тема' : '🌙 Тема';
+  }
+  const savedTheme = localStorage.getItem(THEME_KEY);
+  applyTheme(savedTheme === 'dark');
+  themeToggle.addEventListener('click', () => {
+    const dark = !document.documentElement.classList.contains('dark');
+    applyTheme(dark);
+    localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light');
+    syncSnowColors();
+  });
+
+  /* ===== СНЕГ ===== */
+  const snowCanvas = document.getElementById('snowCanvas');
+  const snowCtx = snowCanvas.getContext('2d');
+  let snowflakes = [];
+  let snowW = 0, snowH = 0;
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function isDark() { return document.documentElement.classList.contains('dark'); }
+
+  function resizeSnow() {
+    const dpr = window.devicePixelRatio || 1;
+    snowW = window.innerWidth;
+    snowH = window.innerHeight;
+    snowCanvas.width = snowW * dpr;
+    snowCanvas.height = snowH * dpr;
+    snowCanvas.style.width = snowW + 'px';
+    snowCanvas.style.height = snowH + 'px';
+    snowCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function makeFlake(randomY) {
+    return {
+      x: Math.random() * snowW,
+      y: randomY ? Math.random() * snowH : -10,
+      r: Math.random() * 2.2 + 0.8,
+      speedY: Math.random() * 0.7 + 0.4,
+      speedX: Math.random() * 0.5 - 0.25,
+      drift: Math.random() * Math.PI * 2,
+      driftSpeed: Math.random() * 0.015 + 0.005,
+      opacity: Math.random() * 0.5 + 0.4
+    };
+  }
+
+  function initSnow() {
+    resizeSnow();
+    const count = Math.min(180, Math.max(50, Math.floor(snowW * snowH / 12000)));
+    snowflakes = [];
+    for (let i = 0; i < count; i++) snowflakes.push(makeFlake(true));
+  }
+
+  function syncSnowColors() {
+    // цвет задаётся при отрисовке через isDark()
+  }
+
+  function drawSnow() {
+    snowCtx.clearRect(0, 0, snowW, snowH);
+    const dark = isDark();
+    const baseColor = dark ? '255,255,255' : '180,210,240';
+    for (const f of snowflakes) {
+      f.drift += f.driftSpeed;
+      f.x += f.speedX + Math.sin(f.drift) * 0.4;
+      f.y += f.speedY;
+      if (f.y > snowH + 5) {
+        f.y = -5;
+        f.x = Math.random() * snowW;
+      }
+      if (f.x > snowW + 5) f.x = -5;
+      if (f.x < -5) f.x = snowW + 5;
+
+      snowCtx.beginPath();
+      snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      snowCtx.fillStyle = `rgba(${baseColor},${dark ? f.opacity : f.opacity * 0.7})`;
+      snowCtx.fill();
+    }
+    if (!reduceMotion) requestAnimationFrame(drawSnow);
+  }
+
+  let snowResizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(snowResizeTimer);
+    snowResizeTimer = setTimeout(() => {
+      resizeSnow();
+      if (reduceMotion) drawSnow();
+    }, 150);
+  });
+
+  if (!reduceMotion) {
+    initSnow();
+    drawSnow();
+  } else {
+    resizeSnow();
+    drawSnow();
+  }
+</script>
 
 <script>
   let simulatedDate = null;
@@ -496,9 +639,6 @@
     return String(min).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
   }
 
-  /* ============================================================
-     ОТПРАВКА АКТИВНОГО КЛАССА В РОДИТЕЛЬСКОЕ ОКНО
-     ============================================================ */
   function sendCurrentLessonToParent() {
     if (window.parent === window) return;
     if (!scheduleState.currentEntry) return;
@@ -509,13 +649,11 @@
     const dayInfo = getScheduleDay();
     const realToday = dayInfo.realDay;
 
-    // Активный день: если выбрано "all" или пусто — берём реальный сегодня
     let activeDay = scheduleState.activeDay;
     if (!activeDay || activeDay === 'all') {
       activeDay = realToday;
     }
 
-    // Определяем текущий номер урока
     const nowMin = getCurrentMinutes();
     let currentLessonNum = 0;
     for (let i = 1; i <= 9; i++) {
@@ -527,7 +665,6 @@
 
     const rawList = schedule[activeDay] || [];
 
-    // Если урок не идёт — ищем ближайший следующий, иначе последний
     let lessonNum = currentLessonNum;
     if (!lessonNum) {
       for (let i = 1; i <= 9; i++) {
@@ -542,7 +679,6 @@
       }
     }
 
-    // Класс текущего (или ближайшего) урока
     let className = '';
     if (lessonNum) {
       const items = rawList.filter(r => r && r.lesson === lessonNum);
@@ -555,7 +691,6 @@
       className = classes[0] || '';
     }
 
-    // Классы за выбранный день (для списка)
     const dayClasses = [];
     rawList.forEach(item => {
       if (!item) return;
@@ -564,7 +699,6 @@
       });
     });
 
-    // Классы за реальный сегодняшний день (для счётчика «Сегодня»)
     const todayRawList = schedule[realToday] || [];
     const todayClasses = [];
     todayRawList.forEach(item => {
@@ -968,6 +1102,19 @@
 
   loadSchedule(false);
 </script>
+
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+  (function(m,e,t,r,i,k,a){
+    m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();
+    for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a);
+  })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=110291320', 'ym');
+  ym(110291320, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/110291320" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
 
 </body>
 </html>
