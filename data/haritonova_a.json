@@ -84,44 +84,7 @@
       "room": "208"
     }
   ],
-  "ПТ": [
-    {
-      "lesson": 1,
-      "class": "7А",
-      "subject": "ИЗО",
-      "room": "208"
-    },
-    {
-      "lesson": 2,
-      "class": "6Б",
-      "subject": "ИЗО",
-      "room": "208"
-    },
-    {
-      "lesson": 3,
-      "class": "2Б",
-      "subject": "ИЗО",
-      "room": "208"
-    },
-    {
-      "lesson": 4,
-      "class": "4Б",
-      "subject": "ИЗО",
-      "room": ""
-    },
-    {
-      "lesson": 5,
-      "class": "4А",
-      "subject": "ИЗО",
-      "room": ""
-    },
-    {
-      "lesson": 6,
-      "class": "7В",
-      "subject": "ИЗО",
-      "room": "208"
-    }
-  ],
+  "ПТ": [],
   "СБ": [],
-  "last_update": "2026-12-17 13:21:08"
+  "last_update": "2026-12-17 15:20:26"
 }
