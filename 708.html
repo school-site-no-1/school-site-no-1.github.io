@@ -1,0 +1,1871 @@
+<!DOCTYPE html>
+<html lang="ru" data-version="v7.0.8">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Расписание 1–11 · v7.0.8 | Admin UI 6.40</title>
+    <meta name="theme-color" content="#1e3a5f">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #1e3a5f; --primary-light: #2c5282; --accent: #4299e1;
+            --accent-soft: #e6f2ff; --success: #2f855a; --danger: #c53030;
+            --warning: #c05621; --border: #cbd5e0; --bg: #f0f7ff;
+            --text: #1a202c; --text-soft: #4a5568; --tap: 44px;
+            --snow-1: #f7fbff; --snow-2: #e8f3ff; --ice-1: #4299e1; --ice-2: #63b3ed;
+        }
+        html { -webkit-text-size-adjust: 100%; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(180deg, var(--snow-1) 0%, var(--snow-2) 100%);
+            background-attachment: fixed; color: var(--text); line-height: 1.5;
+            padding: 10px 10px 24px; min-height: 100dvh;
+        }
+        .container { max-width: 720px; margin: 0 auto; }
+        .header {
+            display: flex; align-items: center; justify-content: space-between; gap: 8px;
+            padding: 8px 10px; margin-bottom: 10px;
+            background: linear-gradient(135deg, #ffffff 0%, #f0f8ff 100%);
+            border: 1px solid var(--border); border-radius: 12px; flex-wrap: wrap;
+            box-shadow: 0 2px 8px rgba(30, 58, 95, 0.08);
+        }
+        .header-info { display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto; min-width: 0; }
+        .header-info .line1 { font-size: 0.85rem; font-weight: 700; color: var(--primary); }
+        .header-info .line2 { font-size: 0.72rem; font-weight: 600; color: var(--text-soft); }
+        .header-clock { display: flex; flex-direction: column; align-items: flex-end; }
+        .header-clock .digital-time { font-size: 1.15rem; font-weight: 700; color: var(--primary); font-variant-numeric: tabular-nums; }
+        .header-clock .seconds { font-size: 0.75rem; color: var(--accent); margin-left: 1px; }
+        .header-clock .day { font-size: 0.7rem; font-weight: 700; color: var(--text-soft); text-transform: capitalize; }
+        .header-actions { display: flex; gap: 6px; width: 100%; order: 3; align-items: center; flex-wrap: wrap; }
+        .header-btn {
+            display: inline-flex; align-items: center; gap: 4px; padding: 6px 10px;
+            border: 1px solid var(--border); border-radius: 8px;
+            background: linear-gradient(180deg, #e6f2ff 0%, #d4e9ff 100%);
+            color: var(--primary); font-size: 0.75rem; font-weight: 700; min-height: 34px; cursor: pointer;
+        }
+        .header-btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+        .date-controls {
+            margin-left: auto; display: flex; align-items: center; gap: 4px;
+            background: var(--bg); padding: 2px 6px; border-radius: 8px; border: 1px solid var(--border);
+        }
+        .date-controls input[type="date"] { border: none; background: transparent; font-size: 0.8rem; font-weight: 700; color: var(--primary); cursor: pointer; }
+        .date-nav { border: none; background: transparent; cursor: pointer; padding: 2px 6px; color: var(--text-soft); min-height: 30px; }
+        .filter-bar {
+            display: flex; align-items: center; gap: 8px; padding: 8px 10px; margin-bottom: 10px;
+            background: #fff; border: 1px solid var(--border); border-radius: 10px; flex-wrap: wrap;
+        }
+        .filter-bar label { font-size: 0.8rem; font-weight: 600; color: var(--text-soft); }
+        .filter-bar select { flex: 1; min-width: 140px; min-height: 36px; border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; background: #fff; }
+        .tiles-view { display: flex; flex-direction: column; gap: 6px; min-height: 240px; }
+        .tiles-class-header {
+            display: flex; justify-content: space-between; padding: 10px 14px;
+            background: linear-gradient(135deg, #1e3a5f 0%, #2c5282 40%, #4299e1 100%);
+            color: #fff; font-weight: 700; font-size: 0.9rem; border-radius: 10px; margin-top: 8px;
+        }
+        .tiles-class-header:first-child { margin-top: 0; }
+        .tiles-row { display: flex; gap: 6px; align-items: stretch; }
+        .tile-number {
+            flex: 0 0 36px; display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 0.85rem; color: var(--primary);
+            background: linear-gradient(180deg, #e6f2ff 0%, #d4e9ff 100%);
+            border: 1px solid var(--border); border-radius: 8px; min-height: var(--tap);
+        }
+        .tile-subject {
+            flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; justify-content: center;
+            padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border);
+            border-left: 4px solid var(--subject-color, var(--accent));
+            background: linear-gradient(135deg, #ffffff 0%, #f7fbff 100%);
+            min-height: var(--tap); position: relative; cursor: pointer;
+        }
+        .tile-subject.active-lesson { background: linear-gradient(135deg, #ffffff 0%, #e6f2ff 100%); border-color: var(--ice-1); }
+        .tile-subject.empty-tile { border-style: dashed; border-left-style: dashed; background: #f7fbff; }
+        .tile-subject .subject-line { display: flex; justify-content: space-between; gap: 6px; align-items: baseline; }
+        .tile-subject .subject-name { font-weight: 600; font-size: 0.9rem; }
+        .tile-subject.empty-tile .subject-name { color: #a0aec0; font-style: italic; font-weight: 500; }
+        .tile-subject .lesson-meta { font-size: 0.66rem; font-weight: 700; color: var(--text-soft); white-space: nowrap; }
+        .tile-subject .lesson-progress-bar { position: absolute; bottom: 0; left: 0; height: 3px; background: linear-gradient(90deg, var(--ice-1), var(--ice-2)); }
+        .tile-room {
+            flex: 0 0 68px; display: flex; align-items: center; justify-content: center;
+            padding: 6px 4px; border-radius: 8px; border: 1px solid var(--border);
+            background: linear-gradient(135deg, #ffffff 0%, #eef6ff 100%);
+            color: var(--primary); font-weight: 700; font-size: 0.72rem; min-height: var(--tap); cursor: pointer;
+        }
+        .tile-room.empty-room { color: #a0aec0; font-style: italic; border-style: dashed; background: #f7fbff; }
+        .tile-room.room-conflict {
+            border-color: var(--danger);
+            background: #fff5f5;
+            color: var(--danger);
+            box-shadow: 0 0 0 1px var(--danger);
+        }
+        body.readonly-mode .tile-subject,
+        body.readonly-mode .tile-room { cursor: default; }
+        .tiles-break-row {
+            position: relative; height: 24px; border-radius: 6px; margin: 2px 0;
+            background: #e6f2ff; overflow: hidden; display: none; align-items: center;
+        }
+        .tiles-break-row.current-break-row { display: flex; }
+        .tiles-break-row .break-progress { position: absolute; top: 0; left: 0; height: 100%; background: linear-gradient(90deg, var(--ice-1), var(--ice-2)); }
+        .break-content { position: relative; z-index: 2; display: flex; justify-content: space-between; width: 100%; padding: 0 8px; font-size: 0.66rem; font-weight: 700; color: var(--primary); }
+        .footer {
+            margin-top: 14px; padding-top: 8px; border-top: 1px solid var(--border);
+            color: var(--text-soft); font-size: 0.72rem; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap;
+        }
+        .board-sync { padding: 2px 9px; border-radius: 999px; border: 1px solid var(--border); background: var(--accent-soft); font-weight: 700; }
+        .board-sync.online { color: var(--success); }
+        .board-sync.offline { color: var(--danger); }
+        .board-sync.loading { color: var(--warning); }
+        .board-sync.readonly { color: var(--primary); }
+
+        .modal-overlay {
+            position: fixed; inset: 0; background: rgba(15, 23, 42, .62); backdrop-filter: blur(4px);
+            display: none; justify-content: center; align-items: center; z-index: 1000; padding: 16px; overflow-y: auto;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal {
+            background: #fff; border-radius: 14px; width: min(900px, 100%); max-height: min(92dvh, 900px);
+            border: 1px solid #d7e2ee; box-shadow: 0 22px 65px rgba(15, 35, 65, .28);
+            display: flex; flex-direction: column; overflow: hidden;
+        }
+        .modal.picker-modal { width: min(720px, 100%); }
+        .modal.pin-modal { width: min(430px, 100%); }
+        .modal.confirm-modal { width: min(460px, 100%); }
+        .modal-header {
+            padding: 15px 20px; background: linear-gradient(120deg, #1a365d, #2b6cb0);
+            color: #fff; display: flex; justify-content: space-between; align-items: center; font-weight: 700;
+        }
+        .modal-close { background: none; border: none; color: #fff; font-size: 20px; cursor: pointer; padding: 2px 8px; border-radius: 7px; }
+        .modal-close:hover { background: rgba(255,255,255,.15); }
+        .modal-body { padding: 18px 20px; background: #f8fafc; overflow-y: auto; flex: 1; }
+        .modal-footer {
+            padding: 12px 20px; background: #fff; border-top: 1px solid #e2e8f0;
+            display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap;
+        }
+        .btn {
+            min-height: 38px; padding: 8px 16px; border: 1px solid #2b6cb0; border-radius: 7px;
+            background: linear-gradient(180deg, #3182ce, #2b6cb0); color: #fff;
+            font-size: 12px; font-weight: 700; cursor: pointer; transition: all .15s ease;
+        }
+        .btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+        .btn:disabled { opacity: .65; cursor: wait; transform: none; }
+        .btn-secondary { background: #edf2f7; color: #4a5568; border-color: #cbd5e0; }
+        .btn-success { background: linear-gradient(180deg, #38a169, #2f855a); border-color: #2f855a; }
+        .btn-danger { background: linear-gradient(180deg, #e53e3e, #c53030); border-color: #c53030; }
+
+        .picker-search { width: 100%; padding: 9px 12px; border: 1px solid #cbd5e0; border-radius: 8px; font-size: 0.95rem; margin-bottom: 10px; background: #fff; }
+        .picker-info { font-size: 0.88rem; color: #4a5568; margin-bottom: 10px; padding: 8px 12px; background: #edf2f7; border-radius: 8px; }
+        .picker-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 8px; max-height: 340px; overflow-y: auto; padding: 2px; }
+        .picker-item { padding: 9px 12px; border: 1px solid #cbd5e0; border-radius: 8px; background: #fff; cursor: pointer; font-size: 0.88rem; text-align: center; transition: all .15s; }
+        .picker-item:hover { background: #ebf8ff; border-color: #2b6cb0; }
+        .picker-item.selected { background: #2b6cb0; color: #fff; border-color: #2b6cb0; font-weight: 700; }
+        .picker-item.conflict-item {
+            border-color: #dd6b20;
+            background: #fffaf0;
+            color: #9c4221;
+        }
+
+        .tabs { display: flex; gap: 7px; margin-bottom: 16px; padding: 8px; background: #edf2f7; border-radius: 10px; flex-wrap: wrap; }
+        .tab { flex: 1 1 auto; padding: 10px 12px; border-radius: 7px; background: #fff; color: #4a5568; text-align: center; font-size: 12px; font-weight: 700; cursor: pointer; }
+        .tab.active { background: #2b6cb0; color: #fff; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; background: #fff; padding: 14px; border: 1px solid #e2e8f0; border-radius: 10px; }
+        .form-group { margin-bottom: 14px; }
+        .form-group > label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #2d3748; }
+        .admin-input { width: 100%; min-height: 38px; padding: 8px 11px; border: 1px solid #cbd5e0; border-radius: 7px; font-size: 13px; background: #fff; }
+        .admin-help { margin-top: 6px; color: var(--text-soft); font-size: 12px; line-height: 1.4; }
+        .admin-message { display: none; padding: 10px 12px; border-radius: 8px; margin-bottom: 12px; font-size: 12px; font-weight: 600; }
+        .admin-message.ok { display: block; background: #f0fff4; color: #22543d; border: 1px solid #9ae6b4; }
+        .admin-message.err { display: block; background: #fff5f5; color: #742a2a; border: 1px solid #feb2b2; }
+        .admin-toggle-row { display: flex; align-items: center; gap: 8px; padding: 11px 13px; background: #ebf8ff; border: 1px solid #bee3f8; border-radius: 8px; color: #2b6cb0; font-size: 12px; font-weight: 600; cursor: pointer; }
+
+        .teachers-cards { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+        .teacher-card {
+            width: 100%; border: 1px solid #e2e8f0; border-radius: 9px; padding: 12px 14px; background: #fff;
+            display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+        }
+        .teacher-card .name { font-weight: 700; color: #1a365d; margin-bottom: 6px; }
+        .teacher-card .sc-tag {
+            display: inline-block; background: #f3e8ff; color: #6b46c1; border: 1px solid #e9d5ff;
+            border-radius: 10px; padding: 2px 8px; font-size: 0.78rem; margin: 2px 3px 2px 0;
+        }
+        .teacher-card .cls-tag { background: #ebf8ff; color: #2b6cb0; border-radius: 4px; padding: 0 4px; margin-left: 3px; font-weight: 600; }
+        .teacher-actions { display: flex; gap: 5px; flex-shrink: 0; }
+        .btn-sm { padding: 5px 9px; border: none; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: 700; }
+        .btn-sm-subjects { background: #f3e8ff; color: #6b46c1; }
+        .btn-sm-delete { background: #fff5f5; color: #c53030; }
+
+        .subject-group { border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; background: #f8fafc; margin-bottom: 10px; }
+        .subject-group-header { display: flex; justify-content: space-between; align-items: center; font-weight: 700; margin-bottom: 8px; }
+        .class-check-list { display: flex; flex-wrap: wrap; gap: 5px; }
+        .class-check-pill {
+            display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px;
+            border: 1px solid #cbd5e0; border-radius: 14px; background: #fff; font-size: 0.82rem; cursor: pointer;
+        }
+        .class-check-pill.checked { background: #ebf8ff; border-color: #2b6cb0; color: #1a365d; font-weight: 700; }
+        .list-item { display: flex; justify-content: space-between; align-items: center; padding: 7px 10px; border: 1px solid #e2e8f0; border-radius: 7px; background: #fff; margin: 5px 0; font-size: 12px; gap: 8px; }
+        .list-item .item-actions { display: flex; gap: 6px; flex-shrink: 0; }
+        .list-item button.btn-edit { background: #ebf8ff; border: none; color: #2b6cb0; cursor: pointer; border-radius: 5px; padding: 5px 9px; font-weight: 700; }
+        .list-item button.btn-del, .list-item button[data-remove-template] { background: #fff5f5; border: none; color: #c53030; cursor: pointer; border-radius: 5px; padding: 5px 9px; font-weight: 700; }
+        .multi-select-box { border: 1px solid #cbd5e0; border-radius: 8px; padding: 10px; display: flex; flex-wrap: wrap; gap: 8px; background: #f8fafc; }
+        .multi-select-box label { display: flex; align-items: center; gap: 6px; background: #fff; border: 1px solid #d8e2ed; border-radius: 6px; padding: 5px 9px; font-size: 12px; }
+        .multi-select-box label button { background: #fff5f5; border: none; color: #c53030; cursor: pointer; border-radius: 4px; padding: 1px 6px; font-weight: 700; }
+        .pin-error { color: #c53030; font-size: 12px; margin-top: 6px; min-height: 16px; }
+        .error-state { padding: 18px; text-align: center; border: 1px dashed #feb2b2; border-radius: 10px; color: var(--danger); background: #fff; }
+        .confirm-text { font-size: 13px; color: #2d3748; line-height: 1.5; white-space: pre-wrap; }
+    </style>
+</head>
+<body class="readonly-mode">
+<div class="container">
+    <header class="header">
+        <div class="header-info">
+            <span class="line1" id="currentPeriod">Загрузка…</span>
+            <span class="line2" id="scheduleUpdated">загрузка…</span>
+        </div>
+        <div class="header-clock" id="clockContainer"></div>
+        <div class="header-actions">
+            <button class="header-btn" id="btnAdmin">⚙️ Админка</button>
+            <div class="date-controls">
+                <button class="date-nav" id="prevDate" type="button">◀</button>
+                <input type="date" id="datePicker">
+                <button class="date-nav" id="nextDate" type="button">▶</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="filter-bar">
+            <label for="stageFilter">Ступень:</label>
+            <select id="stageFilter">
+                <option value="secondary">5–11 классы</option>
+                <option value="primary">1–4 классы (начальная)</option>
+                <option value="all">Все ступени</option>
+            </select>
+            <label for="mobileClassFilter">Класс:</label>
+            <select id="mobileClassFilter"><option value="all">Все классы</option></select>
+        </div>
+        <div class="tiles-view" id="tilesView">Загрузка…</div>
+    </main>
+
+    <footer class="footer">
+        <span>v7.0.8</span>
+        <span class="board-sync readonly" id="boardSync">Только просмотр</span>
+    </footer>
+</div>
+
+<div class="modal-overlay" id="pickerSubjectModal">
+    <div class="modal picker-modal">
+        <div class="modal-header">
+            <span id="pickerSubjectTitle">📚 Выберите предмет</span>
+            <button class="modal-close" id="btnCloseSubjectPicker">✖</button>
+        </div>
+        <div class="modal-body">
+            <input class="picker-search" id="pickerSubjectSearch" placeholder="🔍 Поиск предмета...">
+            <div class="picker-info" id="pickerSubjectInfo">Выберите предмет</div>
+            <div class="picker-grid" id="pickerSubjectGrid"></div>
+            <div class="pin-error" id="pickerSubjectError"></div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" id="btnCancelSubjectPicker">Закрыть</button>
+            <button class="btn btn-danger" id="btnClearSubjectPicker">🗑 Очистить урок</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="pickerRoomModal">
+    <div class="modal picker-modal">
+        <div class="modal-header">
+            <span id="pickerRoomTitle">🏠 Выберите кабинет</span>
+            <button class="modal-close" id="btnCloseRoomPicker">✖</button>
+        </div>
+        <div class="modal-body">
+            <input class="picker-search" id="pickerRoomSearch" placeholder="🔍 Поиск кабинета...">
+            <div class="picker-info" id="pickerRoomInfo">Выберите кабинет</div>
+            <label class="admin-toggle-row" style="margin-bottom:10px;padding:8px 10px;">
+                <input type="checkbox" id="pickerRoomOnlyFree">
+                <span>Только свободные кабинеты на этом уроке</span>
+            </label>
+            <div class="picker-grid" id="pickerRoomGrid"></div>
+            <div class="pin-error" id="pickerRoomError"></div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" id="btnCancelRoomPicker">Закрыть</button>
+            <button class="btn btn-danger" id="btnClearRoomPicker">🗑 Очистить кабинет</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="pinModal">
+    <div class="modal pin-modal">
+        <div class="modal-header"><span>Вход в систему</span><button class="modal-close" id="btnClosePin">✖</button></div>
+        <div class="modal-body">
+            <div class="admin-help" style="margin-top:0;margin-bottom:10px;">Без входа доступен только просмотр расписания.</div>
+            <div class="form-group"><label>Email Supabase Auth:</label><input class="admin-input" id="adminEmail" type="email" autocomplete="username"></div>
+            <div class="form-group"><label>Пароль Supabase Auth:</label><input class="admin-input" id="adminPassword" type="password" autocomplete="current-password"></div>
+            <div class="form-group"><label>PIN приложения:</label><input class="admin-input" id="pinInput" type="password" inputmode="numeric" maxlength="12"></div>
+            <div class="pin-error" id="pinError"></div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" id="btnCancelPin">Только просмотр</button>
+            <button class="btn btn-success" id="btnSubmitPin">Войти</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="adminModal">
+    <div class="modal">
+        <div class="modal-header"><span>Панель администратора</span><button class="modal-close" id="btnCloseModal">✖</button></div>
+        <div class="modal-body">
+            <div id="adminActionMessage" class="admin-message"></div>
+            <div class="tabs">
+                <div class="tab active" data-tab="tab-view">Отображение</div>
+                <div class="tab" data-tab="tab-classes">Классы</div>
+                <div class="tab" data-tab="tab-subjects">Предметы</div>
+                <div class="tab" data-tab="tab-rooms">Кабинеты</div>
+                <div class="tab" data-tab="tab-teachers">Учителя</div>
+                <div class="tab" data-tab="tab-links">Привязка</div>
+                <div class="tab" data-tab="tab-security">Безопасность</div>
+                <div class="tab" data-tab="tab-backup">Бэкап и журнал</div>
+            </div>
+
+            <div class="tab-content active" id="tab-view">
+                <div class="form-group">
+                    <label class="admin-toggle-row">
+                        <input type="checkbox" id="toggleEditing">
+                        <span>Включить редактирование кликом по плиткам (модальные окна)</span>
+                    </label>
+                </div>
+
+                <div class="form-group" style="border-top:1px solid var(--border); padding-top:12px;">
+                    <label>Копировать расписание с полной заменой:</label>
+                    <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                        <input class="admin-input" id="copyFromDate" type="date" style="flex:1;">
+                        <span>→</span>
+                        <input class="admin-input" id="copyToDate" type="date" style="flex:1;">
+                        <button class="btn" id="btnCopySchedule">Копировать</button>
+                    </div>
+                    <div class="pin-error" id="copyError"></div>
+                    <div class="admin-help">Чтобы выполнить копирование, нажмите именно «Копировать». Кнопка внизу «Сохранить настройки и закрыть» только сохраняет настройки и закрывает панель.</div>
+                </div>
+
+                <div class="form-group" style="border-top:1px solid var(--border); padding-top:12px;">
+                    <label>Шаблоны расписания:</label>
+                    <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
+                        <input class="admin-input" id="templateName" placeholder="Название шаблона (например, Среда)" style="flex:1; min-width:140px;">
+                        <button class="btn" id="btnSaveTemplate">Сохранить текущий день как шаблон</button>
+                    </div>
+                    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                        <select class="admin-input" id="templateSelect" style="flex:1; min-width:140px;"></select>
+                        <input class="admin-input" id="templateToDate" type="date" style="width:155px;">
+                        <button class="btn" id="btnApplyTemplate">Загрузить шаблон на дату</button>
+                    </div>
+                    <div class="pin-error" id="templateError"></div>
+                    <div id="templatesList" style="margin-top:8px;"></div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="tab-classes">
+                <div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;">
+                    <input class="admin-input" id="newClass" placeholder="Например, 1А или 5А" style="flex:1;min-width:160px;">
+                    <select class="admin-input" id="newClassStage" style="width:160px;">
+                        <option value="secondary">5–11 (secondary)</option>
+                        <option value="primary">1–4 (primary)</option>
+                    </select>
+                    <button class="btn btn-success" id="btnAddClass">Добавить</button>
+                </div>
+                <div class="multi-select-box" id="classesList"></div>
+            </div>
+
+            <div class="tab-content" id="tab-subjects">
+                <div style="display:flex;gap:6px;margin-bottom:10px;">
+                    <input class="admin-input" id="newSubject" placeholder="Название предмета">
+                    <button class="btn btn-success" id="btnAddSubject">Добавить</button>
+                </div>
+                <div id="subjectsList"></div>
+            </div>
+
+            <div class="tab-content" id="tab-rooms">
+                <div style="display:flex;gap:6px;margin-bottom:10px;">
+                    <input class="admin-input" id="newRoom" placeholder="Номер кабинета">
+                    <button class="btn btn-success" id="btnAddRoom">Добавить</button>
+                </div>
+                <div id="roomsList"></div>
+            </div>
+
+            <div class="tab-content" id="tab-teachers">
+                <div style="display:flex;gap:6px;margin-bottom:10px;">
+                    <input class="admin-input" id="newTeacherName" placeholder="ФИО учителя">
+                    <button class="btn btn-success" id="btnAddTeacherName">Добавить</button>
+                </div>
+                <div id="teachersNameList"></div>
+            </div>
+
+            <div class="tab-content" id="tab-links">
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+                    <input class="admin-input" id="linkQuickTeacherInput" placeholder="ФИО учителя для быстрого добавления" style="flex:1;min-width:220px;">
+                    <button class="btn btn-success" id="btnQuickAddTeacher">➕ Добавить учителя</button>
+                </div>
+                <div id="teacherCardsContainer" class="teachers-cards"></div>
+            </div>
+
+            <div class="tab-content" id="tab-security">
+                <div class="form-group">
+                    <label class="admin-toggle-row">
+                        <input type="checkbox" id="togglePinRequired">
+                        <span>Требовать PIN при входе</span>
+                    </label>
+                    <div class="admin-help">PIN можно включить только после того, как он установлен (поле «Новый PIN» ниже или ранее сохранённый хеш).</div>
+                </div>
+                <div class="form-group"><button class="btn" id="btnSupabaseLogout" style="width:100%">Выйти из Supabase Auth</button></div>
+                <div class="form-group"><label>Новый PIN:</label><input class="admin-input" id="newPin" type="password" inputmode="numeric" maxlength="12"></div>
+                <div class="form-group"><label>Повторите PIN:</label><input class="admin-input" id="newPinRepeat" type="password" inputmode="numeric" maxlength="12"></div>
+                <button class="btn btn-success" id="btnChangePin" style="width:100%;">Сменить PIN</button>
+                <div class="pin-error" id="changePinError"></div>
+            </div>
+
+            <div class="tab-content" id="tab-backup">
+                <button class="btn" id="btnExportBackup" style="width:100%;margin-bottom:12px;">Скачать резервную копию (JSON)</button>
+                <div class="form-group">
+                    <strong>Журнал аудита (БД Supabase + локальный кэш)</strong>
+                    <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;">
+                        <input class="admin-input" id="auditFilterInput" placeholder="Фильтр по действию, пользователю или детали…" style="flex:2;min-width:200px;">
+                        <button class="btn btn-secondary" id="btnRefreshAudit" style="flex:1;min-width:130px;">Обновить из БД</button>
+                        <button class="btn btn-secondary" id="btnClearAudit" style="flex:1;min-width:130px;">Очистить кэш</button>
+                    </div>
+                    <div id="auditList" class="multi-select-box" style="margin-top:8px;max-height:240px;overflow:auto;"></div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap;">
+                        <span class="admin-help" id="auditPageInfo" style="margin:0;">Стр. 1</span>
+                        <div style="display:flex;gap:6px;">
+                            <button class="btn btn-secondary" type="button" id="btnAuditPrev" style="min-height:32px;padding:4px 10px;">◀</button>
+                            <button class="btn btn-secondary" type="button" id="btnAuditNext" style="min-height:32px;padding:4px 10px;">▶</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" id="btnCancelModal">Отмена</button>
+            <button class="btn btn-success" id="btnSaveModal">Сохранить настройки и закрыть</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="teacherBindModal">
+    <div class="modal picker-modal">
+        <div class="modal-header">
+            <span id="teacherBindTitle">📚 Предметы и классы</span>
+            <button class="modal-close" id="btnCloseTeacherBind">✖</button>
+        </div>
+        <div class="modal-body">
+            <div id="teacherBindGroups"></div>
+            <div style="display:flex;gap:8px;margin-top:10px;">
+                <select class="admin-input" id="teacherBindSubjectSelect" style="flex:1;"></select>
+                <button class="btn" id="btnAddBindSubjectGroup">➕ Добавить предмет</button>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" id="btnCancelTeacherBind">Закрыть</button>
+            <button class="btn btn-success" id="btnSaveTeacherBind">💾 Сохранить привязки</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="confirmModal">
+    <div class="modal confirm-modal">
+        <div class="modal-header"><span id="confirmTitle">Подтверждение</span><button class="modal-close" id="btnCloseConfirm">✖</button></div>
+        <div class="modal-body"><div class="confirm-text" id="confirmText"></div></div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" id="btnConfirmCancel">Отмена</button>
+            <button class="btn btn-danger" id="btnConfirmOk">Продолжить</button>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function () {
+    'use strict';
+    const SUPABASE_URL = 'https://htoaunwaqsxtibhxscal.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_06wwilDZ8aTOUaHzD-tepA_4UZL0tjN';
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const DEFAULT_BELLS = {
+        secondary: [
+            { num: 1, start: "08:30", end: "09:10" }, { num: 2, start: "09:20", end: "10:00" },
+            { num: 3, start: "10:10", end: "10:50" }, { num: 4, start: "11:05", end: "11:45" },
+            { num: 5, start: "12:00", end: "12:40" }, { num: 6, start: "12:55", end: "13:35" },
+            { num: 7, start: "13:45", end: "14:25" }, { num: 8, start: "14:35", end: "15:15" },
+            { num: 9, start: "15:25", end: "16:05" }
+        ],
+        primary: [
+            { num: 1, start: "08:30", end: "09:10" }, { num: 2, start: "09:30", end: "10:10" },
+            { num: 3, start: "10:30", end: "11:10" }, { num: 4, start: "11:30", end: "12:10" },
+            { num: 5, start: "12:25", end: "13:05" }, { num: 6, start: "13:15", end: "13:55" },
+            { num: 7, start: "14:05", end: "14:45" }, { num: 8, start: "14:55", end: "15:35" },
+            { num: 9, start: "15:45", end: "16:25" }
+        ]
+    };
+    let LESSON_TIMES = [...DEFAULT_BELLS.secondary];
+    const MAX_LESSONS = 9;
+    const DAYS_FULL = { 1:"Понедельник",2:"Вторник",3:"Среда",4:"Четверг",5:"Пятница",6:"Суббота",0:"Воскресенье" };
+    const DEFAULT_CLASSES = ['5А','5Б','6А','6Б','6В','7А','7Б','7В','8А','8Б','8В','9А','9Б','9В','10А','10Б','11А','11Б'];
+    const AUDIT_STORAGE_KEY = 'schedule_admin_audit_v1';
+
+    const urlStage = new URLSearchParams(location.search).get('stage');
+    let currentStage = ['primary', 'secondary', 'all'].includes(urlStage)
+        ? urlStage
+        : (localStorage.getItem('schedule_stage_filter') || 'secondary');
+
+    let PRIMARY_CLASSES = [...DEFAULT_CLASSES];
+    let CLASS_STAGES = {};
+    let SUBJECTS = [], ROOMS = [], TEACHERS_LIST = [], TEACHERS = [], TEMPLATES = [];
+    let weekDays = {}, currentDate = todayISO(), lastUpdatedFormatted = 'загрузка…';
+    let allowEditing = localStorage.getItem('schedule_inline_editing') !== 'false';
+    let pinRequired = true;
+    let isAuthenticated = false;
+    let userRole = null;
+    let loginPromptDismissed = false;
+    let pickerTarget = { cls: null, lesson: null, field: null };
+    let editingTeacherName = null, tempBindMap = {};
+    let loadSeq = 0;
+    let hasLoadedInitialData = false;
+
+    // ----- Утилиты дат -----
+    function formatLocalISO(d) {
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+    function parseLocalDate(iso) {
+        if (!isValidISODate(iso)) return new Date();
+        const [y, m, d] = iso.split('-').map(Number);
+        return new Date(y, m - 1, d, 12, 0, 0);
+    }
+    function shiftISO(iso, deltaDays) {
+        const d = parseLocalDate(iso);
+        d.setDate(d.getDate() + deltaDays);
+        return formatLocalISO(d);
+    }
+    function todayISO() {
+        return formatLocalISO(new Date());
+    }
+    function isValidISODate(iso) {
+        if (typeof iso !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return false;
+        const [y, m, d] = iso.split('-').map(Number);
+        const parsed = new Date(y, m - 1, d);
+        return parsed.getFullYear() === y && parsed.getMonth() === m - 1 && parsed.getDate() === d;
+    }
+    function getWeekdayName(iso) {
+        return DAYS_FULL[parseLocalDate(iso).getDay()] || '';
+    }
+    function normalizeRoom(room) {
+        return String(room || '').trim().toLowerCase().replace(/\s+/g, '');
+    }
+    function escapeHTML(v) {
+        return String(v ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+    function sortClasses(list) {
+        const letters = "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ";
+        return [...list].sort((a, b) => {
+            const na = parseInt((a.match(/\d+/) || [0])[0], 10) || 0;
+            const nb = parseInt((b.match(/\d+/) || [0])[0], 10) || 0;
+            if (na !== nb) return na - nb;
+            const la = (a.match(/[А-ЯЁA-Za-z]/) || [''])[0].toUpperCase();
+            const lb = (b.match(/[А-ЯЁA-Za-z]/) || [''])[0].toUpperCase();
+            const ia = letters.indexOf(la);
+            const ib = letters.indexOf(lb);
+            if (ia !== -1 && ib !== -1) return ia - ib;
+            if (ia !== -1) return -1;
+            if (ib !== -1) return 1;
+            return String(a).localeCompare(String(b), 'ru', { numeric: true });
+        });
+    }
+    function getVisibleClasses() {
+        if (currentStage === 'all') return PRIMARY_CLASSES;
+        return PRIMARY_CLASSES.filter(c => (CLASS_STAGES[c] || 'secondary') === currentStage);
+    }
+    function canEditStage(stage) {
+        if (!isAuthenticated) return false;
+        if (userRole === 'admin') return true;
+        if (userRole === 'primary_editor') return stage === 'primary';
+        if (userRole === 'secondary_editor') return stage === 'secondary';
+        return false;
+    }
+    function getSubjectColor(subject) {
+        if (!subject) return '#a0aec0';
+        let hash = 0;
+        for (let i = 0; i < subject.length; i++) hash = ((hash << 5) - hash + subject.charCodeAt(i)) | 0;
+        const pal = ['#3182ce','#2f855a','#6b46c1','#c05621','#b83280','#2c7a7b','#975a16','#553c9a'];
+        return pal[Math.abs(hash) % pal.length];
+    }
+    function showAdminMessage(msg, type = 'ok') {
+        const el = document.getElementById('adminActionMessage');
+        if (!el) return;
+        el.className = 'admin-message ' + type;
+        el.textContent = msg;
+    }
+    function setBoardSync(st, text) {
+        const el = document.getElementById('boardSync');
+        if (!el) return;
+        el.className = 'board-sync ' + st;
+        el.textContent = text;
+    }
+    function applyAccessState() {
+        document.body.classList.toggle('readonly-mode', !isAuthenticated);
+        const btnAdmin = document.getElementById('btnAdmin');
+        if (btnAdmin) btnAdmin.textContent = isAuthenticated ? '⚙️ Админка' : '🔐 Войти';
+        const syncEl = document.getElementById('boardSync');
+        if (syncEl && !syncEl.classList.contains('loading') && !syncEl.classList.contains('offline')) {
+            setBoardSync(isAuthenticated ? 'online' : 'readonly', isAuthenticated ? 'Актуально' : 'Только просмотр');
+        }
+    }
+    function canInlineEdit(cls) {
+        if (!isAuthenticated || !allowEditing) return false;
+        return canEditStage(CLASS_STAGES[cls] || 'secondary');
+    }
+    function findTeacher(cls, subject) {
+        const t = TEACHERS.find(x => x.cls === cls && x.subject === subject);
+        return t ? t.teacher : '';
+    }
+    function getSubjectsForClass(cls) {
+        const set = new Set();
+        TEACHERS.forEach(t => { if (t.cls === cls && t.subject) set.add(t.subject); });
+        return set.size ? [...set].sort((a,b) => a.localeCompare(b, 'ru')) : SUBJECTS;
+    }
+
+    // ----- Кастомный confirm (B8) -----
+    let confirmResolver = null;
+    function askConfirm(message, opts = {}) {
+        return new Promise(resolve => {
+            confirmResolver = resolve;
+            document.getElementById('confirmTitle').textContent = opts.title || 'Подтверждение';
+            document.getElementById('confirmText').textContent = message;
+            const okBtn = document.getElementById('btnConfirmOk');
+            okBtn.textContent = opts.okText || 'Продолжить';
+            okBtn.className = 'btn ' + (opts.danger === false ? 'btn-success' : 'btn-danger');
+            document.getElementById('confirmModal').classList.add('active');
+        });
+    }
+    function closeConfirm(result) {
+        document.getElementById('confirmModal').classList.remove('active');
+        if (confirmResolver) { const r = confirmResolver; confirmResolver = null; r(result); }
+    }
+    document.getElementById('btnConfirmOk').onclick = () => closeConfirm(true);
+    document.getElementById('btnConfirmCancel').onclick = () => closeConfirm(false);
+    document.getElementById('btnCloseConfirm').onclick = () => closeConfirm(false);
+
+    // ----- Конфликты кабинетов: единый хелпер (B7) -----
+    // Возвращает Map<`${lesson}|${roomNorm}`, Array<{cls, subject, room, lesson}>>
+    function buildRoomOccupancy(rows) {
+        const map = new Map();
+        (rows || []).forEach(r => {
+            const roomNorm = normalizeRoom(r.room);
+            if (!roomNorm) return;
+            const key = `${Number(r.lesson)}|${roomNorm}`;
+            if (!map.has(key)) map.set(key, []);
+            map.get(key).push({ cls: r.cls, subject: r.subject || 'урок', room: r.room, lesson: Number(r.lesson) });
+        });
+        return map;
+    }
+    function findRoomConflicts({ cls, lesson, room, weekDaysMap }) {
+        const targetRoom = normalizeRoom(room);
+        if (!targetRoom) return [];
+        const conflicts = [];
+        Object.entries(weekDaysMap || {}).forEach(([otherCls, lessons]) => {
+            if (otherCls === cls) return;
+            const slot = lessons?.[lesson - 1];
+            if (!slot) return;
+            const [otherSubject, otherRoom] = slot;
+            if (normalizeRoom(otherRoom) === targetRoom) {
+                conflicts.push({ cls: otherCls, subject: otherSubject || 'урок', room: otherRoom, lesson });
+            }
+        });
+        return conflicts;
+    }
+    function getFreeRoomsForLesson({ cls, lesson, weekDaysMap }) {
+        const busySet = new Set();
+        Object.entries(weekDaysMap || {}).forEach(([otherCls, lessons]) => {
+            if (otherCls === cls) return;
+            const slot = lessons?.[lesson - 1];
+            const roomNorm = normalizeRoom(slot?.[1]);
+            if (roomNorm) busySet.add(roomNorm);
+        });
+        return ROOMS.filter(r => !busySet.has(normalizeRoom(r)));
+    }
+    function collectBatchRoomConflicts(targetRows, existingRows, movingClassesSet) {
+        const conflicts = [];
+        const targetOcc = buildRoomOccupancy(targetRows);
+        targetOcc.forEach((holders, key) => {
+            if (holders.length > 1) {
+                const [lesson, roomNorm] = key.split('|');
+                const clsList = holders.map(h => h.cls).join(' ↔ ');
+                conflicts.push(`${lesson}-й урок, каб. ${holders[0].room}: ${clsList} (в пакете)`);
+            }
+        });
+        const existingOcc = buildRoomOccupancy(
+            (existingRows || []).filter(r => !movingClassesSet?.has(r.cls))
+        );
+        (targetRows || []).forEach(r => {
+            const roomNorm = normalizeRoom(r.room);
+            if (!roomNorm) return;
+            const key = `${Number(r.lesson)}|${roomNorm}`;
+            const hits = (existingOcc.get(key) || []).filter(h => h.cls !== r.cls);
+            hits.forEach(h => {
+                conflicts.push(`${r.lesson}-й урок, каб. ${r.room}: ${r.cls} ↔ ${h.cls}`);
+            });
+        });
+        return conflicts;
+    }
+    function renderRoomConflictHighlights() {
+        const occ = new Map();
+        Object.entries(weekDays).forEach(([cls, lessons]) => {
+            (lessons || []).forEach((slot, idx) => {
+                const roomNorm = normalizeRoom(slot?.[1]);
+                if (!roomNorm) return;
+                const key = `${idx + 1}|${roomNorm}`;
+                if (!occ.has(key)) occ.set(key, []);
+                occ.get(key).push(cls);
+            });
+        });
+        document.querySelectorAll('.tile-room').forEach(el => {
+            const lesson = Number(el.dataset.lesson);
+            const roomNorm = normalizeRoom(el.textContent);
+            const holders = occ.get(`${lesson}|${roomNorm}`) || [];
+            const isConflict = roomNorm && roomNorm !== '—' && holders.length > 1;
+            el.classList.toggle('room-conflict', isConflict);
+            el.title = isConflict ? `⚠️ Совпадение кабинета: ${holders.join(', ')}` : '';
+        });
+    }
+
+    // ----- Аудит -----
+    let dbAuditItems = [];
+    let auditSourceMode = 'local';
+    let auditPage = 1;
+    let auditTotalFromDb = 0;
+    const AUDIT_PAGE_SIZE = 15;
+
+    function readAudit() {
+        try { const a = JSON.parse(localStorage.getItem(AUDIT_STORAGE_KEY) || '[]'); return Array.isArray(a) ? a : []; }
+        catch (_) { return []; }
+    }
+    function writeLocalAuditCache(items) {
+        try { localStorage.setItem(AUDIT_STORAGE_KEY, JSON.stringify((items || []).slice(0, 200))); } catch (_) {}
+    }
+    function mapAuditRow(r) {
+        return {
+            at: r.created_at,
+            actor: r.actor_email || r.actor_role || '',
+            action: r.action,
+            status: r.status,
+            detail: r.detail || ''
+        };
+    }
+    async function loadAuditFromDB(page = 1) {
+        try {
+            const { data: sess } = await db.auth.getSession();
+            if (!sess?.session) {
+                auditSourceMode = 'local';
+                auditPage = 1;
+                renderAuditList();
+                return;
+            }
+            const from = (page - 1) * AUDIT_PAGE_SIZE;
+            const to = from + AUDIT_PAGE_SIZE - 1;
+            const { data, error, count } = await db
+                .from('audit_logs')
+                .select('id,created_at,actor_email,actor_role,action,status,detail', { count: 'exact' })
+                .order('created_at', { ascending: false })
+                .range(from, to);
+            if (error) {
+                auditSourceMode = 'local';
+                auditPage = 1;
+                renderAuditList();
+                return;
+            }
+            dbAuditItems = (data || []).map(mapAuditRow);
+            auditTotalFromDb = typeof count === 'number' ? count : dbAuditItems.length;
+            auditSourceMode = 'db';
+            auditPage = page;
+            writeLocalAuditCache(dbAuditItems);
+            renderAuditList();
+        } catch (_) {
+            auditSourceMode = 'local';
+            auditPage = 1;
+            renderAuditList();
+        }
+    }
+    async function appendAudit(action, status, detail = '') {
+        const cleanDetail = String(detail || '').slice(0, 300);
+        const nowIso = new Date().toISOString();
+        let actorEmail = '';
+        let actorId = null;
+        try {
+            const { data: sess } = await db.auth.getSession();
+            actorEmail = sess?.session?.user?.email || '';
+            actorId = sess?.session?.user?.id || null;
+            if (sess?.session) {
+                const { data: inserted, error } = await db.from('audit_logs').insert([{
+                    actor_id: actorId,
+                    actor_email: actorEmail,
+                    actor_role: userRole || null,
+                    action,
+                    status,
+                    detail: cleanDetail
+                }]).select('id,created_at,actor_email,actor_role,action,status,detail').limit(1);
+                if (!error) {
+                    const row = inserted?.[0];
+                    dbAuditItems = [row ? mapAuditRow(row) : {
+                        at: nowIso, actor: actorEmail || userRole || '', action, status, detail: cleanDetail
+                    }, ...dbAuditItems].slice(0, AUDIT_PAGE_SIZE);
+                    auditTotalFromDb = Math.max(auditTotalFromDb + 1, dbAuditItems.length);
+                    auditSourceMode = 'db';
+                    writeLocalAuditCache(dbAuditItems);
+                    renderAuditList();
+                    return;
+                }
+            }
+        } catch (_) {}
+        const fallbackItem = { at: nowIso, actor: actorEmail || userRole || '', action, status, detail: cleanDetail };
+        const items = [fallbackItem, ...readAudit()].slice(0, 200);
+        writeLocalAuditCache(items);
+        auditSourceMode = 'local';
+        renderAuditList();
+    }
+    function renderAuditList() {
+        const el = document.getElementById('auditList');
+        if (!el) return;
+        const q = (document.getElementById('auditFilterInput')?.value || '').trim().toLowerCase();
+        const isDb = auditSourceMode === 'db';
+        const rawItems = isDb ? dbAuditItems : readAudit();
+        const items = q
+            ? rawItems.filter(x => `${x.actor || ''} ${x.action || ''} ${x.status || ''} ${x.detail || ''}`.toLowerCase().includes(q))
+            : rawItems;
+
+        // При серверной пагинации фильтр применяется к текущей странице; при локальной — ко всему кэшу.
+        const totalCount = isDb ? (q ? items.length : auditTotalFromDb) : items.length;
+        const totalPages = Math.max(1, Math.ceil(totalCount / AUDIT_PAGE_SIZE));
+        if (auditPage > totalPages) auditPage = totalPages;
+        if (auditPage < 1) auditPage = 1;
+        const start = (auditPage - 1) * AUDIT_PAGE_SIZE;
+        const pageItems = isDb ? items : items.slice(start, start + AUDIT_PAGE_SIZE);
+
+        const badge = isDb
+            ? '<div class="list-item" style="background:#f0fff4;border-color:#9ae6b4;color:#22543d;"><span>Источник: таблица БД <code>audit_logs</code> (серверная пагинация)</span></div>'
+            : '<div class="list-item" style="background:#fffaf0;border-color:#fbd38d;color:#9c4221;"><span>Источник: локальный кэш браузера (БД недоступна или нет сессии)</span></div>';
+        const rows = pageItems.length
+            ? pageItems.map(x => {
+                const who = x.actor ? ` · ${escapeHTML(x.actor)}` : '';
+                const det = x.detail ? ` — ${escapeHTML(x.detail)}` : '';
+                return `<div class="list-item"><span>${escapeHTML(new Date(x.at).toLocaleString('ru-RU'))}${who} · ${escapeHTML(x.action)} · ${escapeHTML(x.status)}${det}</span></div>`;
+            }).join('')
+            : '<div class="list-item">Записей по фильтру не найдено</div>';
+        el.innerHTML = badge + rows;
+
+        const infoEl = document.getElementById('auditPageInfo');
+        if (infoEl) infoEl.textContent = `Стр. ${auditPage} из ${totalPages} (всего: ${totalCount})`;
+        const prevBtn = document.getElementById('btnAuditPrev');
+        const nextBtn = document.getElementById('btnAuditNext');
+        if (prevBtn) prevBtn.disabled = auditPage <= 1;
+        if (nextBtn) nextBtn.disabled = auditPage >= totalPages;
+    }
+
+    // ----- Крипто / PIN -----
+    function isSecureCryptoAvailable() {
+        return Boolean(window.isSecureContext && window.crypto && window.crypto.subtle);
+    }
+    async function sha256(text) {
+        if (!isSecureCryptoAvailable()) {
+            throw new Error('Проверка PIN через SHA-256 требует HTTPS или localhost (Web Crypto недоступен в текущем контексте).');
+        }
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+        return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+    // B2: серверная проверка PIN через RPC verify_pin(p_pin text) -> boolean.
+    // Fallback: клиентское сравнение с pin_hash (совместимость со старыми БД).
+    async function verifyPin(pin, row) {
+        try {
+            const rpc = await db.rpc('verify_pin', { p_pin: pin });
+            if (!rpc.error && typeof rpc.data === 'boolean') return { ok: rpc.data, mode: 'rpc' };
+        } catch (_) {}
+        const hash = await sha256(pin);
+        const ok = Boolean(row?.pin_hash) && row.pin_hash === hash;
+        return { ok, mode: 'client' };
+    }
+
+    async function loadUserRole() {
+        userRole = null;
+        try {
+            const { data: sess } = await db.auth.getSession();
+            const uid = sess?.session?.user?.id;
+            if (!uid) return;
+            const { data, error } = await db.from('user_roles').select('role').eq('user_id', uid).limit(1);
+            if (!error && data?.[0]?.role) {
+                userRole = data[0].role;
+            }
+        } catch (_) {
+            userRole = null;
+        }
+        const syncEl = document.getElementById('boardSync');
+        if (syncEl && isAuthenticated) {
+            syncEl.title = userRole ? `Роль: ${userRole}` : 'Роль не назначена (доступ к записи закрыт)';
+        }
+    }
+    async function requireAuthSession() {
+        const { data } = await db.auth.getSession();
+        isAuthenticated = Boolean(data?.session);
+        applyAccessState();
+        if (!isAuthenticated) {
+            showAdminMessage('Нет активной сессии Supabase Auth. Войдите через Email и пароль, чтобы RLS разрешил запись.', 'err');
+            return false;
+        }
+        await loadUserRole();
+        return true;
+    }
+    function openLoginModal(reason = '') {
+        document.getElementById('pinError').textContent = reason;
+        document.getElementById('pinModal').classList.add('active');
+    }
+    async function loadPinSetting() {
+        try {
+            const { data, error } = await db.from('admin_pin').select('enabled').limit(1);
+            if (!error && typeof data?.[0]?.enabled === 'boolean') pinRequired = data[0].enabled;
+        } catch (_) {}
+    }
+    async function loadBellSchedules() {
+        const bellStage = currentStage === 'primary' ? 'primary' : 'secondary';
+        try {
+            const { data, error } = await db.from('bell_schedules').select('*').eq('stage', bellStage).order('lesson');
+            if (!error && data?.length) {
+                LESSON_TIMES = data.map(r => ({
+                    num: Number(r.lesson),
+                    start: String(r.start_time).slice(0, 5),
+                    end: String(r.end_time).slice(0, 5)
+                }));
+                return;
+            }
+        } catch (_) {}
+        LESSON_TIMES = [...DEFAULT_BELLS[bellStage]];
+    }
+
+    function getPeriodInfo() {
+        const now = new Date();
+        const t = now.getHours() * 60 + now.getMinutes();
+        const parse = s => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
+        for (let i = 0; i < LESSON_TIMES.length; i++) {
+            const l = LESSON_TIMES[i];
+            const s = parse(l.start), e = parse(l.end);
+            if (t >= s && t < e) return { type: 'lesson', num: l.num, start: l.start, end: l.end, progress: ((t - s) / (e - s)) * 100 };
+            if (i > 0) {
+                const pe = parse(LESSON_TIMES[i - 1].end);
+                if (t >= pe && t < s) return { type: 'break', breakIndex: i - 1, start: LESSON_TIMES[i - 1].end, end: l.start, progress: ((t - pe) / (s - pe)) * 100 };
+            }
+        }
+        return { type: 'idle' };
+    }
+
+    // B4: защита от гонок loadData
+    async function loadData() {
+        const seq = ++loadSeq;
+        setBoardSync('loading', 'Обновляем…');
+        try {
+            await loadBellSchedules();
+            const [clsRes, subRes, rmRes, tlRes, tRes, schRes, metaRes] = await Promise.all([
+                db.from('classes').select('*'), db.from('subjects').select('*'),
+                db.from('rooms').select('*'), db.from('teachers_list').select('*'),
+                db.from('teachers').select('*'), db.from('schedule').select('*').eq('day', currentDate),
+                db.from('schedule_meta').select('value').eq('key', 'updated').limit(1)
+            ]);
+            if (seq !== loadSeq) return; // устаревший ответ
+            CLASS_STAGES = {};
+            (clsRes.data || []).forEach(x => {
+                if (x.name) CLASS_STAGES[x.name] = x.stage || 'secondary';
+            });
+            PRIMARY_CLASSES = clsRes.data?.length ? sortClasses(clsRes.data.map(x => x.name).filter(Boolean)) : [...DEFAULT_CLASSES];
+            SUBJECTS = (subRes.data || []).map(x => x.name).filter(Boolean).sort((a,b) => a.localeCompare(b,'ru'));
+            ROOMS = (rmRes.data || []).map(x => x.name).filter(Boolean).sort((a,b) => a.localeCompare(b,'ru'));
+            TEACHERS_LIST = (tlRes.data || []).map(x => x.name).filter(Boolean).sort((a,b) => a.localeCompare(b,'ru'));
+            TEACHERS = (tRes.data || []).map(x => ({ teacher: x.teacher, cls: x.cls, subject: x.subject }));
+
+            weekDays = {};
+            PRIMARY_CLASSES.forEach(cls => { weekDays[cls] = Array.from({ length: MAX_LESSONS }, () => ['', '']); });
+            (schRes.data || []).forEach(r => {
+                if (!weekDays[r.cls]) weekDays[r.cls] = Array.from({ length: MAX_LESSONS }, () => ['', '']);
+                const idx = Number(r.lesson) - 1;
+                if (idx >= 0 && idx < MAX_LESSONS) weekDays[r.cls][idx] = [r.subject || '', r.room || ''];
+            });
+            const metaVal = metaRes.data?.[0]?.value || new Date().toISOString();
+            const d = new Date(metaVal);
+            lastUpdatedFormatted = isNaN(d.getTime()) ? metaVal : d.toLocaleDateString('ru-RU', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' });
+            hasLoadedInitialData = true;
+            renderClassFilter();
+            renderTiles();
+            setBoardSync(isAuthenticated ? 'online' : 'readonly', isAuthenticated ? 'Актуально' : 'Только просмотр');
+        } catch (e) {
+            if (seq !== loadSeq) return;
+            setBoardSync('offline', 'Ошибка загрузки');
+            document.getElementById('tilesView').innerHTML = '<div class="error-state">Не удалось загрузить расписание. Проверьте соединение и доступ Supabase.</div>';
+        }
+    }
+
+    function renderClassFilter() {
+        const stageSel = document.getElementById('stageFilter');
+        if (stageSel) stageSel.value = currentStage;
+        const visible = getVisibleClasses();
+        const sel = document.getElementById('mobileClassFilter');
+        const cur = sel.value || 'all';
+        sel.innerHTML = '<option value="all">Все классы</option>' + visible.map(c => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join('');
+        sel.value = [...sel.options].some(o => o.value === cur) ? cur : 'all';
+    }
+
+    function renderTiles() {
+        const info = getPeriodInfo();
+        const dayName = getWeekdayName(currentDate).toLowerCase();
+        document.getElementById('currentPeriod').textContent =
+            info.type === 'lesson' ? `${info.num}-й урок · ${info.start}–${info.end}` :
+            info.type === 'break' ? `Перемена · ${info.start}–${info.end}` :
+            `Расписание на ${dayName || currentDate}`;
+        document.getElementById('scheduleUpdated').textContent = lastUpdatedFormatted;
+
+        const filter = document.getElementById('mobileClassFilter').value;
+        const visible = getVisibleClasses();
+        const classes = filter === 'all' ? visible : [filter];
+        const headerDay = getWeekdayName(currentDate);
+        let html = '';
+        classes.forEach(cls => {
+            html += `<div class="tiles-class-header"><span>${escapeHTML(cls)}</span><span>${escapeHTML(headerDay)}</span></div>`;
+            for (let i = 0; i < MAX_LESSONS; i++) {
+                const ln = i + 1;
+                const [sub, cab] = (weekDays[cls]?.[i]) || ['', ''];
+                const t = LESSON_TIMES[i] || { start: '', end: '' };
+                const isAct = info.type === 'lesson' && info.num === ln;
+                const teacher = findTeacher(cls, sub);
+                html += `<div class="tiles-row">
+                    <div class="tile-number">${ln}</div>
+                    <div class="tile-subject ${sub ? '' : 'empty-tile'} ${isAct ? 'active-lesson' : ''}" style="--subject-color:${getSubjectColor(sub)}" data-cls="${escapeHTML(cls)}" data-lesson="${ln}" title="${escapeHTML(teacher)}">
+                        ${isAct ? `<div class="lesson-progress-bar" style="width:${info.progress.toFixed(1)}%"></div>` : ''}
+                        <div class="subject-line"><span class="subject-name">${escapeHTML(sub || 'нет урока')}</span><span class="lesson-meta">${t.start}–${t.end}</span></div>
+                    </div>
+                    <div class="tile-room ${cab ? '' : 'empty-room'}" data-cls="${escapeHTML(cls)}" data-lesson="${ln}">${escapeHTML(cab || '—')}</div>
+                </div>`;
+                if (info.type === 'break' && info.breakIndex === i) {
+                    html += `<div class="tiles-break-row current-break-row"><div class="break-progress" style="width:${info.progress.toFixed(1)}%"></div><div class="break-content"><span>Перемена ${info.start}–${info.end}</span><span>идёт</span></div></div>`;
+                }
+            }
+        });
+        document.getElementById('tilesView').innerHTML = html || '<div class="error-state">Нет классов для выбранной ступени.</div>';
+        renderRoomConflictHighlights();
+    }
+
+    function openSubjectPicker(cls, lesson) {
+        const current = weekDays[cls]?.[lesson - 1]?.[0] || '';
+        pickerTarget = { cls, lesson, field: 's' };
+        document.getElementById('pickerSubjectError').textContent = '';
+        document.getElementById('pickerSubjectTitle').textContent = `📚 ${cls}, ${lesson}-й урок`;
+        document.getElementById('pickerSubjectInfo').textContent = `Текущий: ${current || '—'}`;
+        const search = document.getElementById('pickerSubjectSearch');
+        search.value = '';
+        const list = getSubjectsForClass(cls);
+        const paint = q => {
+            document.getElementById('pickerSubjectGrid').innerHTML = list
+                .filter(s => s.toLowerCase().includes(q.toLowerCase()))
+                .map(s => `<div class="picker-item ${s === current ? 'selected' : ''}" data-val="${escapeHTML(s)}">${escapeHTML(s)}</div>`).join('');
+        };
+        paint('');
+        search.oninput = () => paint(search.value);
+        document.getElementById('pickerSubjectModal').classList.add('active');
+    }
+
+    async function openRoomPicker(cls, lesson) {
+        const current = weekDays[cls]?.[lesson - 1]?.[1] || '';
+        pickerTarget = { cls, lesson, field: 'r' };
+        document.getElementById('pickerRoomError').textContent = '';
+        document.getElementById('pickerRoomTitle').textContent = `🏠 ${cls}, ${lesson}-й урок`;
+
+        let freeRooms = getFreeRoomsForLesson({ cls, lesson, weekDaysMap: weekDays });
+        const stageForBell = CLASS_STAGES[cls] || (currentStage === 'primary' ? 'primary' : 'secondary');
+        try {
+            const rpcRes = await db.rpc('get_free_rooms_by_time', {
+                p_day: currentDate,
+                p_stage: stageForBell,
+                p_lesson: lesson,
+                p_exclude_cls: cls
+            });
+            if (!rpcRes.error && Array.isArray(rpcRes.data)) {
+                const rpcSet = new Set(rpcRes.data.map(x => normalizeRoom(x.name)));
+                freeRooms = ROOMS.filter(r => rpcSet.has(normalizeRoom(r)));
+            }
+        } catch (_) {}
+        document.getElementById('pickerRoomInfo').textContent =
+            `Текущий: ${current || 'не выбран'} · Свободно: ${freeRooms.length} из ${ROOMS.length}`;
+
+        const search = document.getElementById('pickerRoomSearch');
+        const onlyFreeEl = document.getElementById('pickerRoomOnlyFree');
+        search.value = '';
+        if (onlyFreeEl) onlyFreeEl.checked = false;
+
+        const paint = () => {
+            const q = search.value.trim().toLowerCase();
+            const onlyFree = Boolean(onlyFreeEl?.checked);
+            const items = ROOMS
+                .filter(r => r.toLowerCase().includes(q))
+                .map(r => ({ room: r, conflicts: findRoomConflicts({ cls, lesson, room: r, weekDaysMap: weekDays }) }))
+                .filter(({ conflicts }) => !onlyFree || conflicts.length === 0);
+
+            document.getElementById('pickerRoomGrid').innerHTML = items.length
+                ? items.map(({ room: r, conflicts }) => {
+                    const conflictLabel = conflicts.length ? ` title="Занят: ${escapeHTML(conflicts.map(c => c.cls).join(', '))}"` : '';
+                    const badge = conflicts.length ? ` <small>(${escapeHTML(conflicts.map(c => c.cls).join(', '))})</small>` : '';
+                    return `<div class="picker-item ${r === current ? 'selected' : ''} ${conflicts.length ? 'conflict-item' : ''}" data-val="${escapeHTML(r)}"${conflictLabel}>${escapeHTML(r)}${badge}</div>`;
+                }).join('')
+                : '<div class="picker-info" style="grid-column:1/-1;margin:0;">Свободных кабинетов по фильтру не найдено</div>';
+        };
+
+        paint();
+        search.oninput = paint;
+        if (onlyFreeEl) onlyFreeEl.onchange = paint;
+        document.getElementById('pickerRoomModal').classList.add('active');
+    }
+
+    async function applyPickerValue(val) {
+        const { cls, lesson, field } = pickerTarget;
+        if (!cls || !lesson) return;
+        const pickerErrEl = document.getElementById(field === 's' ? 'pickerSubjectError' : 'pickerRoomError');
+        if (pickerErrEl) pickerErrEl.textContent = '';
+        if (!await requireAuthSession()) {
+            if (pickerErrEl) pickerErrEl.textContent = 'Требуется вход в систему для редактирования.';
+            return;
+        }
+        // B3: проверка права на редактирование ступени
+        if (!canEditStage(CLASS_STAGES[cls] || 'secondary')) {
+            const msg = `Недостаточно прав (роль: ${userRole || 'нет'}) для редактирования класса ${cls}.`;
+            if (pickerErrEl) pickerErrEl.textContent = msg;
+            showAdminMessage(msg, 'err');
+            return;
+        }
+        const cur = weekDays[cls][lesson - 1] || ['', ''];
+        const nextSub = field === 's' ? val : cur[0];
+        const nextRoom = field === 'r' ? val : cur[1];
+
+        if (field === 'r' && nextRoom) {
+            const conflicts = findRoomConflicts({ cls, lesson, room: nextRoom, weekDaysMap: weekDays });
+            if (conflicts.length) {
+                const list = conflicts.map(c => `${c.cls} (${c.subject})`).join(', ');
+                const ok = await askConfirm(`Кабинет ${nextRoom} на ${lesson}-м уроке уже занят: ${list}.\n\nПродолжить сохранение?`, { title: 'Конфликт кабинета' });
+                if (!ok) return;
+            }
+        }
+
+        const { error } = await db.from('schedule').upsert(
+            [{ day: currentDate, cls, lesson, subject: nextSub || '', room: nextRoom || '' }],
+            { onConflict: 'day,cls,lesson' }
+        );
+        if (error) {
+            const msg = 'Ошибка сохранения урока: ' + error.message;
+            if (pickerErrEl) pickerErrEl.textContent = msg;
+            showAdminMessage(msg, 'err');
+            return;
+        }
+        weekDays[cls][lesson - 1] = [nextSub, nextRoom];
+        document.getElementById('pickerSubjectModal').classList.remove('active');
+        document.getElementById('pickerRoomModal').classList.remove('active');
+        renderTiles();
+    }
+
+    document.getElementById('tilesView').addEventListener('click', e => {
+        const subj = e.target.closest('.tile-subject');
+        if (subj) { if (!canInlineEdit(subj.dataset.cls)) return; openSubjectPicker(subj.dataset.cls, Number(subj.dataset.lesson)); return; }
+        const room = e.target.closest('.tile-room');
+        if (room) { if (!canInlineEdit(room.dataset.cls)) return; openRoomPicker(room.dataset.cls, Number(room.dataset.lesson)); }
+    });
+    document.getElementById('pickerSubjectGrid').addEventListener('click', e => { const it = e.target.closest('.picker-item'); if (it) applyPickerValue(it.dataset.val); });
+    document.getElementById('pickerRoomGrid').addEventListener('click', e => { const it = e.target.closest('.picker-item'); if (it) applyPickerValue(it.dataset.val); });
+    document.getElementById('btnClearSubjectPicker').onclick = () => applyPickerValue('');
+    document.getElementById('btnClearRoomPicker').onclick = () => applyPickerValue('');
+    ['btnCloseSubjectPicker','btnCancelSubjectPicker'].forEach(id => document.getElementById(id).onclick = () => document.getElementById('pickerSubjectModal').classList.remove('active'));
+    ['btnCloseRoomPicker','btnCancelRoomPicker'].forEach(id => document.getElementById(id).onclick = () => document.getElementById('pickerRoomModal').classList.remove('active'));
+
+    // ----- Шаблоны -----
+    async function loadTemplates() {
+        const { data, error } = await db.from('schedule_templates').select('name').order('name');
+        if (error) {
+            console.warn('templates load error', error);
+            const errEl = document.getElementById('templateError');
+            if (errEl) errEl.textContent = 'Не удалось загрузить шаблоны: ' + error.message;
+            showAdminMessage('Ошибка загрузки шаблонов: ' + error.message, 'err');
+            return;
+        }
+        TEMPLATES = [...new Set((data || []).map(x => x.name))].sort((a, b) => a.localeCompare(b, 'ru'));
+        renderTemplateSelect();
+        renderTemplatesList();
+    }
+    function renderTemplateSelect() {
+        const sel = document.getElementById('templateSelect');
+        if (!sel) return;
+        const current = sel.value;
+        sel.innerHTML = TEMPLATES.length
+            ? TEMPLATES.map(t => `<option value="${escapeHTML(t)}">${escapeHTML(t)}</option>`).join('')
+            : '<option value="">Нет шаблонов</option>';
+        if (current && TEMPLATES.includes(current)) sel.value = current;
+    }
+    function renderTemplatesList() {
+        const box = document.getElementById('templatesList');
+        if (!box) return;
+        box.innerHTML = TEMPLATES.length
+            ? TEMPLATES.map(t => `<div class="list-item"><span>${escapeHTML(t)}</span><button type="button" data-remove-template="${escapeHTML(t)}">✕</button></div>`).join('')
+            : '<div class="list-item">Шаблонов пока нет</div>';
+    }
+    async function saveTemplateFromDate(name, date) {
+        if (!await requireAuthSession()) throw new Error('Требуется сессия Supabase Auth');
+        if (!name) throw new Error('Введите название шаблона');
+        const { data, error } = await db.from('schedule').select('*').eq('day', date);
+        if (error) throw new Error('Ошибка чтения дня: ' + error.message);
+        if (!data?.length) throw new Error('На выбранную дату нет уроков');
+        const seen = new Set();
+        const rows = [];
+        data.forEach(r => {
+            const key = `${name}|${r.cls}|${r.lesson}`;
+            if (!seen.has(key)) { seen.add(key); rows.push({ name, cls: r.cls, lesson: r.lesson, subject: r.subject || '', room: r.room || '' }); }
+        });
+        const { error: insErr } = await db.from('schedule_templates').upsert(rows, { onConflict: 'name,cls,lesson' });
+        if (insErr) throw new Error('Ошибка сохранения шаблона: ' + insErr.message);
+        await loadTemplates();
+        return rows.length;
+    }
+    async function applyTemplateToDate(name, toDate) {
+        if (!await requireAuthSession()) throw new Error('Требуется сессия Supabase Auth');
+        if (!name) throw new Error('Выберите шаблон');
+        if (!isValidISODate(toDate)) throw new Error('Укажите дату назначения');
+        const { data, error } = await db.from('schedule_templates').select('*').eq('name', name);
+        if (error) throw new Error('Ошибка чтения шаблона: ' + error.message);
+        if (!data?.length) throw new Error('Шаблон пуст');
+        const seen = new Set();
+        const rows = [];
+        data.forEach(r => {
+            const key = `${toDate}|${r.cls}|${r.lesson}`;
+            if (!seen.has(key)) { seen.add(key); rows.push({ day: toDate, cls: r.cls, lesson: r.lesson, subject: r.subject || '', room: r.room || '' }); }
+        });
+        const errEl = document.getElementById('templateError');
+        const { data: existingRows } = await db.from('schedule').select('cls,lesson,room').eq('day', toDate);
+        const movingClasses = new Set(rows.map(r => r.cls));
+        const tplConflicts = collectBatchRoomConflicts(rows, existingRows, movingClasses);
+        if (tplConflicts.length) {
+            const preview = tplConflicts.slice(0, 5).join('; ');
+            const more = tplConflicts.length > 5 ? ` и ещё ${tplConflicts.length - 5}` : '';
+            const ok = await askConfirm(`В шаблоне совпадения кабинетов: ${preview}${more}.\n\nПродолжить загрузку?`, { title: 'Конфликты кабинетов' });
+            if (!ok) return 0;
+        }
+        const rpcRes = await db.rpc('apply_schedule_template', { p_name: name, p_day: toDate });
+        if (!rpcRes.error) {
+            if (currentDate === toDate) await loadData();
+            return rows.length;
+        }
+        const { error: insErr } = await db.from('schedule').upsert(rows, { onConflict: 'day,cls,lesson' });
+        if (insErr) throw new Error('Ошибка вставки: ' + insErr.message);
+        if (currentDate === toDate) await loadData();
+        return rows.length;
+    }
+
+    document.getElementById('btnSaveTemplate').onclick = async () => {
+        const name = document.getElementById('templateName').value.trim();
+        const errEl = document.getElementById('templateError');
+        errEl.textContent = '';
+        try {
+            const count = await saveTemplateFromDate(name, currentDate);
+            document.getElementById('templateName').value = '';
+            appendAudit('Сохранение шаблона', 'успешно', `${name} ← ${currentDate}`);
+            showAdminMessage(`Шаблон «${name}» сохранён. Уроков: ${count}`, 'ok');
+        } catch (e) {
+            errEl.textContent = e.message || 'Ошибка сохранения шаблона';
+            showAdminMessage(e.message || 'Ошибка сохранения шаблона', 'err');
+        }
+    };
+    document.getElementById('btnApplyTemplate').onclick = async () => {
+        const name = document.getElementById('templateSelect').value;
+        const toDate = document.getElementById('templateToDate').value;
+        const errEl = document.getElementById('templateError');
+        errEl.textContent = '';
+        try {
+            const count = await applyTemplateToDate(name, toDate);
+            if (count > 0) {
+                appendAudit('Загрузка шаблона', 'успешно', `${name} → ${toDate}`);
+                showAdminMessage(`Шаблон «${name}» загружен на ${toDate}. Уроков: ${count}`, 'ok');
+            }
+        } catch (e) {
+            errEl.textContent = e.message || 'Ошибка загрузки шаблона';
+            showAdminMessage(e.message || 'Ошибка загрузки шаблона', 'err');
+        }
+    };
+    document.getElementById('templatesList').onclick = async e => {
+        const b = e.target.closest('[data-remove-template]');
+        if (!b || !await requireAuthSession()) return;
+        const name = b.dataset.removeTemplate;
+        const ok = await askConfirm(`Удалить шаблон «${name}»?`, { title: 'Удаление шаблона' });
+        if (!ok) return;
+        const { error } = await db.from('schedule_templates').delete().eq('name', name);
+        if (error) { showAdminMessage('Ошибка удаления шаблона: ' + error.message, 'err'); return; }
+        await loadTemplates();
+        showAdminMessage(`Шаблон «${name}» удалён.`, 'ok');
+    };
+
+    // ----- Копирование с заменой (B6: компенсация при сбое fallback) -----
+    document.getElementById('btnCopySchedule').onclick = async () => {
+        const from = document.getElementById('copyFromDate').value;
+        const to = document.getElementById('copyToDate').value;
+        const errEl = document.getElementById('copyError');
+        const btn = document.getElementById('btnCopySchedule');
+        errEl.textContent = '';
+        if (!await requireAuthSession()) return;
+        if (!from || !to) { errEl.textContent = 'Укажите дату источника и дату назначения.'; return; }
+        if (from === to) { errEl.textContent = 'Выберите разные даты.'; return; }
+        const ok = await askConfirm(`Расписание на ${to} будет полностью заменено расписанием с ${from}. Продолжить?`, { title: 'Копирование расписания' });
+        if (!ok) return;
+        btn.disabled = true;
+        const oldText = btn.textContent;
+        btn.textContent = 'Копирование…';
+        try {
+            // B9: не читаем rows до RPC — только в fallback
+            const rpcRes = await db.rpc('copy_schedule_replace', { p_from: from, p_to: to });
+            let copiedCount = 0;
+            if (rpcRes.error) {
+                const { data, error } = await db.from('schedule').select('*').eq('day', from);
+                if (error) throw new Error(error.message);
+                const rows = (data || []).map(r => ({ day: to, cls: r.cls, lesson: Number(r.lesson), subject: r.subject || '', room: r.room || '' }));
+                copiedCount = rows.length;
+                // Снимок целевой даты для компенсации
+                const { data: prevTarget } = await db.from('schedule').select('*').eq('day', to);
+                const prevRows = (prevTarget || []).map(r => ({ day: to, cls: r.cls, lesson: Number(r.lesson), subject: r.subject || '', room: r.room || '' }));
+                const { error: delErr } = await db.from('schedule').delete().eq('day', to);
+                if (delErr) throw new Error('Ошибка очистки целевой даты: ' + delErr.message);
+                try {
+                    for (let i = 0; i < rows.length; i += 300) {
+                        const { error: insErr } = await db.from('schedule').upsert(rows.slice(i, i + 300), { onConflict: 'day,cls,lesson' });
+                        if (insErr) throw new Error(insErr.message);
+                    }
+                } catch (insErr) {
+                    // Компенсация: пытаемся восстановить снимок целевой даты
+                    try {
+                        await db.from('schedule').delete().eq('day', to);
+                        for (let i = 0; i < prevRows.length; i += 300) {
+                            await db.from('schedule').upsert(prevRows.slice(i, i + 300), { onConflict: 'day,cls,lesson' });
+                        }
+                    } catch (_) {}
+                    throw new Error('Ошибка вставки: ' + insErr.message + '. Целевая дата восстановлена из снимка (если возможно).');
+                }
+            }
+            if (currentDate === to) await loadData();
+            appendAudit('Копирование расписания (полная замена)', 'успешно', `${from} → ${to}${copiedCount ? ', записей: ' + copiedCount : ''}`);
+            showAdminMessage(`Расписание заменено.${copiedCount ? ' Записей: ' + copiedCount : ''}`, 'ok');
+        } catch (e) {
+            errEl.textContent = e.message || 'Ошибка копирования';
+            showAdminMessage(e.message || 'Ошибка копирования', 'err');
+        } finally {
+            btn.disabled = false;
+            btn.textContent = oldText;
+        }
+    };
+
+    // ----- Учителя и привязки -----
+    function renderLinksTeacherCards() {
+        const box = document.getElementById('teacherCardsContainer');
+        const names = [...new Set([...TEACHERS_LIST, ...TEACHERS.map(t => t.teacher)])].sort((a,b) => a.localeCompare(b,'ru'));
+        box.innerHTML = names.map(name => {
+            const map = {};
+            TEACHERS.filter(t => t.teacher === name).forEach(r => { (map[r.subject] = map[r.subject] || []).push(r.cls); });
+            const tags = Object.keys(map).map(subj =>
+                `<span class="sc-tag">${escapeHTML(subj)}:${sortClasses(map[subj]).map(c => `<span class="cls-tag">${escapeHTML(c)}</span>`).join('')}</span>`
+            ).join('') || '<span style="color:#a0aec0;font-size:0.8rem;">Нет привязок</span>';
+            return `<div class="teacher-card"><div><div class="name">${escapeHTML(name)}</div><div>${tags}</div></div><div class="teacher-actions"><button class="btn-sm btn-sm-subjects" data-bind-edit="${escapeHTML(name)}">📚</button><button class="btn-sm btn-sm-delete" data-bind-del="${escapeHTML(name)}">🗑</button></div></div>`;
+        }).join('') || '<div class="list-item">Учителей пока нет</div>';
+    }
+    function openTeacherBindModal(name) {
+        editingTeacherName = name;
+        tempBindMap = {};
+        TEACHERS.filter(t => t.teacher === name).forEach(r => {
+            tempBindMap[r.subject] = tempBindMap[r.subject] || new Set();
+            tempBindMap[r.subject].add(r.cls);
+        });
+        document.getElementById('teacherBindTitle').textContent = `📚 ${name}`;
+        renderTeacherBindGroups();
+        document.getElementById('teacherBindModal').classList.add('active');
+    }
+    function renderTeacherBindGroups() {
+        const box = document.getElementById('teacherBindGroups');
+        box.innerHTML = Object.keys(tempBindMap).map(subj => {
+            const set = tempBindMap[subj];
+            const pills = PRIMARY_CLASSES.map(cls => {
+                const checked = set.has(cls);
+                return `<span class="class-check-pill ${checked ? 'checked' : ''}" data-subj="${escapeHTML(subj)}" data-cls="${escapeHTML(cls)}">${checked ? '✓ ' : ''}${escapeHTML(cls)}</span>`;
+            }).join('');
+            return `<div class="subject-group"><div class="subject-group-header"><span>${escapeHTML(subj)}</span><button class="btn-sm btn-sm-delete" data-rm-subj="${escapeHTML(subj)}">✕</button></div><div class="class-check-list">${pills}</div></div>`;
+        }).join('') || '<div class="picker-info">Добавьте предмет для привязки классов</div>';
+        const avail = SUBJECTS.filter(s => !tempBindMap[s]);
+        document.getElementById('teacherBindSubjectSelect').innerHTML = avail.map(s => `<option value="${escapeHTML(s)}">${escapeHTML(s)}</option>`).join('');
+    }
+    document.getElementById('teacherBindGroups').addEventListener('click', e => {
+        const pill = e.target.closest('.class-check-pill');
+        if (pill) { const { subj, cls } = pill.dataset; tempBindMap[subj].has(cls) ? tempBindMap[subj].delete(cls) : tempBindMap[subj].add(cls); renderTeacherBindGroups(); return; }
+        const rm = e.target.closest('[data-rm-subj]');
+        if (rm) { delete tempBindMap[rm.dataset.rmSubj]; renderTeacherBindGroups(); }
+    });
+    document.getElementById('btnAddBindSubjectGroup').onclick = () => {
+        const subj = document.getElementById('teacherBindSubjectSelect').value;
+        if (!subj || tempBindMap[subj]) return;
+        tempBindMap[subj] = new Set();
+        renderTeacherBindGroups();
+    };
+    document.getElementById('btnSaveTeacherBind').onclick = async () => {
+        if (!await requireAuthSession()) return;
+        const name = editingTeacherName;
+        const desired = [];
+        Object.keys(tempBindMap).forEach(subj => tempBindMap[subj].forEach(cls => desired.push({ teacher: name, cls, subject: subj })));
+
+        const rpcRes = await db.rpc('replace_teacher_bindings', { p_teacher: name, p_bindings: desired });
+        if (rpcRes.error) {
+            if (desired.length) {
+                const { error: upsErr } = await db.from('teachers').upsert(desired, { onConflict: 'teacher,cls,subject' });
+                if (upsErr) { showAdminMessage('Не удалось сохранить привязки (старые записи сохранены): ' + upsErr.message, 'err'); return; }
+            }
+            const existing = TEACHERS.filter(t => t.teacher === name);
+            const desiredKeys = new Set(desired.map(d => `${d.cls}|${d.subject}`));
+            const removed = existing.filter(r => !desiredKeys.has(`${r.cls}|${r.subject}`));
+            for (const rem of removed) {
+                const { error: delErr } = await db.from('teachers')
+                    .delete()
+                    .eq('teacher', name)
+                    .eq('cls', rem.cls)
+                    .eq('subject', rem.subject);
+                if (delErr) {
+                    showAdminMessage('Новые привязки добавлены, но не удалось удалить устаревшие: ' + delErr.message, 'err');
+                    return;
+                }
+            }
+        }
+        TEACHERS = TEACHERS.filter(t => t.teacher !== name).concat(desired);
+        appendAudit('Сохранение привязок учителя', 'успешно', `${name} (${desired.length})`);
+        document.getElementById('teacherBindModal').classList.remove('active');
+        renderLinksTeacherCards();
+        showAdminMessage(`Привязки для ${name} сохранены.`, 'ok');
+    };
+    document.getElementById('teacherCardsContainer').addEventListener('click', async e => {
+        const editBtn = e.target.closest('[data-bind-edit]');
+        if (editBtn) { openTeacherBindModal(editBtn.dataset.bindEdit); return; }
+        const delBtn = e.target.closest('[data-bind-del]');
+        if (delBtn && await requireAuthSession()) {
+            const name = delBtn.dataset.bindDel;
+            const ok = await askConfirm(`Удалить учителя «${name}» и его привязки?`, { title: 'Удаление учителя' });
+            if (!ok) return;
+            await db.from('teachers').delete().eq('teacher', name);
+            await db.from('teachers_list').delete().eq('name', name);
+            TEACHERS = TEACHERS.filter(t => t.teacher !== name);
+            TEACHERS_LIST = TEACHERS_LIST.filter(n => n !== name);
+            renderAdminLists();
+        }
+    });
+    document.getElementById('btnQuickAddTeacher').onclick = async () => {
+        if (!await requireAuthSession()) return;
+        const inp = document.getElementById('linkQuickTeacherInput');
+        const val = inp.value.trim();
+        if (!val) return;
+        const { error } = await db.from('teachers_list').insert([{ name: val }]);
+        if (error) { showAdminMessage('Не удалось сохранить изменения: ' + error.message, 'err'); return; }
+        TEACHERS_LIST.push(val); inp.value = ''; renderAdminLists(); openTeacherBindModal(val);
+    };
+
+    function renderTeachersNameList() {
+        document.getElementById('teachersNameList').innerHTML = TEACHERS_LIST.map(name =>
+            `<div class="list-item"><span>${escapeHTML(name)}</span><div class="item-actions"><button type="button" class="btn-edit" data-edit-tl="${escapeHTML(name)}">✏️</button><button type="button" class="btn-del" data-rm-tl="${escapeHTML(name)}">✕</button></div></div>`
+        ).join('') || '<div class="list-item">Учителей пока нет</div>';
+    }
+    function renderAdminLists() {
+        document.getElementById('classesList').innerHTML = PRIMARY_CLASSES.map(c =>
+            `<label><span>${escapeHTML(c)} <small>(${escapeHTML(CLASS_STAGES[c] || 'secondary')})</small></span><button type="button" data-rm-cls="${escapeHTML(c)}" title="Удалить класс">✕</button></label>`
+        ).join('');
+        document.getElementById('subjectsList').innerHTML = SUBJECTS.map(s =>
+            `<div class="list-item"><span>${escapeHTML(s)}</span><button type="button" class="btn-del" data-rm-sub="${escapeHTML(s)}">✕</button></div>`
+        ).join('');
+        document.getElementById('roomsList').innerHTML = ROOMS.map(r =>
+            `<div class="list-item"><span>${escapeHTML(r)}</span><button type="button" class="btn-del" data-rm-rm="${escapeHTML(r)}">✕</button></div>`
+        ).join('');
+        renderTeachersNameList(); renderLinksTeacherCards(); renderAuditList();
+    }
+
+    async function openAdminModal() {
+        if (!await requireAuthSession()) { openLoginModal('Войдите, чтобы открыть панель администратора.'); return; }
+        await loadPinSetting();
+        document.getElementById('toggleEditing').checked = allowEditing;
+        document.getElementById('togglePinRequired').checked = pinRequired;
+        document.getElementById('newClassStage').value = currentStage === 'primary' ? 'primary' : 'secondary';
+        document.getElementById('copyFromDate').value = currentDate;
+        document.getElementById('copyToDate').value = currentDate;
+        document.getElementById('templateToDate').value = currentDate;
+        renderAdminLists();
+        await Promise.all([loadTemplates(), loadAuditFromDB(1)]);
+        document.getElementById('adminModal').classList.add('active');
+    }
+
+    document.getElementById('btnAdmin').onclick = async () => {
+        const { data } = await db.auth.getSession();
+        isAuthenticated = Boolean(data?.session);
+        if (isAuthenticated) await loadUserRole();
+        applyAccessState();
+        if (isAuthenticated && (!pinRequired || sessionStorage.getItem('admin_authed') === 'true')) openAdminModal();
+        else openLoginModal('');
+    };
+    document.getElementById('btnSubmitPin').onclick = async () => {
+        const email = document.getElementById('adminEmail').value.trim();
+        const password = document.getElementById('adminPassword').value;
+        const pin = document.getElementById('pinInput').value.trim();
+        const errEl = document.getElementById('pinError');
+        errEl.textContent = '';
+        if (!email || !password) { errEl.textContent = 'Введите Email и пароль.'; return; }
+        const auth = await db.auth.signInWithPassword({ email, password });
+        if (auth.error) { errEl.textContent = auth.error.message; return; }
+        const pinRows = await db.from('admin_pin').select('pin_hash,enabled').limit(1);
+        if (pinRows.error) { await db.auth.signOut(); isAuthenticated = false; applyAccessState(); errEl.textContent = 'Ошибка проверки PIN: ' + pinRows.error.message; return; }
+        const row = pinRows.data?.[0];
+        const pinEnabled = row ? row.enabled !== false : true;
+        pinRequired = pinEnabled;
+        if (pinEnabled) {
+            if (!pin) { await db.auth.signOut(); isAuthenticated = false; applyAccessState(); errEl.textContent = 'Введите PIN приложения.'; return; }
+            let res;
+            try {
+                res = await verifyPin(pin, row);
+            } catch (e) {
+                await db.auth.signOut();
+                isAuthenticated = false;
+                applyAccessState();
+                errEl.textContent = e.message || 'Недоступна проверка PIN.';
+                return;
+            }
+            if (!res.ok) { await db.auth.signOut(); isAuthenticated = false; applyAccessState(); errEl.textContent = 'Неверный PIN'; return; }
+        }
+        isAuthenticated = true;
+        loginPromptDismissed = false;
+        sessionStorage.setItem('admin_authed', 'true');
+        await loadUserRole();
+        applyAccessState();
+        document.getElementById('pinModal').classList.remove('active');
+        renderTiles();
+    };
+
+    document.getElementById('btnAddClass').onclick = async () => {
+        if (!await requireAuthSession()) return;
+        const v = document.getElementById('newClass').value.trim();
+        const stage = document.getElementById('newClassStage').value || 'secondary';
+        if (!v || PRIMARY_CLASSES.includes(v)) return;
+        if (!canEditStage(stage)) { showAdminMessage(`Недостаточно прав (роль: ${userRole}) для ступени ${stage}.`, 'err'); return; }
+        const { error } = await db.from('classes').insert([{ name: v, stage }]);
+        if (error) { showAdminMessage(error.message, 'err'); return; }
+        CLASS_STAGES[v] = stage;
+        PRIMARY_CLASSES = sortClasses([...PRIMARY_CLASSES, v]);
+        document.getElementById('newClass').value = '';
+        appendAudit('Добавление класса', 'успешно', `${v} (${stage})`);
+        renderClassFilter(); renderAdminLists(); renderTiles();
+    };
+    document.getElementById('classesList').addEventListener('click', async e => {
+        const btn = e.target.closest('[data-rm-cls]');
+        if (!btn || !await requireAuthSession()) return;
+        const clsName = btn.dataset.rmCls;
+        const ok = await askConfirm(`Удалить класс «${clsName}» и его уроки/привязки?`, { title: 'Удаление класса' });
+        if (!ok) return;
+        const rpcRes = await db.rpc('delete_class_cascade', { p_class: clsName });
+        if (rpcRes.error) {
+            await db.from('schedule').delete().eq('cls', clsName);
+            await db.from('teachers').delete().eq('cls', clsName);
+            const { error } = await db.from('classes').delete().eq('name', clsName);
+            if (error) { showAdminMessage('Не удалось удалить класс: ' + error.message, 'err'); return; }
+        }
+        PRIMARY_CLASSES = PRIMARY_CLASSES.filter(c => c !== clsName);
+        delete CLASS_STAGES[clsName];
+        TEACHERS = TEACHERS.filter(t => t.cls !== clsName);
+        delete weekDays[clsName];
+        renderClassFilter(); renderAdminLists(); renderTiles();
+    });
+
+    document.getElementById('btnAddSubject').onclick = async () => {
+        if (!await requireAuthSession()) return;
+        const v = document.getElementById('newSubject').value.trim();
+        if (!v || SUBJECTS.includes(v)) return;
+        const { error } = await db.from('subjects').insert([{ name: v }]);
+        if (error) { showAdminMessage(error.message, 'err'); return; }
+        SUBJECTS.push(v); SUBJECTS.sort((a,b) => a.localeCompare(b,'ru'));
+        document.getElementById('newSubject').value = ''; renderAdminLists();
+    };
+    document.getElementById('subjectsList').addEventListener('click', async e => {
+        const btn = e.target.closest('[data-rm-sub]');
+        if (!btn || !await requireAuthSession()) return;
+        const v = btn.dataset.rmSub;
+        const { error } = await db.from('subjects').delete().eq('name', v);
+        if (error) { showAdminMessage(error.message, 'err'); return; }
+        SUBJECTS = SUBJECTS.filter(x => x !== v); renderAdminLists();
+    });
+
+    document.getElementById('btnAddRoom').onclick = async () => {
+        if (!await requireAuthSession()) return;
+        const v = document.getElementById('newRoom').value.trim();
+        if (!v || ROOMS.includes(v)) return;
+        const { error } = await db.from('rooms').insert([{ name: v }]);
+        if (error) { showAdminMessage(error.message, 'err'); return; }
+        ROOMS.push(v); ROOMS.sort((a,b) => a.localeCompare(b,'ru'));
+        document.getElementById('newRoom').value = ''; renderAdminLists();
+    };
+    document.getElementById('roomsList').addEventListener('click', async e => {
+        const btn = e.target.closest('[data-rm-rm]');
+        if (!btn || !await requireAuthSession()) return;
+        const v = btn.dataset.rmRm;
+        const { error } = await db.from('rooms').delete().eq('name', v);
+        if (error) { showAdminMessage(error.message, 'err'); return; }
+        ROOMS = ROOMS.filter(x => x !== v); renderAdminLists();
+    });
+
+    document.getElementById('btnAddTeacherName').onclick = async () => {
+        if (!await requireAuthSession()) return;
+        const v = document.getElementById('newTeacherName').value.trim();
+        if (!v || TEACHERS_LIST.includes(v)) return;
+        const { error } = await db.from('teachers_list').insert([{ name: v }]);
+        if (error) { showAdminMessage(error.message, 'err'); return; }
+        TEACHERS_LIST.push(v); TEACHERS_LIST.sort((a,b) => a.localeCompare(b,'ru'));
+        document.getElementById('newTeacherName').value = ''; renderAdminLists();
+    };
+    document.getElementById('teachersNameList').addEventListener('click', async e => {
+        const editBtn = e.target.closest('[data-edit-tl]');
+        if (editBtn && await requireAuthSession()) {
+            const oldName = editBtn.dataset.editTl;
+            const nextRaw = prompt('Новое ФИО учителя:', oldName);
+            if (nextRaw === null) return;
+            const newName = nextRaw.trim();
+            if (!newName || newName === oldName || TEACHERS_LIST.includes(newName)) return;
+            await db.from('teachers_list').update({ name: newName }).eq('name', oldName);
+            await db.from('teachers').update({ teacher: newName }).eq('teacher', oldName);
+            TEACHERS_LIST = TEACHERS_LIST.map(n => (n === oldName ? newName : n)).sort((a,b) => a.localeCompare(b,'ru'));
+            TEACHERS = TEACHERS.map(t => (t.teacher === oldName ? { ...t, teacher: newName } : t));
+            renderAdminLists(); renderTiles();
+            return;
+        }
+        const delBtn = e.target.closest('[data-rm-tl]');
+        if (delBtn && await requireAuthSession()) {
+            const name = delBtn.dataset.rmTl;
+            const ok = await askConfirm(`Удалить учителя «${name}» и его привязки?`, { title: 'Удаление учителя' });
+            if (!ok) return;
+            await db.from('teachers').delete().eq('teacher', name);
+            await db.from('teachers_list').delete().eq('name', name);
+            TEACHERS_LIST = TEACHERS_LIST.filter(n => n !== name);
+            TEACHERS = TEACHERS.filter(t => t.teacher !== name);
+            renderAdminLists();
+        }
+    });
+
+    document.getElementById('btnSupabaseLogout').onclick = async () => {
+        await db.auth.signOut();
+        isAuthenticated = false; userRole = null;
+        sessionStorage.removeItem('admin_authed');
+        applyAccessState();
+        document.getElementById('adminModal').classList.remove('active');
+        renderTiles();
+        openLoginModal('Вы вышли из аккаунта. Доступен только просмотр.');
+    };
+    document.getElementById('btnChangePin').onclick = async () => {
+        if (!await requireAuthSession()) return;
+        const errEl = document.getElementById('changePinError');
+        if (userRole !== 'admin') {
+            errEl.textContent = 'Смена PIN доступна только пользователям с ролью admin.';
+            showAdminMessage('Недостаточно прав для смены PIN.', 'err');
+            return;
+        }
+        errEl.textContent = '';
+        const p1 = document.getElementById('newPin').value.trim();
+        const p2 = document.getElementById('newPinRepeat').value.trim();
+        if (p1.length < 4 || p1 !== p2) { errEl.textContent = 'Проверьте PIN (мин. 4 символа и совпадение)'; return; }
+        let hash = '';
+        try {
+            hash = await sha256(p1);
+        } catch (e) {
+            errEl.textContent = e.message || 'Недоступен расчёт SHA-256.';
+            return;
+        }
+        const { data } = await db.from('admin_pin').select('id').limit(1);
+        const res = data?.[0]
+            ? await db.from('admin_pin').update({ pin_hash: hash }).eq('id', data[0].id)
+            : await db.from('admin_pin').insert([{ pin_hash: hash, enabled: false }]);
+        if (res.error) { errEl.textContent = 'Не удалось сохранить PIN: ' + res.error.message; return; }
+        document.getElementById('newPin').value = ''; document.getElementById('newPinRepeat').value = '';
+        appendAudit('Смена PIN', 'успешно', '');
+        showAdminMessage('PIN изменён', 'ok');
+    };
+    document.getElementById('btnExportBackup').onclick = async () => {
+        if (!await requireAuthSession()) return;
+        const btn = document.getElementById('btnExportBackup');
+        const origText = btn.textContent;
+        btn.disabled = true;
+        const tables = ['schedule','classes','subjects','rooms','teachers_list','teachers','schedule_meta','schedule_templates','bell_schedules','audit_logs'];
+        const out = {};
+        let done = 0;
+        btn.textContent = `Выгрузка бэкапа (0/${tables.length})…`;
+        try {
+            await Promise.all(tables.map(async (t) => {
+                const { data, error } = await db.from(t).select('*');
+                if (!error) out[t] = data || [];
+                done++;
+                btn.textContent = `Выгрузка бэкапа (${done}/${tables.length})…`;
+            }));
+            const url = URL.createObjectURL(new Blob([JSON.stringify({ format: 'school-schedule-backup', createdAt: new Date().toISOString(), tables: out }, null, 2)], { type: 'application/json' }));
+            const a = document.createElement('a'); a.href = url; a.download = `schedule-backup-${todayISO()}.json`;
+            document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+            appendAudit('Экспорт резервной копии', 'успешно', `таблиц: ${tables.length}`);
+            showAdminMessage('Резервная копия скачана.', 'ok');
+        } finally {
+            btn.disabled = false;
+            btn.textContent = origText;
+        }
+    };
+    document.getElementById('btnRefreshAudit').onclick = async () => {
+        await loadAuditFromDB(1);
+        showAdminMessage(auditSourceMode === 'db' ? 'Журнал обновлён из БД.' : 'Показан локальный кэш.', 'ok');
+    };
+    document.getElementById('auditFilterInput').oninput = () => { auditPage = 1; renderAuditList(); };
+    document.getElementById('btnAuditPrev').onclick = async () => {
+        if (auditPage <= 1) return;
+        if (auditSourceMode === 'db') await loadAuditFromDB(auditPage - 1);
+        else { auditPage--; renderAuditList(); }
+    };
+    document.getElementById('btnAuditNext').onclick = async () => {
+        const totalPages = Math.max(1, Math.ceil((auditSourceMode === 'db' ? auditTotalFromDb : readAudit().length) / AUDIT_PAGE_SIZE));
+        if (auditPage >= totalPages) return;
+        if (auditSourceMode === 'db') await loadAuditFromDB(auditPage + 1);
+        else { auditPage++; renderAuditList(); }
+    };
+    document.getElementById('btnClearAudit').onclick = async () => {
+        localStorage.removeItem(AUDIT_STORAGE_KEY);
+        auditPage = 1;
+        await loadAuditFromDB(1);
+        showAdminMessage('Локальный кэш очищен. Записи в БД audit_logs не удаляются и показаны снова.', 'ok');
+    };
+
+    document.querySelectorAll('.tab').forEach(tab => {
+        tab.onclick = () => {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            tab.classList.add('active'); document.getElementById(tab.dataset.tab).classList.add('active');
+            if (tab.dataset.tab === 'tab-links') renderLinksTeacherCards();
+            if (tab.dataset.tab === 'tab-view') loadTemplates();
+            if (tab.dataset.tab === 'tab-backup') loadAuditFromDB(1);
+        };
+    });
+
+    // B1: сохранение togglePinRequired с защитой от включения без pin_hash
+    document.getElementById('btnSaveModal').onclick = async () => {
+        if (!await requireAuthSession()) return;
+        allowEditing = document.getElementById('toggleEditing').checked;
+        localStorage.setItem('schedule_inline_editing', allowEditing);
+        const nextPinRequired = document.getElementById('togglePinRequired').checked;
+        if (nextPinRequired !== pinRequired) {
+            if (userRole !== 'admin') {
+                showAdminMessage('Изменить требование PIN в БД может только администратор (роль admin).', 'err');
+                return;
+            }
+            const { data: existingPin } = await db.from('admin_pin').select('id,pin_hash').limit(1);
+            const existing = existingPin?.[0];
+            if (nextPinRequired) {
+                // Включаем PIN: нужен pin_hash
+                let hash = existing?.pin_hash || '';
+                if (!hash) {
+                    const p1 = document.getElementById('newPin').value.trim();
+                    const p2 = document.getElementById('newPinRepeat').value.trim();
+                    if (p1.length < 4 || p1 !== p2) {
+                        showAdminMessage('Нельзя включить PIN: сначала установите PIN (поле «Новый PIN», мин. 4 символа, совпадение).', 'err');
+                        return;
+                    }
+                    try {
+                        hash = await sha256(p1);
+                    } catch (e) {
+                        showAdminMessage(e.message || 'Недоступен расчёт SHA-256.', 'err');
+                        return;
+                    }
+                    document.getElementById('newPin').value = '';
+                    document.getElementById('newPinRepeat').value = '';
+                }
+                const pinRes = existing
+                    ? await db.from('admin_pin').update({ enabled: true, pin_hash: hash }).eq('id', existing.id)
+                    : await db.from('admin_pin').insert([{ enabled: true, pin_hash: hash }]);
+                if (pinRes.error) {
+                    showAdminMessage('Не удалось сохранить настройку PIN: ' + pinRes.error.message, 'err');
+                    return;
+                }
+            } else {
+                // Выключаем PIN: достаточно enabled=false
+                const pinRes = existing
+                    ? await db.from('admin_pin').update({ enabled: false }).eq('id', existing.id)
+                    : await db.from('admin_pin').insert([{ enabled: false }]);
+                if (pinRes.error) {
+                    showAdminMessage('Не удалось сохранить настройку PIN: ' + pinRes.error.message, 'err');
+                    return;
+                }
+            }
+            pinRequired = nextPinRequired;
+            appendAudit('Изменение настройки PIN', 'успешно', `enabled=${nextPinRequired}`);
+        }
+        document.getElementById('adminModal').classList.remove('active');
+        renderTiles();
+    };
+    ['btnClosePin','btnCancelPin'].forEach(id => document.getElementById(id).onclick = () => { loginPromptDismissed = true; document.getElementById('pinModal').classList.remove('active'); applyAccessState(); });
+    ['btnCloseModal','btnCancelModal'].forEach(id => document.getElementById(id).onclick = () => document.getElementById('adminModal').classList.remove('active'));
+    ['btnCloseTeacherBind','btnCancelTeacherBind'].forEach(id => document.getElementById(id).onclick = () => document.getElementById('teacherBindModal').classList.remove('active'));
+
+    const datePickerEl = document.getElementById('datePicker');
+    datePickerEl.value = currentDate;
+    datePickerEl.onchange = e => { if (isValidISODate(e.target.value)) { currentDate = e.target.value; loadData(); } };
+    document.getElementById('prevDate').onclick = () => { currentDate = shiftISO(currentDate, -1); datePickerEl.value = currentDate; loadData(); };
+    document.getElementById('nextDate').onclick = () => { currentDate = shiftISO(currentDate, +1); datePickerEl.value = currentDate; loadData(); };
+    document.getElementById('stageFilter').onchange = async e => {
+        currentStage = e.target.value;
+        localStorage.setItem('schedule_stage_filter', currentStage);
+        await loadBellSchedules();
+        renderClassFilter();
+        renderTiles();
+    };
+    document.getElementById('mobileClassFilter').onchange = renderTiles;
+
+    function renderClock() {
+        const d = new Date();
+        const el = document.getElementById('clockContainer');
+        if (el) el.innerHTML = `<span class="digital-time">${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}<span class="seconds">:${String(d.getSeconds()).padStart(2,'0')}</span></span><span class="day">${DAYS_FULL[d.getDay()]}</span>`;
+    }
+
+    db.auth.onAuthStateChange(async (event, session) => {
+        const wasAuth = isAuthenticated;
+        isAuthenticated = Boolean(session);
+        if (isAuthenticated) {
+            await loadUserRole();
+        } else {
+            userRole = null;
+            sessionStorage.removeItem('admin_authed');
+        }
+        applyAccessState();
+        if (event === 'TOKEN_REFRESHED') {
+            setBoardSync('online', 'Сессия обновлена');
+        }
+        if (!isAuthenticated && wasAuth && event === 'SIGNED_OUT') {
+            setBoardSync('offline', 'Сессия истекла');
+            showAdminMessage('Сессия Supabase Auth завершена — войдите снова для сохранения изменений.', 'err');
+        }
+        if (hasLoadedInitialData) renderTiles();
+    });
+
+    async function initApp() {
+        renderClock();
+        setInterval(renderClock, 1000);
+        setInterval(renderTiles, 15000);
+        const [{ data }] = await Promise.all([db.auth.getSession(), loadPinSetting()]);
+        isAuthenticated = Boolean(data?.session);
+        if (isAuthenticated) await loadUserRole();
+        applyAccessState();
+        await loadData();
+        if (!isAuthenticated && !loginPromptDismissed) openLoginModal('');
+    }
+
+    initApp();
+})();
+</script>
+</body>
+</html>
