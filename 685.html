@@ -1,0 +1,1978 @@
+<!DOCTYPE html>
+<html lang="ru" data-version="v6.8.5">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Расписание 5–11 · v6.8.5</title>
+    <meta name="theme-color" content="#1e3a5f">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #1e3a5f;
+            --primary-light: #2c5282;
+            --accent: #4299e1;
+            --accent-soft: #e6f2ff;
+            --success: #2f855a;
+            --danger: #c53030;
+            --warning: #c05621;
+            --border: #cbd5e0;
+            --bg: #f0f7ff;
+            --card: #ffffff;
+            --text: #1a202c;
+            --text-soft: #4a5568;
+            --tap: 44px;
+            --snow-1: #f7fbff;
+            --snow-2: #e8f3ff;
+            --ice-1: #4299e1;
+            --ice-2: #63b3ed;
+        }
+
+        html { -webkit-text-size-adjust: 100%; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(180deg, var(--snow-1) 0%, var(--snow-2) 100%);
+            background-attachment: fixed;
+            color: var(--text);
+            line-height: 1.5;
+            padding: 10px 10px 20px;
+            padding-left: max(10px, env(safe-area-inset-left));
+            padding-right: max(10px, env(safe-area-inset-right));
+            padding-bottom: max(20px, env(safe-area-inset-bottom));
+            min-height: 100dvh;
+        }
+
+        .container { max-width: 720px; margin: 0 auto; }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 8px 10px;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #ffffff 0%, #f0f8ff 100%);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(30, 58, 95, 0.08), 0 1px 2px rgba(30, 58, 95, 0.04);
+            flex-wrap: wrap;
+        }
+
+        .header-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+            flex: 1 1 auto;
+        }
+
+        .header-info .line1 {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .header-info .line2 {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--text-soft);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .header-clock {
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 1px;
+            min-width: 90px;
+        }
+
+        .header-clock .digital-time {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary);
+            font-variant-numeric: tabular-nums;
+            line-height: 1.15;
+            white-space: nowrap;
+        }
+
+        .header-clock .digital-time .seconds {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin-left: 1px;
+        }
+
+        .header-clock .day {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--text-soft);
+            text-transform: capitalize;
+            white-space: nowrap;
+        }
+
+        .date-controls {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            background: var(--bg);
+            padding: 2px 6px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            position: relative;
+            z-index: 3;
+        }
+
+        .date-controls input[type="date"] {
+            border: none;
+            background: transparent;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            outline: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .date-nav {
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            font-size: 14px;
+            color: var(--text-soft);
+            padding: 2px 6px;
+            line-height: 1;
+        }
+
+        .date-nav:hover { color: var(--accent); }
+
+        .header-actions {
+            display: flex;
+            gap: 6px;
+            width: 100%;
+            order: 3;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .header-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 6px 10px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: linear-gradient(180deg, #e6f2ff 0%, #d4e9ff 100%);
+            color: var(--primary);
+            font-size: 0.75rem;
+            font-weight: 700;
+            line-height: 1.2;
+            text-decoration: none;
+            white-space: nowrap;
+            min-height: 34px;
+            flex: 0 0 auto;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .header-btn:hover,
+        .header-btn:focus-visible {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
+            outline: none;
+        }
+
+        .header-btn .icon { font-size: 0.9rem; line-height: 1; }
+
+        .header-actions .date-controls {
+            margin-left: auto;
+        }
+
+        .filter-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 10px;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #ffffff 0%, #f0f8ff 100%);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(30, 58, 95, 0.06);
+        }
+
+        .filter-bar label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-soft);
+            flex-shrink: 0;
+        }
+
+        .filter-bar select {
+            flex: 1 1 auto;
+            min-width: 0;
+            min-height: 36px;
+            padding: 6px 10px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: #fff;
+            color: var(--text);
+            font: inherit;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+
+        .tiles-view {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            position: relative;
+            min-height: 300px;
+        }
+
+        .tiles-class-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 14px;
+            background: linear-gradient(135deg, #1e3a5f 0%, #2c5282 40%, #4299e1 100%);
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.9rem;
+            border-radius: 10px;
+            margin-top: 8px;
+            box-shadow: 0 3px 10px rgba(30, 58, 95, 0.25);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .tiles-class-header:first-child { margin-top: 0; }
+
+        .tiles-class-header .class-name {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .tiles-class-header .class-day {
+            position: relative;
+            z-index: 2;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: rgba(255,255,255,0.85);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .tiles-row {
+            display: flex;
+            gap: 6px;
+            align-items: stretch;
+        }
+
+        .tile-number {
+            flex: 0 0 36px;
+            min-width: 36px;
+            max-width: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--primary);
+            background: linear-gradient(180deg, #e6f2ff 0%, #d4e9ff 100%);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            min-height: var(--tap);
+        }
+
+        .tile-subject {
+            flex: 1 1 auto;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 8px 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--subject-color, var(--accent));
+            background: linear-gradient(135deg, #ffffff 0%, #f7fbff 100%);
+            overflow: hidden;
+            line-height: 1.3;
+            min-height: var(--tap);
+            position: relative;
+            cursor: pointer;
+        }
+
+        .tile-subject .subject-line {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        .tile-subject .subject-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text);
+            word-break: break-word;
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+
+        .tile-subject .lesson-meta {
+            font-weight: 700;
+            font-size: 0.66rem;
+            color: var(--text-soft);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .tile-subject .lesson-progress-bar {
+            position: absolute;
+            bottom: 0; left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--ice-1), var(--ice-2));
+            width: 0%;
+            border-radius: 0 0 0 8px;
+        }
+
+        .tile-subject.active-lesson {
+            background: linear-gradient(135deg, #ffffff 0%, #e6f2ff 100%);
+            border-color: var(--ice-1);
+        }
+
+        .tile-subject.empty-tile {
+            background: linear-gradient(135deg, #f7fbff 0%, #f0f7ff 100%);
+            border: 1px dashed var(--border);
+            border-left: 1px dashed var(--border);
+        }
+
+        .tile-subject.empty-tile .subject-name {
+            color: #a0aec0;
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        .tile-room {
+            flex: 0 0 64px;
+            min-width: 56px;
+            max-width: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px 4px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: linear-gradient(135deg, #ffffff 0%, #eef6ff 100%);
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.72rem;
+            text-align: center;
+            line-height: 1.2;
+            min-height: var(--tap);
+            cursor: pointer;
+            word-break: break-word;
+            transition: background 0.15s, border-color 0.15s;
+        }
+
+        .tile-room:hover {
+            border-color: var(--accent);
+            background: #e6f2ff;
+        }
+
+        .tile-room.empty-room {
+            color: #a0aec0;
+            font-style: italic;
+            font-weight: 500;
+            background: linear-gradient(135deg, #f7fbff 0%, #f0f7ff 100%);
+            border: 1px dashed var(--border);
+        }
+
+        .tiles-break-row {
+            position: relative;
+            height: 24px;
+            border-radius: 6px;
+            margin: 2px 0;
+            background: #e6f2ff;
+            overflow: hidden;
+            display: none;
+            align-items: center;
+        }
+
+        .tiles-break-row.current-break-row { display: flex; }
+
+        .tiles-break-row .break-progress {
+            position: absolute;
+            top: 0; left: 0;
+            height: 100%;
+            background: linear-gradient(90deg, var(--ice-1), var(--ice-2));
+            width: 0%;
+        }
+
+        .break-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            padding: 0 8px;
+            font-size: 0.66rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .footer {
+            margin-top: 14px;
+            padding: 8px 4px 0;
+            border-top: 1px solid var(--border);
+            color: var(--text-soft);
+            text-align: center;
+            font-size: 0.72rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .board-sync {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--primary);
+            background: var(--accent-soft);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 2px 9px;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+
+        .board-sync.loading { color: var(--warning); }
+        .board-sync.offline { color: var(--danger); }
+        .board-sync.online { color: var(--success); }
+
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(0,0,0,0.5); display: none; justify-content: center; align-items: center; z-index: 1000;
+        }
+        .modal {
+            background: #fff; border-radius: 8px; width: 600px; max-width: 92vw;
+            display: flex; flex-direction: column; max-height: 90vh;
+        }
+        .modal-header {
+            padding: 12px 16px; border-bottom: 1px solid var(--border);
+            display: flex; justify-content: space-between; align-items: center;
+            font-weight: bold; font-size: 14px;
+        }
+        .modal-close { cursor: pointer; color: var(--text-soft); font-size: 16px; border:none; background:none; padding: 4px; }
+        .modal-body { padding: 16px; overflow-y: auto; flex: 1; }
+        .modal-footer { padding: 12px 16px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 8px; }
+
+        .tabs { display: flex; border-bottom: 1px solid var(--border); margin-bottom: 12px; flex-wrap: wrap; }
+        .tab { padding: 8px 12px; cursor: pointer; border-bottom: 2px solid transparent; font-size: 12px; font-weight: 600; color: var(--text-soft); }
+        .tab.active { border-bottom-color: var(--accent); color: var(--primary); }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        .admin-input { width: 100%; border: 1px solid var(--border); border-radius: 4px; padding: 8px; font-size: 12px; font-family: monospace; }
+        .form-group { margin-bottom: 12px; }
+        .form-group label { display: block; margin-bottom: 4px; font-size: 12px; font-weight: 600; }
+
+        .list-item {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 4px 6px; border-bottom: 1px solid #f1f5f9; font-size: 12px; gap: 6px;
+        }
+        .list-item button {
+            background: none; border: none; color: #dc2626; cursor: pointer; font-size: 12px;
+        }
+
+        .multi-select-box {
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            background: #fff;
+            padding: 8px;
+            max-height: 150px;
+            overflow-y: auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .multi-select-box label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 4px 8px;
+            cursor: pointer;
+        }
+
+        .admin-toggle-row {
+            display: flex; align-items: center; gap: 8px;
+            padding: 8px 10px; background: #f8fafc; border: 1px solid var(--border);
+            border-radius: 4px; margin-bottom: 8px; font-size: 12px; cursor: pointer;
+        }
+
+        .pin-modal { width: 320px; }
+        .pin-input { font-size: 22px; text-align: center; letter-spacing: 8px; padding: 10px; font-family: monospace; }
+        .pin-error { color: #dc2626; font-size: 12px; margin-top: 6px; min-height: 16px; }
+
+        .cell-select {
+            width: 100%;
+            border: 1px solid var(--accent);
+            border-radius: 4px;
+            font-size: 12px;
+            font-family: inherit;
+            padding: 2px 4px;
+            background: #fff;
+        }
+
+        .admin-message {
+            font-size: 12px;
+            padding: 6px 8px;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            display: none;
+        }
+        .admin-message.ok { background: #f0fff4; border: 1px solid #9ae6b4; color: #22543d; display: block; }
+        .admin-message.err { background: #fff5f5; border: 1px solid #feb2b2; color: #742a2a; display: block; }
+
+        button, select, input { font: inherit; }
+        button, [role="button"], .tile-subject, .tile-room { -webkit-tap-highlight-color: transparent; }
+        button:focus-visible, select:focus-visible, input:focus-visible, .tile-subject:focus-visible, .tile-room:focus-visible {
+            outline: 3px solid #63b3ed; outline-offset: 2px;
+        }
+        .modal-overlay { padding: 12px; overflow-y: auto; }
+        .modal { width: min(720px, 100%); max-width: 100%; max-height: min(92dvh, 900px); }
+        .modal-header, .modal-footer { flex-shrink: 0; }
+        .modal-body { min-height: 0; overscroll-behavior: contain; }
+        .tab { min-height: 40px; }
+        .list-item span { min-width: 0; overflow-wrap: anywhere; }
+        .list-item button { min-width: 36px; min-height: 36px; }
+        .cell-select { max-width: 100%; min-width: 0; }
+        .empty-state, .error-state { padding: 18px; text-align: center; border: 1px dashed var(--border); border-radius: 10px; color: var(--text-soft); background: #fff; }
+        .error-state { color: var(--danger); border-color: #feb2b2; }
+        @media (max-width: 520px) {
+            body { padding-top: 6px; }
+            .header { gap: 6px; padding: 8px; }
+            .header-actions { gap: 5px; }
+            .header-btn { min-height: 40px; padding: 8px; }
+            .header-actions .date-controls { margin-left: 0; width: 100%; justify-content: space-between; }
+            .date-controls input[type="date"] { flex: 1; min-width: 0; }
+            .filter-bar { align-items: stretch; flex-direction: column; gap: 5px; }
+            .modal-header { padding: 10px 12px; }
+            .modal-body { padding: 12px; }
+            .modal-footer { padding: 10px 12px; }
+            .tabs { gap: 2px; }
+            .tab { padding: 8px; flex: 1 1 auto; text-align: center; }
+        }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header no-print">
+            <div class="header-info">
+                <span class="line1" id="currentPeriod">Загрузка…</span>
+                <span class="line2" id="scheduleUpdated">загрузка…</span>
+            </div>
+
+            <div class="header-clock" id="clockContainer"></div>
+
+            <div class="header-actions">
+                <button class="header-btn" id="btnAdmin">
+                    <span class="icon">⚙️</span>
+                    <span class="label">Админка</span>
+                </button>
+                <div class="date-controls">
+                    <button class="date-nav" id="prevDate">◀</button>
+                    <input type="date" id="datePicker">
+                    <button class="date-nav" id="nextDate">▶</button>
+                </div>
+            </div>
+        </header>
+
+        <main id="mainContent">
+            <div class="filter-bar no-print">
+                <label for="mobileClassFilter">Класс:</label>
+                <select id="mobileClassFilter" aria-controls="tilesView">
+                    <option value="all">Все классы</option>
+                </select>
+            </div>
+
+            <div class="tiles-view" id="tilesView">
+                <div class="loading-overlay">Загрузка…</div>
+            </div>
+        </main>
+
+        <footer class="footer no-print">
+            <span class="version">v6.8.5</span>
+            <div class="footer-status">
+                <span class="board-sync loading" id="boardSync">Подключение…</span>
+            </div>
+        </footer>
+    </div>
+
+    <div class="modal-overlay" id="pinModal">
+        <div class="modal pin-modal">
+            <div class="modal-header">
+                <span>Вход в админку</span>
+                <button class="modal-close" id="btnClosePin">✖</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Администратор Supabase (email):</label>
+                    <input class="admin-input" id="adminEmail" type="email" autocomplete="username" placeholder="admin@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Пароль Supabase Auth:</label>
+                    <input class="admin-input" id="adminPassword" type="password" autocomplete="current-password" placeholder="Пароль учётной записи">
+                </div>
+                <div class="form-group">
+                    <label>Дополнительный PIN приложения:</label>
+                    <input class="admin-input pin-input" id="pinInput" type="password" inputmode="numeric" maxlength="12" placeholder="••••">
+                    <div class="pin-error" id="pinError"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" id="btnCancelPin">Отмена</button>
+                <button class="btn" id="btnSubmitPin">Войти</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="adminModal">
+        <div class="modal">
+            <div class="modal-header">
+                <span>Панель администратора</span>
+                <button class="modal-close" id="btnCloseModal">✖</button>
+            </div>
+            <div class="modal-body">
+                <div id="adminActionMessage" class="admin-message"></div>
+
+                <div class="tabs">
+                    <div class="tab active" data-tab="tab-view">Отображение</div>
+                    <div class="tab" data-tab="tab-classes">Классы</div>
+                    <div class="tab" data-tab="tab-subjects">Предметы</div>
+                    <div class="tab" data-tab="tab-rooms">Кабинеты</div>
+                    <div class="tab" data-tab="tab-teachers">Учителя</div>
+                    <div class="tab" data-tab="tab-links">Привязка</div>
+                    <div class="tab" data-tab="tab-security">Безопасность</div>
+                    <div class="tab" data-tab="tab-backup">Бэкап и журнал</div>
+                </div>
+
+                <div class="tab-content active" id="tab-view">
+                    <div class="form-group">
+                        <label class="admin-toggle-row">
+                            <input type="checkbox" id="toggleEditing">
+                            <span>Включить редактирование кликом по плиткам</span>
+                        </label>
+                    </div>
+
+                    <div class="form-group" style="border-top:1px solid var(--border); padding-top:12px;">
+                        <label>Копировать расписание с полной заменой:</label>
+                        <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                            <input class="admin-input" id="copyFromDate" type="date" style="flex:1;">
+                            <span>→</span>
+                            <input class="admin-input" id="copyToDate" type="date" style="flex:1;">
+                            <button class="btn" id="btnCopySchedule">Копировать</button>
+                        </div>
+                        <div class="pin-error" id="copyError"></div>
+                    </div>
+
+                    <div class="form-group" style="border-top:1px solid var(--border); padding-top:12px;">
+                        <label>Шаблоны расписания:</label>
+                        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
+                            <input class="admin-input" id="templateName" placeholder="Название шаблона (например, Среда)" style="flex:1; min-width:140px;">
+                            <button class="btn" id="btnSaveTemplate">Сохранить текущий день как шаблон</button>
+                        </div>
+                        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                            <select class="admin-input" id="templateSelect" style="flex:1; min-width:140px;"></select>
+                            <input class="admin-input" id="templateToDate" type="date" style="width:150px;">
+                            <button class="btn" id="btnApplyTemplate">Загрузить шаблон на дату</button>
+                        </div>
+                        <div class="pin-error" id="templateError"></div>
+                        <div id="templatesList" style="margin-top:8px;"></div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="tab-classes">
+                    <div class="form-group">
+                        <label>Добавить класс:</label>
+                        <div style="display:flex; gap:6px;">
+                            <input class="admin-input" id="newClass" placeholder="Например, 5а">
+                            <button class="btn" id="btnAddClass">Добавить</button>
+                        </div>
+                    </div>
+                    <div class="multi-select-box" id="classesList"></div>
+                </div>
+
+                <div class="tab-content" id="tab-subjects">
+                    <div class="form-group">
+                        <label>Добавить предмет:</label>
+                        <div style="display:flex; gap:6px;">
+                            <input class="admin-input" id="newSubject" placeholder="Название предмета">
+                            <button class="btn" id="btnAddSubject">Добавить</button>
+                        </div>
+                    </div>
+                    <div id="subjectsList"></div>
+                </div>
+
+                <div class="tab-content" id="tab-rooms">
+                    <div class="form-group">
+                        <label>Добавить кабинет:</label>
+                        <div style="display:flex; gap:6px;">
+                            <input class="admin-input" id="newRoom" placeholder="Номер кабинета">
+                            <button class="btn" id="btnAddRoom">Добавить</button>
+                        </div>
+                    </div>
+                    <div id="roomsList"></div>
+                </div>
+
+                <div class="tab-content" id="tab-teachers">
+                    <div class="form-group">
+                        <label>Добавить учителя:</label>
+                        <div style="display:flex; gap:6px;">
+                            <input class="admin-input" id="newTeacherName" placeholder="ФИО учителя">
+                            <button class="btn" id="btnAddTeacherName">Добавить</button>
+                        </div>
+                    </div>
+                    <div id="teachersNameList"></div>
+                </div>
+
+                <div class="tab-content" id="tab-links">
+                    <div class="form-group">
+                        <label>Выберите учителя:</label>
+                        <select class="admin-input" id="linkTeacherSelect"></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Классы:</label>
+                        <div class="multi-select-box" id="linkClsBox"></div>
+                    </div>
+                    <div class="form-group">
+                        <label>Предметы:</label>
+                        <div class="multi-select-box" id="linkSubjBox"></div>
+                    </div>
+                    <div class="form-group">
+                        <button class="btn" id="btnAddLinks" style="width:100%;">Добавить привязку</button>
+                    </div>
+                    <div id="linksList"></div>
+                </div>
+
+                <div class="tab-content" id="tab-backup">
+                    <div class="form-group">
+                        <strong>Резервная копия Supabase</strong>
+                        <p style="font-size:.82rem;color:var(--text-soft);margin:6px 0">Экспортирует расписание, справочники и настройки в JSON.</p>
+                        <button class="btn" id="btnExportBackup" style="width:100%">Скачать резервную копию</button>
+                    </div>
+                    <div class="form-group">
+                        <label>Импорт резервной копии:</label>
+                        <input class="admin-input" id="backupFile" type="file" accept=".json,application/json">
+                        <button class="btn" id="btnImportBackup" style="width:100%;margin-top:8px">Импортировать JSON</button>
+                    </div>
+                    <div class="form-group">
+                        <strong>Журнал действий в этом браузере</strong>
+                        <button class="btn" id="btnExportAudit" style="width:100%">Скачать журнал JSON</button>
+                        <button class="btn" id="btnClearAudit" style="width:100%;margin-top:6px">Очистить локальный журнал</button>
+                        <div id="auditList" class="multi-select-box" style="margin-top:8px;max-height:180px;overflow:auto"></div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="tab-security">
+                    <div class="form-group">
+                        <label class="admin-toggle-row">
+                            <input type="checkbox" id="togglePinRequired">
+                            <span>Требовать PIN при входе</span>
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <button class="btn" id="btnSupabaseLogout" style="width:100%">Выйти из Supabase Auth</button>
+                    </div>
+                    <div class="form-group">
+                        <label>Новый PIN:</label>
+                        <input class="admin-input" id="newPin" type="password" inputmode="numeric" maxlength="12">
+                    </div>
+                    <div class="form-group">
+                        <label>Повторите PIN:</label>
+                        <input class="admin-input" id="newPinRepeat" type="password" inputmode="numeric" maxlength="12">
+                    </div>
+                    <div class="form-group">
+                        <button class="btn" id="btnChangePin" style="width:100%;">Сменить PIN</button>
+                    </div>
+                    <div class="pin-error" id="changePinError"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" id="btnCancelModal">Отмена</button>
+                <button class="btn" id="btnSaveModal">Сохранить</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        (function () {
+            'use strict';
+
+            const SUPABASE_URL = 'https://htoaunwaqsxtibhxscal.supabase.co';
+            const SUPABASE_KEY = 'sb_publishable_06wwilDZ8aTOUaHzD-tepA_4UZL0tjN';
+            const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+            const APP_VERSION = '6.8.5';
+            const LESSON_TIMES = [
+                { num: 1, start: "08:30", end: "09:10" },
+                { num: 2, start: "09:20", end: "10:00" },
+                { num: 3, start: "10:10", end: "10:50" },
+                { num: 4, start: "11:05", end: "11:45" },
+                { num: 5, start: "12:00", end: "12:40" },
+                { num: 6, start: "12:55", end: "13:35" },
+                { num: 7, start: "13:45", end: "14:25" },
+                { num: 8, start: "14:35", end: "15:15" },
+                { num: 9, start: "15:25", end: "16:05" }
+            ];
+
+            const MAX_LESSONS = 9;
+            const DEFAULT_PRIMARY_CLASSES = ['5А','5Б','6А','6Б','6В','7А','7Б','7В','8А','8Б','8В','9А','9Б','9В','10А','10Б','11А','11Б'];
+            let PRIMARY_CLASSES = [...DEFAULT_PRIMARY_CLASSES];
+            const DAYS_FULL = { 1: "Понедельник", 2: "Вторник", 3: "Среда", 4: "Четверг", 5: "Пятница", 6: "Суббота", 0: "Воскресенье" };
+
+            const STORAGE_KEY_CLASS = 'schedule_selected_class';
+            const ADMIN_AUTH_KEY = 'admin_authed';
+            const EDITING_KEY = 'schedule_inline_editing';
+
+            let weekDays = {};
+            let SUBJECTS = [];
+            let ROOMS = [];
+            let TEACHERS_LIST = [];
+            let TEACHERS = [];
+            let TEMPLATES = [];
+            let dataLoaded = false;
+            let dataRequestInFlight = false;
+            let loadAgainRequested = false;
+            let lastStateKey = '';
+            let allowEditing = localStorage.getItem(EDITING_KEY) !== 'false';
+            let pinRequired = true;
+            let lastUpdatedFormatted = null;
+            let hasLoadError = false;
+            let currentDate = todayISO();
+
+            function todayISO() {
+                const d = new Date();
+                const y = d.getFullYear();
+                const m = String(d.getMonth() + 1).padStart(2, '0');
+                const day = String(d.getDate()).padStart(2, '0');
+                return `${y}-${m}-${day}`;
+            }
+
+            function getWeekdayFull(iso) {
+                const d = new Date(iso + 'T00:00:00');
+                if (isNaN(d.getTime())) return '';
+                return DAYS_FULL[d.getDay()] || '';
+            }
+
+            function updateDatePicker() {
+                const inp = document.getElementById('datePicker');
+                if (inp) inp.value = currentDate;
+            }
+
+            function setDate(iso) {
+                if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return;
+                const parsed = new Date(iso + 'T00:00:00');
+                if (isNaN(parsed.getTime())) return;
+                currentDate = iso;
+                updateDatePicker();
+                loadData();
+            }
+
+            function getSubjectColor(subject) {
+                const s = String(subject || '').trim();
+                if (!s) return '#a0aec0';
+                let hash = 0;
+                for (let j = 0; j < s.length; j++) { hash = ((hash << 5) - hash + s.charCodeAt(j)) | 0; }
+                const pal = ['#3182ce','#2f855a','#6b46c1','#c05621','#b83280','#2c7a7b','#975a16','#553c9a','#b7791f','#9c4221','#c53030','#2b6cb0'];
+                return pal[Math.abs(hash) % pal.length];
+            }
+
+            function escapeHTML(value) {
+                return String(value == null ? '' : value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+            }
+            function parseTime(t) { const p = t.split(':'); return parseInt(p[0], 10) * 60 + parseInt(p[1], 10); }
+            function getNowMinutes() { const d = new Date(); return d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60; }
+            function formatMinutes(min) {
+                if (!min || min <= 0) return '0 мин';
+                const r = Math.ceil(min);
+                if (r >= 60) { const h = Math.floor(r / 60); const m = r % 60; return m === 0 ? h + ' ч' : h + ' ч ' + m + ' мин'; }
+                return r + ' мин';
+            }
+            function getProgress(s, e) {
+                const n = getNowMinutes(), start = parseTime(s), end = parseTime(e);
+                if (n < start) return 0; if (n > end) return 100;
+                return ((n - start) / (end - start)) * 100;
+            }
+            function isEmptyLesson(v) {
+                const n = String(v == null ? '' : v).trim().toLowerCase();
+                return n === '' || n === 'нет урока' || n === 'нет' || n === '—' || n === '-';
+            }
+            function sortClasses(classes) {
+                const letters = "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ";
+                return classes.sort(function(a, b) {
+                    const na = parseInt((a.match(/\d+/) || [0])[0], 10) || 0;
+                    const nb = parseInt((b.match(/\d+/) || [0])[0], 10) || 0;
+                    if (na !== nb) return na - nb;
+                    const la = (a.match(/[А-Я]/) || [''])[0];
+                    const lb = (b.match(/[А-Я]/) || [''])[0];
+                    return letters.indexOf(la) - letters.indexOf(lb);
+                });
+            }
+
+            function getCurrentPeriodInfo() {
+                const now = new Date(), t = now.getHours() * 60 + now.getMinutes(), dow = now.getDay();
+                if (dow === 0) return { type: 'sunday' };
+                for (let i = 0; i < LESSON_TIMES.length; i++) {
+                    const l = LESSON_TIMES[i], s = parseTime(l.start), e = parseTime(l.end);
+                    if (t >= s && t < e) return { type: 'lesson', num: l.num, start: l.start, end: l.end };
+                }
+                for (let i = 0; i < LESSON_TIMES.length; i++) {
+                    const l = LESSON_TIMES[i], s = parseTime(l.start);
+                    if (i > 0) {
+                        const pe = parseTime(LESSON_TIMES[i - 1].end);
+                        if (t >= pe && t < s) return { type: 'break', nextLesson: l.num, nextStart: l.start, remaining: s - t, breakIndex: i - 1 };
+                    }
+                    if (i === 0 && t < s) return { type: 'before', nextLesson: l.num, nextStart: l.start, remaining: s - t };
+                }
+                if (t >= parseTime(LESSON_TIMES[LESSON_TIMES.length - 1].end)) return { type: 'after' };
+                return { type: 'unknown' };
+            }
+
+            function findTeacher(cls, subject) {
+                const t = TEACHERS.find(x => x.cls === cls && x.subject === subject);
+                return t ? t.teacher : '';
+            }
+
+            function getSubjectsForClass(cls) {
+                const set = new Set();
+                TEACHERS.forEach(t => { if (t.cls === cls && t.subject) set.add(t.subject); });
+                if (set.size) return [...set].sort((a, b) => a.localeCompare(b, 'ru'));
+                return SUBJECTS;
+            }
+
+            function setBoardSync(st, msg) {
+                const s = document.getElementById('boardSync');
+                if (!s) return;
+                s.className = 'board-sync ' + st;
+                s.textContent = msg;
+            }
+
+            function showAdminMessage(text, type = 'ok') {
+                const el = document.getElementById('adminActionMessage');
+                if (!el) return;
+                el.className = 'admin-message ' + type;
+                el.textContent = text;
+                clearTimeout(el._t);
+                el._t = setTimeout(() => {
+                    el.className = 'admin-message';
+                    el.textContent = '';
+                }, 4000);
+            }
+
+            async function loadData() {
+                if (dataRequestInFlight) { loadAgainRequested = true; return; }
+                dataRequestInFlight = true;
+                const requestedDate = currentDate;
+                setBoardSync('loading', 'Обновляем…');
+
+                async function fetchTable(table, columns = '*') {
+                    const result = await db.from(table).select(columns);
+                    if (result.error) throw new Error(table + ': ' + result.error.message);
+                    return result.data || [];
+                }
+
+                try {
+                    const [classData, subjData, roomData, tlist, teachData] = await Promise.all([
+                        fetchTable('classes'), fetchTable('subjects'), fetchTable('rooms'),
+                        fetchTable('teachers_list'), fetchTable('teachers')
+                    ]);
+                    if (classData.length) PRIMARY_CLASSES = sortClasses(classData.map(x => String(x.name || '')).filter(Boolean));
+                    else PRIMARY_CLASSES = [...DEFAULT_PRIMARY_CLASSES];
+                    SUBJECTS = subjData.map(x => String(x.name || '')).filter(Boolean).sort((a, b) => a.localeCompare(b, 'ru'));
+                    ROOMS = roomData.map(x => String(x.name || '')).filter(Boolean).sort((a, b) => a.localeCompare(b, 'ru'));
+                    TEACHERS_LIST = tlist.map(x => String(x.name || '')).filter(Boolean).sort((a, b) => a.localeCompare(b, 'ru'));
+                    TEACHERS = teachData.map(x => ({ teacher: String(x.teacher || ''), cls: String(x.cls || ''), subject: String(x.subject || '') }));
+
+                    const { data: schedData, error: schedErr } = await db.from('schedule').select('*').eq('day', requestedDate);
+                    if (schedErr) throw new Error('schedule: ' + schedErr.message);
+                    if (requestedDate !== currentDate) { loadAgainRequested = true; return; }
+
+                    const nextWeekDays = {};
+                    PRIMARY_CLASSES.forEach(cls => {
+                        nextWeekDays[cls] = {};
+                        for (let i = 0; i < MAX_LESSONS; i++) nextWeekDays[cls][i] = ['', ''];
+                    });
+                    (schedData || []).forEach(row => {
+                        const cls = String(row.cls || '');
+                        if (!cls) return;
+                        if (!nextWeekDays[cls]) {
+                            nextWeekDays[cls] = {};
+                            for (let i = 0; i < MAX_LESSONS; i++) nextWeekDays[cls][i] = ['', ''];
+                        }
+                        const lessonIdx = Number(row.lesson) - 1;
+                        if (Number.isInteger(lessonIdx) && lessonIdx >= 0 && lessonIdx < MAX_LESSONS)
+                            nextWeekDays[cls][lessonIdx] = [String(row.subject || ''), String(row.room || '')];
+                    });
+                    weekDays = nextWeekDays;
+
+                    let updated = null;
+                    const { data: meta, error: metaErr } = await db.from('schedule_meta').select('value').eq('key', 'updated').limit(1);
+                    if (!metaErr && meta && meta.length) updated = meta[0].value;
+                    if (!updated) updated = new Date().toISOString();
+                    const d = new Date(updated);
+                    lastUpdatedFormatted = !isNaN(d.getTime())
+                        ? d.toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+                        : 'дата не указана';
+
+                    dataLoaded = true;
+                    hasLoadError = false;
+                    renderTiles();
+                    renderClassFilter();
+                    restoreSelectedClass();
+                    setBoardSync('online', 'Актуально');
+                } catch (e) {
+                    console.error('Ошибка загрузки данных:', e);
+                    hasLoadError = true;
+                    setBoardSync('offline', 'Ошибка загрузки');
+                    if (!dataLoaded) {
+                        const tv = document.getElementById('tilesView');
+                        if (tv) tv.innerHTML = '<div class="error-state">Не удалось загрузить расписание. Проверьте соединение и настройки доступа Supabase.</div>';
+                    }
+                } finally {
+                    dataRequestInFlight = false;
+                    if (loadAgainRequested) {
+                        loadAgainRequested = false;
+                        queueMicrotask(() => loadData());
+                    }
+                }
+            }
+
+            function renderClassFilter() {
+                const sel = document.getElementById('mobileClassFilter');
+                if (!sel) return;
+                const current = sel.value || 'all';
+                sel.innerHTML = '<option value="all">Все классы</option>';
+                sortClasses([...PRIMARY_CLASSES]).forEach(c => {
+                    const opt = document.createElement('option');
+                    opt.value = c;
+                    opt.textContent = c;
+                    sel.appendChild(opt);
+                });
+                if ([...sel.options].some(o => o.value === current)) sel.value = current;
+                else sel.value = 'all';
+            }
+
+            function saveSelectedClass(v) {
+                try {
+                    if (v === 'all') localStorage.removeItem(STORAGE_KEY_CLASS);
+                    else localStorage.setItem(STORAGE_KEY_CLASS, v);
+                } catch (e) {}
+            }
+            function restoreSelectedClass() {
+                try {
+                    const s = localStorage.getItem(STORAGE_KEY_CLASS);
+                    const el = document.getElementById('mobileClassFilter');
+                    if (el && s) {
+                        for (let i = 0; i < el.options.length; i++) {
+                            if (el.options[i].value === s) { el.value = s; return s; }
+                        }
+                    }
+                } catch (e) {}
+                return 'all';
+            }
+
+            function getPeriodText() {
+                if (hasLoadError && !dataLoaded) return 'Ошибка загрузки расписания';
+                const weekday = getWeekdayFull(currentDate).toLowerCase();
+                const info = getCurrentPeriodInfo();
+                if (info.type === 'sunday') return 'Расписание на ' + weekday;
+                if (info.type === 'lesson') return info.num + '-й урок · ' + info.start + '–' + info.end;
+                if (info.type === 'break') {
+                    const b = LESSON_TIMES[info.breakIndex];
+                    return 'Перемена · ' + b.end + '–' + LESSON_TIMES[info.breakIndex + 1].start + ' · осталось ' + formatMinutes(info.remaining);
+                }
+                if (info.type === 'before') return 'До начала · ' + formatMinutes(info.remaining);
+                if (info.type === 'after') return 'Расписание на ' + weekday;
+                return 'Загрузка…';
+            }
+
+            function getStateKey() {
+                const sel = document.getElementById('mobileClassFilter');
+                return currentDate + '|' + (sel ? sel.value : 'all') + '|' + (allowEditing ? '1' : '0');
+            }
+
+            function renderTiles() {
+                const tv = document.getElementById('tilesView');
+                if (!tv) return;
+
+                document.getElementById('currentPeriod').textContent = getPeriodText();
+                document.getElementById('scheduleUpdated').textContent = lastUpdatedFormatted || 'загрузка…';
+
+                if (!dataLoaded) return;
+
+                let classes = PRIMARY_CLASSES.slice();
+                const sel = document.getElementById('mobileClassFilter');
+                const selected = sel ? sel.value : 'all';
+                if (selected !== 'all' && classes.includes(selected)) classes = [selected];
+                classes = sortClasses(classes);
+
+                const info = getCurrentPeriodInfo();
+                let currentLesson = 0;
+                if (info.type === 'lesson') currentLesson = info.num;
+                else if (info.type === 'break' || info.type === 'before') currentLesson = Math.max(0, info.nextLesson - 1);
+
+                const activeBreak = info.type === 'break' ? info.breakIndex : -1;
+                const weekdayFull = getWeekdayFull(currentDate);
+                let html = '';
+
+                classes.forEach(cls => {
+                    const lessons = weekDays[cls] || {};
+
+                    html += '<div class="tiles-class-header">' +
+                                '<span class="class-name">' + escapeHTML(cls) + '</span>' +
+                                '<span class="class-day">' + escapeHTML(weekdayFull + ' · ' + currentDate) + '</span>' +
+                            '</div>';
+
+                    for (let i = 0; i < MAX_LESSONS; i++) {
+                        const ln = i + 1;
+                        const l = lessons[i] || ['', ''];
+                        const sub = l[0] || '';
+                        const cab = l[1] || '';
+                        const has = !isEmptyLesson(sub);
+                        const isCur = ln === currentLesson;
+                        const t = LESSON_TIMES[i];
+                        const tr = t.start + '–' + t.end;
+
+                        html += '<div class="tiles-row' + (isCur ? ' current-lesson-row' : '') + '">' +
+                                '<div class="tile-number">' + ln + '</div>';
+
+                        if (has) {
+                            const isAct = isCur && info.type === 'lesson';
+                            const prog = isAct ? getProgress(t.start, t.end) : 0;
+                            const color = getSubjectColor(sub);
+                            const teacher = findTeacher(cls, sub);
+
+                            html += '<div class="tile-subject' + (isAct ? ' active-lesson' : '') +
+                                    '" style="--subject-color:' + color + '"' +
+                                    ' data-cls="' + escapeHTML(cls) + '" data-lesson="' + ln + '" data-field="s" title="' + escapeHTML(teacher) + '">';
+                            if (isAct) html += '<div class="lesson-progress-bar" data-start="' + t.start + '" data-end="' + t.end + '" style="width:' + prog.toFixed(1) + '%"></div>';
+                            html += '<div class="subject-line"><span class="subject-name">' + escapeHTML(sub) + '</span><span class="lesson-meta">' + tr + '</span></div>';
+                            html += '</div>';
+
+                            html += '<div class="tile-room' + (cab && cab.trim() !== '' ? '' : ' empty-room') + '"' +
+                                    ' data-cls="' + escapeHTML(cls) + '" data-lesson="' + ln + '" data-field="r">' +
+                                    (cab && cab.trim() !== '' ? escapeHTML(cab) : '—') +
+                                    '</div>';
+                        } else {
+                            html += '<div class="tile-subject empty-tile" data-cls="' + escapeHTML(cls) + '" data-lesson="' + ln + '" data-field="s">' +
+                                    '<div class="subject-line"><span class="subject-name">нет урока</span><span class="lesson-meta">' + tr + '</span></div>' +
+                                    '</div>';
+
+                            html += '<div class="tile-room empty-room" data-cls="' + escapeHTML(cls) + '" data-lesson="' + ln + '" data-field="r">—</div>';
+                        }
+
+                        html += '</div>';
+
+                        if (ln < MAX_LESSONS && i === activeBreak) {
+                            const b = LESSON_TIMES[i];
+                            const next = LESSON_TIMES[i + 1];
+                            if (b && next) {
+                                const bp = getProgress(b.end, next.start);
+                                html += '<div class="tiles-break-row current-break-row">' +
+                                        '<div class="break-progress" data-start="' + b.end + '" data-end="' + next.start + '" style="width:' + bp.toFixed(1) + '%"></div>' +
+                                        '<div class="break-content"><span class="break-time">Перемена ' + b.end + '–' + next.start + '</span>' +
+                                        '<span class="break-right"><span>идёт</span></span></div></div>';
+                            }
+                        }
+                    }
+                });
+
+                if (!html) html = '<div class="schedule-empty">Нет расписания на ' + currentDate + '</div>';
+
+                tv.innerHTML = html;
+                lastStateKey = getStateKey();
+            }
+
+            function tick() {
+                const p = document.getElementById('currentPeriod');
+                if (p) p.textContent = getPeriodText();
+                const u = document.getElementById('scheduleUpdated');
+                if (u) u.textContent = lastUpdatedFormatted || 'загрузка…';
+
+                if (!dataLoaded) return;
+                const key = getStateKey();
+                if (key !== lastStateKey) { renderTiles(); return; }
+
+                document.querySelectorAll('.lesson-progress-bar').forEach(b => {
+                    if (b.dataset.start && b.dataset.end) b.style.width = getProgress(b.dataset.start, b.dataset.end).toFixed(1) + '%';
+                });
+                document.querySelectorAll('.break-progress').forEach(b => {
+                    if (b.dataset.start && b.dataset.end) b.style.width = getProgress(b.dataset.start, b.dataset.end).toFixed(1) + '%';
+                });
+            }
+
+            document.getElementById('tilesView').addEventListener('click', e => {
+                if (!allowEditing) return;
+
+                const roomTile = e.target.closest('.tile-room');
+                if (roomTile && !roomTile.querySelector('select')) {
+                    const cls = roomTile.dataset.cls;
+                    const lesson = Number(roomTile.dataset.lesson);
+                    if (!weekDays[cls]) weekDays[cls] = {};
+                    if (!weekDays[cls][lesson - 1]) weekDays[cls][lesson - 1] = ['', ''];
+
+                    const currentSub = weekDays[cls][lesson - 1][0] || '';
+                    const currentRoom = weekDays[cls][lesson - 1][1] || '';
+
+                    const select = document.createElement('select');
+                    select.className = 'cell-select';
+                    select.innerHTML = '<option value="">—</option>' + ROOMS.map(r =>
+                        `<option value="${escapeHTML(r)}"${r === currentRoom ? ' selected' : ''}>${escapeHTML(r)}</option>`
+                    ).join('');
+
+                    roomTile.innerHTML = '';
+                    roomTile.appendChild(select);
+                    select.focus();
+
+                    select.onchange = async () => {
+                        const val = select.value;
+                        weekDays[cls][lesson - 1][1] = val;
+                        await pushLessonToSupabase(currentDate, cls, lesson, currentSub, val);
+                        renderTiles();
+                    };
+                    select.onblur = () => renderTiles();
+                    return;
+                }
+
+                const tile = e.target.closest('.tile-subject');
+                if (!tile || tile.querySelector('select')) return;
+
+                const cls = tile.dataset.cls;
+                const lesson = Number(tile.dataset.lesson);
+                if (!weekDays[cls]) weekDays[cls] = {};
+                if (!weekDays[cls][lesson - 1]) weekDays[cls][lesson - 1] = ['', ''];
+
+                const currentSub = weekDays[cls][lesson - 1][0] || '';
+                const currentRoom = weekDays[cls][lesson - 1][1] || '';
+                const list = getSubjectsForClass(cls);
+
+                const select = document.createElement('select');
+                select.className = 'cell-select';
+                select.innerHTML = '<option value="">—</option>' + list.map(s => {
+                    const teacher = findTeacher(cls, s);
+                    return `<option value="${escapeHTML(s)}"${s === currentSub ? ' selected' : ''}>${escapeHTML(teacher ? s + ' — ' + teacher : s)}</option>`;
+                }).join('');
+
+                tile.innerHTML = '';
+                tile.appendChild(select);
+                select.focus();
+
+                select.onchange = async () => {
+                    const val = select.value;
+                    weekDays[cls][lesson - 1][0] = val;
+                    await pushLessonToSupabase(currentDate, cls, lesson, val, currentRoom);
+                    renderTiles();
+                };
+                select.onblur = () => renderTiles();
+            });
+
+            async function pushLessonToSupabase(date, cls, lesson, subject, room) {
+                const lessonNum = Number(lesson);
+                const payload = { day: date, cls, lesson: lessonNum, subject: subject || '', room: room || '' };
+                const { error } = await db.from('schedule').upsert([payload], { onConflict: 'day,cls,lesson' });
+                if (error) {
+                    console.error('Ошибка сохранения урока:', error);
+                    showAdminMessage('Не удалось сохранить урок: ' + error.message, 'err');
+                    await loadData();
+                    return false;
+                }
+                setBoardSync('online', 'Сохранено');
+                return true;
+            }
+
+            async function copyScheduleFullReplace(fromDate, toDate) {
+                if (!fromDate || !toDate) throw new Error('Укажите обе даты');
+                if (fromDate === toDate) throw new Error('Даты совпадают');
+
+                const { data, error } = await db
+                    .from('schedule')
+                    .select('*')
+                    .eq('day', fromDate);
+                if (error) throw new Error('Ошибка чтения: ' + error.message);
+
+                const { error: delErr } = await db
+                    .from('schedule')
+                    .delete()
+                    .eq('day', toDate);
+                if (delErr) throw new Error('Ошибка очистки: ' + delErr.message);
+
+                const rawRows = (data || []).map(r => ({
+                    day: toDate,
+                    cls: r.cls,
+                    lesson: r.lesson,
+                    subject: r.subject || '',
+                    room: r.room || ''
+                }));
+
+                const rows = [];
+                const seen = new Set();
+                rawRows.forEach(r => {
+                    const key = `${r.day}|${r.cls}|${r.lesson}`;
+                    if (!seen.has(key)) { seen.add(key); rows.push(r); }
+                });
+
+                if (rows.length) {
+                    const { error: insErr } = await db
+                        .from('schedule')
+                        .upsert(rows, { onConflict: 'day,cls,lesson' });
+                    if (insErr) throw new Error('Ошибка вставки: ' + insErr.message);
+                }
+
+                try {
+                    const now = new Date().toISOString();
+                    const { data: meta } = await db.from('schedule_meta').select('id').eq('key', 'updated').limit(1);
+                    if (meta && meta.length) {
+                        await db.from('schedule_meta').update({ value: now }).eq('key', 'updated');
+                    } else {
+                        await db.from('schedule_meta').insert([{ key: 'updated', value: now }]);
+                    }
+                } catch (_) {}
+
+                if (currentDate === toDate) loadData();
+                return rows.length;
+            }
+
+            async function loadTemplates() {
+                const { data, error } = await db.from('schedule_templates').select('name').order('name');
+                if (error) { console.warn('templates load error', error); return; }
+                const names = [...new Set((data || []).map(x => x.name))].sort((a, b) => a.localeCompare(b, 'ru'));
+                TEMPLATES = names;
+                renderTemplateSelect();
+                renderTemplatesList();
+            }
+
+            function renderTemplateSelect() {
+                const sel = document.getElementById('templateSelect');
+                if (!sel) return;
+                const current = sel.value;
+                sel.innerHTML = TEMPLATES.length
+                    ? TEMPLATES.map(t => `<option value="${escapeHTML(t)}">${escapeHTML(t)}</option>`).join('')
+                    : '<option value="">Нет шаблонов</option>';
+                if (current && TEMPLATES.includes(current)) sel.value = current;
+            }
+
+            function renderTemplatesList() {
+                const box = document.getElementById('templatesList');
+                if (!box) return;
+                box.innerHTML = TEMPLATES.length
+                    ? TEMPLATES.map(t => `<div class="list-item"><span>${escapeHTML(t)}</span><button data-remove-template="${escapeHTML(t)}">✕</button></div>`).join('')
+                    : '<div class="list-item">Шаблонов пока нет</div>';
+            }
+
+            async function saveTemplateFromDate(name, date) {
+                if (!name) throw new Error('Введите название шаблона');
+
+                const { data: existing, error: exErr } = await db.from('schedule_templates').select('id').eq('name', name).limit(1);
+                if (exErr) throw new Error('Ошибка проверки шаблона: ' + exErr.message);
+                if (existing && existing.length) {
+                    const { error: delErr } = await db.from('schedule_templates').delete().eq('name', name);
+                    if (delErr) throw new Error('Ошибка очистки шаблона: ' + delErr.message);
+                }
+
+                const { data, error } = await db.from('schedule').select('*').eq('day', date);
+                if (error) throw new Error('Ошибка чтения дня: ' + error.message);
+                if (!data || !data.length) throw new Error('На выбранную дату нет уроков');
+
+                const rawRows = data.map(r => ({
+                    name,
+                    cls: r.cls,
+                    lesson: r.lesson,
+                    subject: r.subject || '',
+                    room: r.room || ''
+                }));
+
+                const rows = [];
+                const seen = new Set();
+                rawRows.forEach(r => {
+                    const key = `${r.name}|${r.cls}|${r.lesson}`;
+                    if (!seen.has(key)) { seen.add(key); rows.push(r); }
+                });
+
+                const { error: insErr } = await db
+                    .from('schedule_templates')
+                    .upsert(rows, { onConflict: 'name,cls,lesson' });
+                if (insErr) throw new Error('Ошибка сохранения шаблона: ' + insErr.message);
+
+                await loadTemplates();
+                return rows.length;
+            }
+
+            async function applyTemplateToDate(name, toDate) {
+                if (!name) throw new Error('Выберите шаблон');
+                if (!toDate) throw new Error('Укажите дату назначения');
+
+                const { data, error } = await db.from('schedule_templates').select('*').eq('name', name);
+                if (error) throw new Error('Ошибка чтения шаблона: ' + error.message);
+                if (!data || !data.length) throw new Error('Шаблон пуст');
+
+                const { error: delErr } = await db.from('schedule').delete().eq('day', toDate);
+                if (delErr) throw new Error('Ошибка очистки даты: ' + delErr.message);
+
+                const rawRows = data.map(r => ({
+                    day: toDate,
+                    cls: r.cls,
+                    lesson: r.lesson,
+                    subject: r.subject || '',
+                    room: r.room || ''
+                }));
+
+                const rows = [];
+                const seen = new Set();
+                rawRows.forEach(r => {
+                    const key = `${r.day}|${r.cls}|${r.lesson}`;
+                    if (!seen.has(key)) { seen.add(key); rows.push(r); }
+                });
+
+                const { error: insErr } = await db
+                    .from('schedule')
+                    .upsert(rows, { onConflict: 'day,cls,lesson' });
+                if (insErr) throw new Error('Ошибка вставки: ' + insErr.message);
+
+                if (currentDate === toDate) loadData();
+                return rows.length;
+            }
+
+            // ==== АДМИНКА / АУДИТ ====
+            const AUDIT_STORAGE_KEY = 'schedule_admin_audit_v1';
+            function readAudit() {
+                try { const a = JSON.parse(localStorage.getItem(AUDIT_STORAGE_KEY) || '[]'); return Array.isArray(a) ? a : []; }
+                catch (_) { return []; }
+            }
+            function appendAudit(action, status, detail = '') {
+                const entry = { at: new Date().toISOString(), action: String(action || 'Операция'), status, detail: String(detail || '').slice(0, 300) };
+                const items = [entry, ...readAudit()].slice(0, 300);
+                try { localStorage.setItem(AUDIT_STORAGE_KEY, JSON.stringify(items)); } catch (_) {}
+                renderAuditList();
+                db.from('admin_audit').insert([{ action: entry.action, status: entry.status, detail: entry.detail, created_at: entry.at }])
+                    .then(({ error }) => { if (error) console.info('Серверный admin_audit не настроен или запись запрещена:', error.message); })
+                    .catch(() => {});
+            }
+            function renderAuditList() {
+                const el = document.getElementById('auditList');
+                if (!el) return;
+                const items = readAudit();
+                el.innerHTML = items.length ? items.slice(0, 40).map(x => `<div class="list-item"><span>${escapeHTML(new Date(x.at).toLocaleString('ru-RU'))} · ${escapeHTML(x.action)} · ${escapeHTML(x.status)}</span></div>`).join('') : '<div class="list-item">Журнал пуст</div>';
+            }
+            async function runAdminMutation(operation, successMessage = '') {
+                try {
+                    const result = await operation();
+                    if (result && result.error) throw result.error;
+                    if (successMessage) {
+                        setBoardSync('online', successMessage);
+                        showAdminMessage(successMessage, 'ok');
+                    }
+                    appendAudit(successMessage || 'Изменение данных', 'успешно');
+                    return true;
+                } catch (error) {
+                    console.error('Ошибка изменения данных:', error);
+                    appendAudit(successMessage || 'Изменение данных', 'ошибка', error.message || '');
+                    showAdminMessage('Не удалось сохранить изменения: ' + (error.message || ''), 'err');
+                    return false;
+                }
+            }
+
+            const BACKUP_TABLES = [
+                { name: 'schedule', conflict: 'day,cls,lesson' },
+                { name: 'classes', conflict: 'name' },
+                { name: 'subjects', conflict: 'name' },
+                { name: 'rooms', conflict: 'name' },
+                { name: 'teachers_list', conflict: 'name' },
+                { name: 'teachers', conflict: null },
+                { name: 'schedule_meta', conflict: 'key' },
+                { name: 'schedule_templates', conflict: 'name,cls,lesson' }
+            ];
+            function downloadJSON(filename, data) {
+                const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a'); a.href = url; a.download = filename;
+                document.body.appendChild(a); a.click(); a.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+            }
+            document.getElementById('btnExportBackup').onclick = async () => {
+                const btn = document.getElementById('btnExportBackup'); btn.disabled = true;
+                try {
+                    const tables = {};
+                    for (const t of BACKUP_TABLES) {
+                        const allRows = []; let offset = 0;
+                        while (true) {
+                            const { data, error } = await db.from(t.name).select('*').range(offset, offset + 999);
+                            if (error) throw new Error(t.name + ': ' + error.message);
+                            const batch = data || []; allRows.push(...batch);
+                            if (batch.length < 1000) break;
+                            offset += 1000;
+                        }
+                        tables[t.name] = allRows;
+                    }
+                    const backup = { format: 'school-schedule-backup', version: APP_VERSION, createdAt: new Date().toISOString(), tables };
+                    downloadJSON('schedule-backup-' + todayISO() + '.json', backup);
+                    appendAudit('Экспорт резервной копии', 'успешно', Object.keys(tables).join(', '));
+                    showAdminMessage('Резервная копия скачана.', 'ok');
+                } catch (e) {
+                    appendAudit('Экспорт резервной копии', 'ошибка', e.message);
+                    showAdminMessage('Не удалось создать резервную копию: ' + e.message, 'err');
+                } finally { btn.disabled = false; }
+            };
+            document.getElementById('btnImportBackup').onclick = async () => {
+                const file = document.getElementById('backupFile').files[0];
+                if (!file) { showAdminMessage('Выберите JSON-файл резервной копии.', 'err'); return; }
+                try {
+                    const backup = JSON.parse(await file.text());
+                    if (!backup || backup.format !== 'school-schedule-backup' || !backup.tables || typeof backup.tables !== 'object') throw new Error('Файл не похож на резервную копию этой админки.');
+                    for (const t of BACKUP_TABLES) {
+                        const rows = backup.tables[t.name];
+                        if (!Array.isArray(rows) || !rows.length) continue;
+                        if (t.name === 'teachers') {
+                            const { data: current, error: readError } = await db.from('teachers').select('teacher,cls,subject');
+                            if (readError) throw new Error('teachers: ' + readError.message);
+                            const known = new Set((current || []).map(x => [x.teacher, x.cls, x.subject].join('\u0000')));
+                            const cleanRows = rows.filter(x => !known.has([x.teacher, x.cls, x.subject].join('\u0000')));
+                            for (let i = 0; i < cleanRows.length; i += 300) {
+                                const { error } = await db.from('teachers').insert(cleanRows.slice(i, i + 300));
+                                if (error) throw new Error('teachers: ' + error.message);
+                            }
+                            continue;
+                        }
+                        for (let i = 0; i < rows.length; i += 300) {
+                            const { error } = await db.from(t.name).upsert(rows.slice(i, i + 300), { onConflict: t.conflict });
+                            if (error) throw new Error(t.name + ': ' + error.message);
+                        }
+                    }
+                    appendAudit('Импорт резервной копии', 'успешно', file.name);
+                    showAdminMessage('Импорт завершён. PIN не изменён.', 'ok');
+                    await loadData();
+                    await loadTemplates();
+                    renderClassesList(); renderSubjectsList(); renderRoomsList(); renderTeachersNameList(); renderLinksList(); fillLinkSelects();
+                } catch (e) {
+                    appendAudit('Импорт резервной копии', 'ошибка', e.message);
+                    showAdminMessage('Импорт остановлен: ' + e.message, 'err');
+                }
+            };
+            document.getElementById('btnExportAudit').onclick = () => downloadJSON('schedule-admin-audit-' + todayISO() + '.json', { format: 'schedule-admin-audit', items: readAudit() });
+            document.getElementById('btnClearAudit').onclick = () => {
+                localStorage.removeItem(AUDIT_STORAGE_KEY);
+                renderAuditList();
+                showAdminMessage('Локальный журнал очищен.', 'ok');
+            };
+
+            const modal = document.getElementById('adminModal');
+            const pinModal = document.getElementById('pinModal');
+
+            function openAdmin() {
+                document.getElementById('toggleEditing').checked = allowEditing;
+                document.getElementById('togglePinRequired').checked = pinRequired;
+                document.getElementById('copyFromDate').value = currentDate;
+                document.getElementById('copyToDate').value = currentDate;
+                document.getElementById('templateToDate').value = currentDate;
+                renderClassesList();
+                renderSubjectsList();
+                renderRoomsList();
+                renderTeachersNameList();
+                renderLinksList();
+                fillLinkSelects();
+                renderAuditList();
+                loadTemplates();
+                modal.style.display = 'flex';
+            }
+
+            document.getElementById('btnAdmin').onclick = () => {
+                if (!pinRequired || sessionStorage.getItem(ADMIN_AUTH_KEY) === 'true') {
+                    openAdmin();
+                } else {
+                    document.getElementById('pinInput').value = '';
+                    document.getElementById('adminPassword').value = '';
+                    document.getElementById('pinError').textContent = '';
+                    pinModal.style.display = 'flex';
+                    setTimeout(() => document.getElementById('pinInput').focus(), 50);
+                }
+            };
+
+            document.getElementById('btnClosePin').onclick = () => pinModal.style.display = 'none';
+            document.getElementById('btnCancelPin').onclick = () => pinModal.style.display = 'none';
+            document.getElementById('btnCloseModal').onclick = () => modal.style.display = 'none';
+            document.getElementById('btnCancelModal').onclick = () => modal.style.display = 'none';
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape') { modal.style.display = 'none'; pinModal.style.display = 'none'; }
+            });
+
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.onclick = () => {
+                    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                    tab.classList.add('active');
+                    document.getElementById(tab.dataset.tab).classList.add('active');
+                };
+            });
+
+            async function sha256(text) {
+                const enc = new TextEncoder().encode(text);
+                const buf = await crypto.subtle.digest('SHA-256', enc);
+                return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+            }
+
+            async function loadPinState() {
+                try {
+                    const { data, error } = await db.from('admin_pin').select('enabled').limit(1);
+                    if (error) throw error;
+                    if (data && data.length && typeof data[0].enabled === 'boolean') pinRequired = data[0].enabled;
+                } catch (e) {}
+            }
+
+            document.getElementById('btnSubmitPin').onclick = async () => {
+                const email = document.getElementById('adminEmail').value.trim();
+                const password = document.getElementById('adminPassword').value;
+                const pin = document.getElementById('pinInput').value.trim();
+                const errEl = document.getElementById('pinError');
+                errEl.textContent = '';
+                if (!email || !password) { errEl.textContent = 'Введите email и пароль Supabase Auth'; return; }
+                const authResult = await db.auth.signInWithPassword({ email, password });
+                if (authResult.error) { errEl.textContent = 'Supabase Auth: ' + authResult.error.message; return; }
+                if (!pin) { errEl.textContent = 'Введите дополнительный PIN'; return; }
+                const hash = await sha256(pin);
+                const { data, error } = await db.from('admin_pin').select('pin_hash, enabled').limit(1);
+                if (error) { errEl.textContent = 'Доступ к настройке PIN запрещён RLS или таблица недоступна: ' + error.message; return; }
+                if (!data || !data.length) { errEl.textContent = 'PIN не настроен. Создайте запись admin_pin в Supabase.'; return; }
+                if (data[0].enabled === false || data[0].pin_hash === hash) {
+                    sessionStorage.setItem(ADMIN_AUTH_KEY, 'true');
+                    pinModal.style.display = 'none';
+                    openAdmin();
+                    appendAudit('Вход администратора', 'успешно', email);
+                } else {
+                    errEl.textContent = 'Неверный PIN';
+                    appendAudit('Вход администратора', 'отказ', email + ': PIN mismatch');
+                }
+            };
+            document.getElementById('btnSupabaseLogout').onclick = async () => {
+                const { error } = await db.auth.signOut();
+                sessionStorage.removeItem(ADMIN_AUTH_KEY);
+                modal.style.display = 'none';
+                if (error) showAdminMessage('Ошибка выхода: ' + error.message, 'err');
+                else showAdminMessage('Вы вышли из Supabase Auth.', 'ok');
+            };
+
+            document.getElementById('pinInput').onkeydown = e => {
+                if (e.key === 'Enter') document.getElementById('btnSubmitPin').click();
+            };
+
+            document.getElementById('btnChangePin').onclick = async () => {
+                const p1 = document.getElementById('newPin').value.trim();
+                const p2 = document.getElementById('newPinRepeat').value.trim();
+                const errEl = document.getElementById('changePinError');
+                errEl.textContent = '';
+                if (p1.length < 4) { errEl.textContent = 'PIN не короче 4 символов'; return; }
+                if (p1 !== p2) { errEl.textContent = 'PIN не совпадает'; return; }
+                const hash = await sha256(p1);
+                const { data, error } = await db.from('admin_pin').select('id').limit(1);
+                if (error) { errEl.textContent = 'Не удалось прочитать настройки PIN'; return; }
+                const result = data && data.length
+                    ? await db.from('admin_pin').update({ pin_hash: hash, updated_at: new Date().toISOString() }).eq('id', data[0].id)
+                    : await db.from('admin_pin').insert([{ pin_hash: hash, enabled: true }]);
+                if (result.error) { errEl.textContent = 'Не удалось сохранить PIN'; return; }
+                document.getElementById('newPin').value = '';
+                document.getElementById('newPinRepeat').value = '';
+                showAdminMessage('PIN изменён.', 'ok');
+            };
+
+            document.getElementById('togglePinRequired').onchange = async (e) => {
+                const enabled = e.target.checked;
+                const { data, error } = await db.from('admin_pin').select('id').limit(1);
+                if (error) { showAdminMessage('Не удалось прочитать настройки PIN', 'err'); e.target.checked = !enabled; return; }
+                const result = data && data.length
+                    ? await db.from('admin_pin').update({ enabled }).eq('id', data[0].id)
+                    : await db.from('admin_pin').insert([{ pin_hash: '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4', enabled }]);
+                if (result.error) { showAdminMessage('Не удалось сохранить настройку PIN', 'err'); e.target.checked = !enabled; return; }
+                pinRequired = enabled;
+                if (!enabled) sessionStorage.setItem(ADMIN_AUTH_KEY, 'true');
+                else sessionStorage.removeItem(ADMIN_AUTH_KEY);
+                showAdminMessage(enabled ? 'PIN при входе включён.' : 'PIN при входе отключён.', 'ok');
+            };
+
+            function renderClassesList() {
+                document.getElementById('classesList').innerHTML = sortClasses([...PRIMARY_CLASSES]).map(c =>
+                    `<label><input type="checkbox" value="${escapeHTML(c)}"><span>${escapeHTML(c)}</span>
+                     <button type="button" data-remove-class="${escapeHTML(c)}">✕</button></label>`
+                ).join('');
+            }
+            document.getElementById('btnAddClass').onclick = async () => {
+                const val = document.getElementById('newClass').value.trim();
+                if (!val || PRIMARY_CLASSES.includes(val)) return;
+                if (!await runAdminMutation(() => db.from('classes').insert([{ name: val }]), 'Класс добавлен')) return;
+                PRIMARY_CLASSES = sortClasses([...PRIMARY_CLASSES, val]);
+                document.getElementById('newClass').value = '';
+                renderClassesList();
+                renderClassFilter();
+                loadData();
+            };
+            document.getElementById('classesList').onclick = async (e) => {
+                const b = e.target.closest('[data-remove-class]');
+                if (!b) return;
+                const val = b.dataset.removeClass;
+                if (!await runAdminMutation(() => db.from('classes').delete().eq('name', val), 'Класс удалён')) return;
+                PRIMARY_CLASSES = PRIMARY_CLASSES.filter(x => x !== val);
+                renderClassesList();
+                renderClassFilter();
+                loadData();
+            };
+
+            function renderSubjectsList() {
+                document.getElementById('subjectsList').innerHTML = SUBJECTS.map(s =>
+                    `<div class="list-item"><span>${escapeHTML(s)}</span><button data-remove-subject="${escapeHTML(s)}">✕</button></div>`
+                ).join('');
+            }
+            document.getElementById('btnAddSubject').onclick = async () => {
+                const val = document.getElementById('newSubject').value.trim();
+                if (!val || SUBJECTS.includes(val)) return;
+                if (!await runAdminMutation(() => db.from('subjects').insert([{ name: val }]), 'Предмет добавлен')) return;
+                SUBJECTS.push(val);
+                SUBJECTS.sort((a, b) => a.localeCompare(b, 'ru'));
+                document.getElementById('newSubject').value = '';
+                renderSubjectsList();
+                fillLinkSelects();
+            };
+            document.getElementById('subjectsList').onclick = async (e) => {
+                const b = e.target.closest('[data-remove-subject]');
+                if (!b) return;
+                const val = b.dataset.removeSubject;
+                if (!await runAdminMutation(() => db.from('subjects').delete().eq('name', val), 'Предмет удалён')) return;
+                SUBJECTS = SUBJECTS.filter(x => x !== val);
+                renderSubjectsList();
+                fillLinkSelects();
+            };
+
+            function renderRoomsList() {
+                document.getElementById('roomsList').innerHTML = ROOMS.map(r =>
+                    `<div class="list-item"><span>${escapeHTML(r)}</span><button data-remove-room="${escapeHTML(r)}">✕</button></div>`
+                ).join('');
+            }
+            document.getElementById('btnAddRoom').onclick = async () => {
+                const val = document.getElementById('newRoom').value.trim();
+                if (!val || ROOMS.includes(val)) return;
+                if (!await runAdminMutation(() => db.from('rooms').insert([{ name: val }]), 'Кабинет добавлен')) return;
+                ROOMS.push(val);
+                ROOMS.sort((a, b) => a.localeCompare(b, 'ru'));
+                document.getElementById('newRoom').value = '';
+                renderRoomsList();
+            };
+            document.getElementById('roomsList').onclick = async (e) => {
+                const b = e.target.closest('[data-remove-room]');
+                if (!b) return;
+                const val = b.dataset.removeRoom;
+                if (!await runAdminMutation(() => db.from('rooms').delete().eq('name', val), 'Кабинет удалён')) return;
+                ROOMS = ROOMS.filter(x => x !== val);
+                renderRoomsList();
+            };
+
+            function renderTeachersNameList() {
+                document.getElementById('teachersNameList').innerHTML = TEACHERS_LIST.map(name =>
+                    `<div class="list-item"><span>${escapeHTML(name)}</span><button data-remove-teacher-name="${escapeHTML(name)}">✕</button></div>`
+                ).join('');
+            }
+            document.getElementById('btnAddTeacherName').onclick = async () => {
+                const val = document.getElementById('newTeacherName').value.trim();
+                if (!val || TEACHERS_LIST.includes(val)) return;
+                if (!await runAdminMutation(() => db.from('teachers_list').insert([{ name: val }]), 'Учитель добавлен')) return;
+                TEACHERS_LIST.push(val);
+                TEACHERS_LIST.sort((a, b) => a.localeCompare(b, 'ru'));
+                document.getElementById('newTeacherName').value = '';
+                renderTeachersNameList();
+                fillLinkSelects();
+            };
+            document.getElementById('teachersNameList').onclick = async (e) => {
+                const b = e.target.closest('[data-remove-teacher-name]');
+                if (!b) return;
+                const val = b.dataset.removeTeacherName;
+                if (!await runAdminMutation(() => db.from('teachers_list').delete().eq('name', val), 'Учитель удалён')) return;
+                TEACHERS_LIST = TEACHERS_LIST.filter(x => x !== val);
+                renderTeachersNameList();
+                fillLinkSelects();
+            };
+
+            function fillLinkSelects() {
+                const tSel = document.getElementById('linkTeacherSelect');
+                tSel.innerHTML = TEACHERS_LIST.length
+                    ? TEACHERS_LIST.map(t => `<option value="${escapeHTML(t)}">${escapeHTML(t)}</option>`).join('')
+                    : '<option value="">Нет учителей</option>';
+                document.getElementById('linkClsBox').innerHTML = sortClasses([...PRIMARY_CLASSES]).map(c =>
+                    `<label><input type="checkbox" value="${escapeHTML(c)}"> ${escapeHTML(c)}</label>`
+                ).join('');
+                document.getElementById('linkSubjBox').innerHTML = SUBJECTS.map(s =>
+                    `<label><input type="checkbox" value="${escapeHTML(s)}"> ${escapeHTML(s)}</label>`
+                ).join('');
+            }
+
+            function renderLinksList() {
+                document.getElementById('linksList').innerHTML = TEACHERS.map((t, idx) =>
+                    `<div class="list-item"><span>${escapeHTML(t.teacher)} — ${escapeHTML(t.cls)} — ${escapeHTML(t.subject)}</span><button data-remove-link="${idx}">✕</button></div>`
+                ).join('');
+            }
+            document.getElementById('btnAddLinks').onclick = async () => {
+                const teacher = document.getElementById('linkTeacherSelect').value;
+                if (!teacher) return;
+                const clsBox = document.getElementById('linkClsBox');
+                const subjBox = document.getElementById('linkSubjBox');
+                const classes = [...clsBox.querySelectorAll('input[type="checkbox"]:checked')].map(cb => cb.value);
+                const subjects = [...subjBox.querySelectorAll('input[type="checkbox"]:checked')].map(cb => cb.value);
+                if (!classes.length || !subjects.length) return;
+                const rows = [];
+                classes.forEach(cls => subjects.forEach(subject => rows.push({ teacher, cls, subject })));
+                const uniqueRows = rows.filter(r => !TEACHERS.some(t => t.teacher === r.teacher && t.cls === r.cls && t.subject === r.subject));
+                if (!uniqueRows.length) { showAdminMessage('Такие связи уже существуют.', 'err'); return; }
+                if (!await runAdminMutation(() => db.from('teachers').insert(uniqueRows), 'Связи добавлены')) return;
+                uniqueRows.forEach(r => TEACHERS.push(r));
+                clsBox.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+                subjBox.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+                renderLinksList();
+            };
+            document.getElementById('linksList').onclick = async (e) => {
+                const b = e.target.closest('[data-remove-link]');
+                if (!b) return;
+                const idx = Number(b.dataset.removeLink);
+                const t = TEACHERS[idx];
+                if (!t) return;
+                if (!await runAdminMutation(() => db.from('teachers').delete().eq('teacher', t.teacher).eq('cls', t.cls).eq('subject', t.subject), 'Связь удалена')) return;
+                TEACHERS.splice(idx, 1);
+                renderLinksList();
+            };
+
+            document.getElementById('btnCopySchedule').onclick = async () => {
+                const from = document.getElementById('copyFromDate').value;
+                const to = document.getElementById('copyToDate').value;
+                const errEl = document.getElementById('copyError');
+                errEl.textContent = '';
+                try {
+                    const count = await copyScheduleFullReplace(from, to);
+                    appendAudit('Копирование расписания', 'успешно', from + ' → ' + to);
+                    showAdminMessage('Расписание скопировано. Заменено уроков: ' + count, 'ok');
+                } catch (e) {
+                    errEl.textContent = e.message || 'Ошибка копирования';
+                    appendAudit('Копирование расписания', 'ошибка', (from + ' → ' + to + ': ' + (e.message || '')));
+                    showAdminMessage(e.message || 'Ошибка копирования', 'err');
+                }
+            };
+
+            document.getElementById('btnSaveTemplate').onclick = async () => {
+                const name = document.getElementById('templateName').value.trim();
+                const errEl = document.getElementById('templateError');
+                errEl.textContent = '';
+                try {
+                    const count = await saveTemplateFromDate(name, currentDate);
+                    document.getElementById('templateName').value = '';
+                    appendAudit('Сохранение шаблона', 'успешно', name + ' ← ' + currentDate);
+                    showAdminMessage('Шаблон «' + name + '» сохранён. Уроков: ' + count, 'ok');
+                } catch (e) {
+                    errEl.textContent = e.message || 'Ошибка сохранения шаблона';
+                    appendAudit('Сохранение шаблона', 'ошибка', e.message || '');
+                    showAdminMessage(e.message || 'Ошибка сохранения шаблона', 'err');
+                }
+            };
+
+            document.getElementById('btnApplyTemplate').onclick = async () => {
+                const name = document.getElementById('templateSelect').value;
+                const toDate = document.getElementById('templateToDate').value;
+                const errEl = document.getElementById('templateError');
+                errEl.textContent = '';
+                if (!name) { errEl.textContent = 'Выберите шаблон'; return; }
+                if (!toDate) { errEl.textContent = 'Укажите дату назначения'; return; }
+                try {
+                    const count = await applyTemplateToDate(name, toDate);
+                    appendAudit('Загрузка шаблона', 'успешно', name + ' → ' + toDate);
+                    showAdminMessage('Шаблон «' + name + '» загружен на ' + toDate + '. Уроков: ' + count, 'ok');
+                } catch (e) {
+                    errEl.textContent = e.message || 'Ошибка загрузки шаблона';
+                    appendAudit('Загрузка шаблона', 'ошибка', e.message || '');
+                    showAdminMessage(e.message || 'Ошибка загрузки шаблона', 'err');
+                }
+            };
+
+            document.getElementById('templatesList').onclick = async (e) => {
+                const b = e.target.closest('[data-remove-template]');
+                if (!b) return;
+                const name = b.dataset.removeTemplate;
+                const { error } = await db.from('schedule_templates').delete().eq('name', name);
+                if (error) { showAdminMessage('Ошибка удаления шаблона: ' + error.message, 'err'); return; }
+                await loadTemplates();
+                appendAudit('Удаление шаблона', 'успешно', name);
+                showAdminMessage('Шаблон «' + name + '» удалён.', 'ok');
+            };
+
+            document.getElementById('btnSaveModal').onclick = () => {
+                allowEditing = document.getElementById('toggleEditing').checked;
+                localStorage.setItem(EDITING_KEY, allowEditing);
+                renderTiles();
+                modal.style.display = 'none';
+            };
+
+            document.getElementById('mobileClassFilter').onchange = function () {
+                saveSelectedClass(this.value);
+                renderTiles();
+            };
+
+            document.getElementById('datePicker').onchange = function () {
+                setDate(this.value);
+            };
+            document.getElementById('prevDate').onclick = () => {
+                const d = new Date(currentDate + 'T00:00:00');
+                d.setDate(d.getDate() - 1);
+                setDate(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`);
+            };
+            document.getElementById('nextDate').onclick = () => {
+                const d = new Date(currentDate + 'T00:00:00');
+                d.setDate(d.getDate() + 1);
+                setDate(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`);
+            };
+
+            function startClock() {
+                const el = document.getElementById('clockContainer');
+                if (!el) return;
+                function pad(n) { return String(n).padStart(2, '0'); }
+                function upd() {
+                    const d = new Date();
+                    el.innerHTML = '<span class="digital-time">' + pad(d.getHours()) + ':' + pad(d.getMinutes()) +
+                        '<span class="seconds">:' + pad(d.getSeconds()) + '</span></span>' +
+                        '<span class="day">' + (DAYS_FULL[d.getDay()] || '') + '</span>';
+                }
+                upd();
+                setInterval(upd, 1000);
+            }
+
+            document.addEventListener('DOMContentLoaded', () => {
+                updateDatePicker();
+                startClock();
+                loadPinState().then(loadData);
+                setInterval(tick, 1000);
+                setInterval(loadData, 2400000);
+            });
+        })();
+    </script>
+</body>
+</html>
