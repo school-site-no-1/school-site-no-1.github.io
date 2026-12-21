@@ -69,12 +69,24 @@
       "class": "10А",
       "subject": "Химия",
       "room": "212"
+    },
+    {
+      "lesson": 6,
+      "class": "11Б",
+      "subject": "Химия",
+      "room": "212"
+    },
+    {
+      "lesson": 7,
+      "class": "11Б",
+      "subject": "Вн. по химии",
+      "room": "212"
     }
   ],
   "ЧТ": [
     {
       "lesson": 1,
-      "class": "8А",
+      "class": "8В",
       "subject": "Химия",
       "room": "212"
     },
@@ -97,13 +109,19 @@
       "room": "212"
     },
     {
-      "lesson": 5,
-      "class": "8В",
+      "lesson": 6,
+      "class": "8А",
       "subject": "Химия",
       "room": "212"
     }
   ],
   "ПТ": [
+    {
+      "lesson": 2,
+      "class": "9В",
+      "subject": "Химия",
+      "room": "212"
+    },
     {
       "lesson": 3,
       "class": "10Б",
@@ -121,14 +139,8 @@
       "class": "9А",
       "subject": "Химия",
       "room": "212"
-    },
-    {
-      "lesson": 6,
-      "class": "9В",
-      "subject": "Химия",
-      "room": "212"
     }
   ],
   "СБ": [],
-  "last_update": "2026-12-20 11:16:16"
+  "last_update": "2026-12-21 13:12:53"
 }

@@ -13,16 +13,16 @@
       "room": "с/з"
     },
     {
-      "lesson": 5,
-      "class": "11Б",
-      "subject": "ОБЗР",
-      "room": "208"
-    },
-    {
-      "lesson": 6,
+      "lesson": 7,
       "class": "5А",
       "subject": "Физ-ра",
-      "room": "208"
+      "room": "с/з"
+    },
+    {
+      "lesson": 8,
+      "class": "11Б",
+      "subject": "ОБЗР",
+      "room": "205"
     }
   ],
   "ВТ": [
@@ -68,7 +68,7 @@
       "lesson": 1,
       "class": "10А",
       "subject": "ОБЗР",
-      "room": "205"
+      "room": "206"
     },
     {
       "lesson": 2,
@@ -86,7 +86,7 @@
       "lesson": 4,
       "class": "10Б",
       "subject": "ОБЗР",
-      "room": "208"
+      "room": "205"
     },
     {
       "lesson": 5,
@@ -98,7 +98,7 @@
       "lesson": 6,
       "class": "8В",
       "subject": "ОБЗР",
-      "room": "207"
+      "room": "201"
     },
     {
       "lesson": 7,
@@ -124,41 +124,71 @@
       "lesson": 3,
       "class": "7Б",
       "subject": "Труд",
-      "room": "111/112"
+      "room": "112/204"
     },
     {
       "lesson": 4,
       "class": "7Б",
       "subject": "Труд",
-      "room": "111/112"
+      "room": "112/204"
+    },
+    {
+      "lesson": 5,
+      "class": "11А",
+      "subject": "ОБЗР",
+      "room": "212"
+    },
+    {
+      "lesson": 6,
+      "class": "6В",
+      "subject": "Физ-ра",
+      "room": "305"
+    },
+    {
+      "lesson": 7,
+      "class": "6Б",
+      "subject": "Физ-ра",
+      "room": "с/з"
     }
   ],
   "ПТ": [
     {
+      "lesson": 1,
+      "class": "5А",
+      "subject": "Физ-ра",
+      "room": "с/з"
+    },
+    {
+      "lesson": 3,
+      "class": "7В",
+      "subject": "Труд",
+      "room": "112/204"
+    },
+    {
       "lesson": 4,
       "class": "7В",
       "subject": "Труд",
-      "room": "112"
+      "room": "112/204"
     },
     {
       "lesson": 5,
       "class": "7А",
       "subject": "Труд",
-      "room": "112"
-    },
-    {
-      "lesson": 5,
-      "class": "7В",
-      "subject": "Труд",
-      "room": "112"
+      "room": "112/204"
     },
     {
       "lesson": 6,
       "class": "7А",
       "subject": "Труд",
-      "room": "112"
+      "room": "112/204"
+    },
+    {
+      "lesson": 7,
+      "class": "9А",
+      "subject": "ОБЗР",
+      "room": "204"
     }
   ],
   "СБ": [],
-  "last_update": "2026-12-20 11:16:16"
+  "last_update": "2026-12-21 13:12:53"
 }
