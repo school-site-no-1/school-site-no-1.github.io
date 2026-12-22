@@ -83,19 +83,19 @@
       "room": "207"
     },
     {
-      "lesson": 7,
+      "lesson": 5,
       "class": "10Б",
       "subject": "Биология",
       "room": "207"
     },
     {
-      "lesson": 8,
+      "lesson": 6,
       "class": "10Б",
       "subject": "Вн.по биологии",
       "room": "207"
     },
     {
-      "lesson": 9,
+      "lesson": 7,
       "class": "10Б",
       "subject": "Вн.по биологии",
       "room": "207"
@@ -147,5 +147,5 @@
     }
   ],
   "СБ": [],
-  "last_update": "2026-12-22 05:03:23"
+  "last_update": "2026-12-22 13:09:52"
 }
