@@ -249,30 +249,30 @@
       "room": "211"
     },
     {
-      "lesson": 5,
-      "class": "9Б",
-      "subject": "Англ/информатика",
-      "room": "210/113"
-    },
-    {
-      "lesson": 6,
+      "lesson": 7,
       "class": "8Б",
       "subject": "Физика",
-      "room": "306"
+      "room": "211"
     },
     {
       "lesson": 7,
       "class": "9В",
       "subject": "Физика",
-      "room": "211"
+      "room": "113"
     },
     {
       "lesson": 8,
       "class": "9В",
       "subject": "Информатика",
       "room": "113"
+    },
+    {
+      "lesson": 9,
+      "class": "9В",
+      "subject": "Вн.по информатике",
+      "room": "113"
     }
   ],
   "СБ": [],
-  "last_update": "2026-12-23 15:02:32"
+  "last_update": "2026-12-24 12:14:15"
 }

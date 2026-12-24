@@ -142,23 +142,23 @@
     },
     {
       "lesson": 3,
-      "class": "8Б",
-      "subject": "Алгебра",
-      "room": "205"
-    },
-    {
-      "lesson": 4,
       "class": "6А",
       "subject": "Математика",
       "room": "205"
     },
     {
-      "lesson": 5,
+      "lesson": 4,
+      "class": "8Б",
+      "subject": "Алгебра",
+      "room": "205"
+    },
+    {
+      "lesson": 6,
       "class": "9В",
       "subject": "Вероятность и статист",
       "room": "205"
     }
   ],
   "СБ": [],
-  "last_update": "2026-12-23 15:02:32"
+  "last_update": "2026-12-24 12:14:15"
 }

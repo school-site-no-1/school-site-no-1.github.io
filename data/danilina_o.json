@@ -126,27 +126,27 @@
       "lesson": 3,
       "class": "7В",
       "subject": "Труд",
-      "room": "112/204"
+      "room": "112"
     },
     {
       "lesson": 4,
       "class": "7В",
       "subject": "Труд",
-      "room": "112/204"
+      "room": "112"
     },
     {
       "lesson": 5,
       "class": "7А",
       "subject": "Труд",
-      "room": "112/204"
+      "room": "112"
     },
     {
       "lesson": 6,
       "class": "7А",
       "subject": "Труд",
-      "room": "112/204"
+      "room": "112"
     }
   ],
   "СБ": [],
-  "last_update": "2026-12-23 15:02:32"
+  "last_update": "2026-12-24 12:14:15"
 }
