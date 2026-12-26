@@ -1,11 +1,14 @@
 <!DOCTYPE html>
-<html lang="ru" data-version="v7.1.1">
+<html lang="ru" data-version="v7.1.2">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Расписание 1–11 · v7.1.1 | Admin UI 6.40</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://htoaunwaqsxtibhxscal.supabase.co https://cdn.jsdelivr.net https://mc.yandex.ru https://mc.yandex.com; style-src 'self' 'unsafe-inline'; connect-src 'self' https://htoaunwaqsxtibhxscal.supabase.co wss://htoaunwaqsxtibhxscal.supabase.co https://mc.yandex.ru https://mc.yandex.com; img-src 'self' data: https://htoaunwaqsxtibhxscal.supabase.co https://mc.yandex.ru https://mc.yandex.com; font-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self';">
+    <title>Расписание 1–11 · v7.1.2 | Admin UI 6.40</title>
     <meta name="theme-color" content="#1e3a5f">
-    <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=AD8aqekqYGpxihw2P2FgnjLKT2rfKXt2C8BRAHWXwBt8Ob9MW7nupt4pqQECszpLwg8fe_fKbDpk9XiRj4vVfNqkfyc9VKohbED-yA8PrsGUJcDYnkxinZ88Rx9s9RWbMaIsZfUjcLwX3W9MXcBsw1oChlazsEthjcaCNe_ahqw6cXoRK2KY_VEnl6j3zkBt1qrQ2dvJ47y6gUGPaz_geC_T9frqogx0_d2DDR1IpKeOfqamLWqlVwu5dMzrOdm4soHGv6srcPcCpbWxEJoIumVsKJHhi-S2_J3V0BmDT0OE2Dp_eAquzyiDWaAqHmhy" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pCak1HWTJPREppTjJJNE1tUXpZbVJoTURBd05qWXpNMlZoWm1NME16VTFNREF4TlRjMU0ySTNNVGd3TVRNek5EZ1NDeElIRUpIN19PMnlEeGdCJmZpbGVuYW1lPTcxMS5odG1sJm9waT0xMDMxMzUwNTA"/><style>
+    <link rel="preconnect" href="https://htoaunwaqsxtibhxscal.supabase.co" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         :root {
             --primary: #1e3a5f; --primary-light: #2c5282; --accent: #4299e1;
@@ -18,7 +21,7 @@
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
             background: linear-gradient(180deg, var(--snow-1) 0%, var(--snow-2) 100%);
-            background-attachment: fixed; color: var(--text); line-height: 1.5;
+            color: var(--text); line-height: 1.5;
             padding: 10px 10px 24px; min-height: 100dvh;
         }
         .container { max-width: 720px; margin: 0 auto; }
@@ -117,7 +120,7 @@
         .board-sync.readonly { color: var(--primary); }
 
         .modal-overlay {
-            position: fixed; inset: 0; background: rgba(15, 23, 42, .62); backdrop-filter: blur(4px);
+            position: fixed; inset: 0; background: rgba(15, 23, 42, .62);
             display: none; justify-content: center; align-items: center; z-index: 1000; padding: 16px; overflow-y: auto;
         }
         .modal-overlay.active { display: flex; }
@@ -211,7 +214,36 @@
         .pin-error { color: #c53030; font-size: 12px; margin-top: 6px; min-height: 16px; }
         .error-state { padding: 18px; text-align: center; border: 1px dashed #feb2b2; border-radius: 10px; color: var(--danger); background: #fff; }
         .confirm-text { font-size: 13px; color: #2d3748; line-height: 1.5; white-space: pre-wrap; }
+
+        @media (max-width: 768px) {
+            body { background-attachment: scroll; }
+            .modal-overlay { backdrop-filter: none; background: rgba(15,23,42,.72); }
+        }
     </style>
+
+    <!-- Yandex.Metrika counter -->
+    <script type="text/javascript">
+        (function(m,e,t,r,i,k,a){
+            m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+            m[i].l=1*new Date();
+            for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+            k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+        })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=110291320', 'ym');
+
+        ym(110291320, 'init', {
+            ssr:true,
+            webvisor:true,
+            clickmap:true,
+            ecommerce:"dataLayer",
+            referrer: document.referrer,
+            url: location.href,
+            accurateTrackBounce:true,
+            trackLinks:true
+        });
+    </script>
+    <noscript><div><img src="https://mc.yandex.ru/watch/110291320" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+    <!-- /Yandex.Metrika counter -->
+
 </head>
 <body class="readonly-mode">
 <div class="container">
@@ -246,7 +278,7 @@
     </main>
 
     <footer class="footer">
-        <span>v7.1.1</span>
+        <span>v7.1.2</span>
         <span class="board-sync readonly" id="boardSync">Только просмотр</span>
     </footer>
 </div>
@@ -479,12 +511,17 @@
     </div>
 </div>
 
+<!-- ВАЖНО: без defer, чтобы window.supabase был доступен до инлайн-скрипта -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function () {
     'use strict';
     const SUPABASE_URL = 'https://htoaunwaqsxtibhxscal.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_06wwilDZ8aTOUaHzD-tepA_4UZL0tjN';
+    if (!window.supabase || !window.supabase.createClient) {
+        document.getElementById('tilesView').innerHTML = '<div class="error-state">Не удалось загрузить библиотеку Supabase. Проверьте CSP и соединение.</div>';
+        return;
+    }
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
     const DEFAULT_BELLS = {
@@ -503,11 +540,20 @@
             { num: 9, start: "15:45", end: "16:25" }
         ]
     };
-    let LESSON_TIMES = [...DEFAULT_BELLS.secondary];
+    const BELLS_BY_STAGE = {
+        secondary: [...DEFAULT_BELLS.secondary],
+        primary: [...DEFAULT_BELLS.primary]
+    };
+    let LESSON_TIMES = [...BELLS_BY_STAGE.secondary];
+
     const MAX_LESSONS = 9;
     const DAYS_FULL = { 1:"Понедельник",2:"Вторник",3:"Среда",4:"Четверг",5:"Пятница",6:"Суббота",0:"Воскресенье" };
     const DEFAULT_CLASSES = ['5А','5Б','6А','6Б','6В','7А','7Б','7В','8А','8Б','8В','9А','9Б','9В','10А','10Б','11А','11Б'];
     const AUDIT_STORAGE_KEY = 'schedule_admin_audit_v1';
+    const CACHE_KEY = 'schedule_cache_v2';
+    const META_CACHE_KEY = 'schedule_meta_cache_v1';
+    const CACHE_TTL_MS = 10 * 60 * 1000;
+    const META_TTL_MS = 15 * 60 * 1000;
 
     const urlStage = new URLSearchParams(location.search).get('stage');
     let currentStage = ['primary', 'secondary', 'all'].includes(urlStage)
@@ -526,9 +572,19 @@
     let pickerTarget = { cls: null, lesson: null, field: null };
     let editingTeacherName = null, tempBindMap = {};
     let loadSeq = 0;
+    let activeRenderedKey = '';
     let hasLoadedInitialData = false;
+    let metaLoadedAt = 0;
+    const bellsLoadedAt = { primary: 0, secondary: 0 };
+    const dayScheduleCache = new Map();
 
-    // ----- Утилиты дат -----
+    function getLoadKey(date = currentDate, stage = currentStage) {
+        return `${date}|${stage}`;
+    }
+    function getBellStage(stage = currentStage) {
+        return stage === 'primary' ? 'primary' : 'secondary';
+    }
+
     function formatLocalISO(d) {
         return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
@@ -634,7 +690,111 @@
         return set.size ? [...set].sort((a,b) => a.localeCompare(b, 'ru')) : SUBJECTS;
     }
 
-    // ----- Кастомный confirm (B8) -----
+    function saveCache(date = currentDate, stage = currentStage) {
+        try {
+            localStorage.setItem(CACHE_KEY, JSON.stringify({
+                ts: Date.now(),
+                date,
+                stage,
+                classes: PRIMARY_CLASSES,
+                stages: CLASS_STAGES,
+                subjects: SUBJECTS,
+                rooms: ROOMS,
+                teachersList: TEACHERS_LIST,
+                teachers: TEACHERS,
+                weekDays,
+                updated: lastUpdatedFormatted
+            }));
+        } catch (_) {}
+    }
+    function loadCache(expectedDate = currentDate, expectedStage = currentStage) {
+        try {
+            const raw = localStorage.getItem(CACHE_KEY);
+            if (!raw) return { ok: false, stale: false };
+            const c = JSON.parse(raw);
+            if (!c || !Array.isArray(c.classes)) return { ok: false, stale: false };
+            if (c.date !== expectedDate || c.stage !== expectedStage) return { ok: false, stale: false };
+            return {
+                ok: true,
+                stale: (Date.now() - (c.ts || 0)) > CACHE_TTL_MS,
+                data: c
+            };
+        } catch (_) {
+            return { ok: false, stale: false };
+        }
+    }
+    function applyCacheData(c) {
+        PRIMARY_CLASSES = c.classes;
+        CLASS_STAGES = c.stages || {};
+        SUBJECTS = c.subjects || [];
+        ROOMS = c.rooms || [];
+        TEACHERS_LIST = c.teachersList || [];
+        TEACHERS = c.teachers || [];
+        weekDays = c.weekDays || {};
+        lastUpdatedFormatted = c.updated || 'из кэша';
+        LESSON_TIMES = [...BELLS_BY_STAGE[getBellStage(c.stage)]];
+        activeRenderedKey = getLoadKey(c.date, c.stage);
+    }
+
+    function saveMetaCache() {
+        try {
+            localStorage.setItem(META_CACHE_KEY, JSON.stringify({
+                ts: metaLoadedAt || Date.now(),
+                classes: PRIMARY_CLASSES,
+                stages: CLASS_STAGES,
+                subjects: SUBJECTS,
+                rooms: ROOMS,
+                teachersList: TEACHERS_LIST,
+                teachers: TEACHERS,
+                bellsByStage: BELLS_BY_STAGE,
+                bellsLoadedAt,
+                updated: lastUpdatedFormatted
+            }));
+        } catch (_) {}
+    }
+    function loadMetaCache() {
+        try {
+            const raw = localStorage.getItem(META_CACHE_KEY);
+            if (!raw) return { ok: false, stale: true };
+            const m = JSON.parse(raw);
+            if (!m || !Array.isArray(m.classes)) return { ok: false, stale: true };
+            return {
+                ok: true,
+                stale: (Date.now() - (m.ts || 0)) > META_TTL_MS,
+                data: m
+            };
+        } catch (_) {
+            return { ok: false, stale: true };
+        }
+    }
+    function applyMetaCache(m) {
+        PRIMARY_CLASSES = m.classes;
+        CLASS_STAGES = m.stages || {};
+        SUBJECTS = m.subjects || [];
+        ROOMS = m.rooms || [];
+        TEACHERS_LIST = m.teachersList || [];
+        TEACHERS = m.teachers || [];
+        if (m.bellsByStage?.primary?.length) BELLS_BY_STAGE.primary = m.bellsByStage.primary;
+        if (m.bellsByStage?.secondary?.length) BELLS_BY_STAGE.secondary = m.bellsByStage.secondary;
+        if (m.bellsLoadedAt) {
+            bellsLoadedAt.primary = Number(m.bellsLoadedAt.primary) || 0;
+            bellsLoadedAt.secondary = Number(m.bellsLoadedAt.secondary) || 0;
+        }
+        if (m.updated) lastUpdatedFormatted = m.updated;
+        metaLoadedAt = Number(m.ts) || 0;
+        LESSON_TIMES = [...BELLS_BY_STAGE[getBellStage(currentStage)]];
+    }
+    function buildWeekDaysMap(rows) {
+        const map = {};
+        PRIMARY_CLASSES.forEach(cls => { map[cls] = Array.from({ length: MAX_LESSONS }, () => ['', '']); });
+        (rows || []).forEach(r => {
+            if (!map[r.cls]) map[r.cls] = Array.from({ length: MAX_LESSONS }, () => ['', '']);
+            const idx = Number(r.lesson) - 1;
+            if (idx >= 0 && idx < MAX_LESSONS) map[r.cls][idx] = [r.subject || '', r.room || ''];
+        });
+        return map;
+    }
+
     let confirmResolver = null;
     function askConfirm(message, opts = {}) {
         return new Promise(resolve => {
@@ -655,8 +815,6 @@
     document.getElementById('btnConfirmCancel').onclick = () => closeConfirm(false);
     document.getElementById('btnCloseConfirm').onclick = () => closeConfirm(false);
 
-    // ----- Конфликты кабинетов: единый хелпер (B7) -----
-    // Возвращает Map<`${lesson}|${roomNorm}`, Array<{cls, subject, room, lesson}>>
     function buildRoomOccupancy(rows) {
         const map = new Map();
         (rows || []).forEach(r => {
@@ -738,7 +896,6 @@
         });
     }
 
-    // ----- Аудит -----
     let dbAuditItems = [];
     let auditSourceMode = 'local';
     let auditPage = 1;
@@ -844,7 +1001,6 @@
             ? rawItems.filter(x => `${x.actor || ''} ${x.action || ''} ${x.status || ''} ${x.detail || ''}`.toLowerCase().includes(q))
             : rawItems;
 
-        // При серверной пагинации фильтр применяется к текущей странице; при локальной — ко всему кэшу.
         const totalCount = isDb ? (q ? items.length : auditTotalFromDb) : items.length;
         const totalPages = Math.max(1, Math.ceil(totalCount / AUDIT_PAGE_SIZE));
         if (auditPage > totalPages) auditPage = totalPages;
@@ -872,7 +1028,6 @@
         if (nextBtn) nextBtn.disabled = auditPage >= totalPages;
     }
 
-    // ----- Крипто / PIN -----
     function isSecureCryptoAvailable() {
         return Boolean(window.isSecureContext && window.crypto && window.crypto.subtle);
     }
@@ -883,8 +1038,6 @@
         const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
         return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
     }
-    // B2: серверная проверка PIN через RPC verify_pin(p_pin text) -> boolean.
-    // Fallback: клиентское сравнение с pin_hash (совместимость со старыми БД).
     async function verifyPin(pin, row) {
         try {
             const rpc = await db.rpc('verify_pin', { p_pin: pin });
@@ -934,20 +1087,39 @@
             if (!error && typeof data?.[0]?.enabled === 'boolean') pinRequired = data[0].enabled;
         } catch (_) {}
     }
-    async function loadBellSchedules() {
-        const bellStage = currentStage === 'primary' ? 'primary' : 'secondary';
+    async function loadBellSchedules(bellStage = getBellStage(currentStage), force = false) {
+        const isFresh = bellsLoadedAt[bellStage] && (Date.now() - bellsLoadedAt[bellStage]) < META_TTL_MS;
+        if (!force && isFresh) {
+            if (getBellStage(currentStage) === bellStage) {
+                LESSON_TIMES = [...BELLS_BY_STAGE[bellStage]];
+            }
+            return BELLS_BY_STAGE[bellStage];
+        }
         try {
-            const { data, error } = await db.from('bell_schedules').select('*').eq('stage', bellStage).order('lesson');
+            const { data, error } = await db
+                .from('bell_schedules')
+                .select('*')
+                .eq('stage', bellStage)
+                .order('lesson');
             if (!error && data?.length) {
-                LESSON_TIMES = data.map(r => ({
+                BELLS_BY_STAGE[bellStage] = data.map(r => ({
                     num: Number(r.lesson),
                     start: String(r.start_time).slice(0, 5),
                     end: String(r.end_time).slice(0, 5)
                 }));
-                return;
+                bellsLoadedAt[bellStage] = Date.now();
+            } else if (!bellsLoadedAt[bellStage]) {
+                BELLS_BY_STAGE[bellStage] = [...DEFAULT_BELLS[bellStage]];
             }
-        } catch (_) {}
-        LESSON_TIMES = [...DEFAULT_BELLS[bellStage]];
+        } catch (_) {
+            if (!bellsLoadedAt[bellStage]) {
+                BELLS_BY_STAGE[bellStage] = [...DEFAULT_BELLS[bellStage]];
+            }
+        }
+        if (getBellStage(currentStage) === bellStage) {
+            LESSON_TIMES = [...BELLS_BY_STAGE[bellStage]];
+        }
+        return BELLS_BY_STAGE[bellStage];
     }
 
     function getPeriodInfo() {
@@ -966,47 +1138,104 @@
         return { type: 'idle' };
     }
 
-    // B4: защита от гонок loadData
-    async function loadData() {
+    async function loadData(opts = {}) {
+        const forceMeta = Boolean(opts.forceMeta);
+        const dp = document.getElementById('datePicker');
+        if (dp && dp.value !== currentDate) dp.value = currentDate;
         const seq = ++loadSeq;
-        setBoardSync('loading', 'Обновляем…');
-        try {
-            await loadBellSchedules();
-            const [clsRes, subRes, rmRes, tlRes, tRes, schRes, metaRes] = await Promise.all([
-                db.from('classes').select('*'), db.from('subjects').select('*'),
-                db.from('rooms').select('*'), db.from('teachers_list').select('*'),
-                db.from('teachers').select('*'), db.from('schedule').select('*').eq('day', currentDate),
-                db.from('schedule_meta').select('value').eq('key', 'updated').limit(1)
-            ]);
-            if (seq !== loadSeq) return; // устаревший ответ
-            CLASS_STAGES = {};
-            (clsRes.data || []).forEach(x => {
-                if (x.name) CLASS_STAGES[x.name] = x.stage || 'secondary';
-            });
-            PRIMARY_CLASSES = clsRes.data?.length ? sortClasses(clsRes.data.map(x => x.name).filter(Boolean)) : [...DEFAULT_CLASSES];
-            SUBJECTS = (subRes.data || []).map(x => x.name).filter(Boolean).sort((a,b) => a.localeCompare(b,'ru'));
-            ROOMS = (rmRes.data || []).map(x => x.name).filter(Boolean).sort((a,b) => a.localeCompare(b,'ru'));
-            TEACHERS_LIST = (tlRes.data || []).map(x => x.name).filter(Boolean).sort((a,b) => a.localeCompare(b,'ru'));
-            TEACHERS = (tRes.data || []).map(x => ({ teacher: x.teacher, cls: x.cls, subject: x.subject }));
+        const reqDate = currentDate;
+        const reqStage = currentStage;
+        const reqKey = getLoadKey(reqDate, reqStage);
+        const bellStage = getBellStage(reqStage);
 
-            weekDays = {};
-            PRIMARY_CLASSES.forEach(cls => { weekDays[cls] = Array.from({ length: MAX_LESSONS }, () => ['', '']); });
-            (schRes.data || []).forEach(r => {
-                if (!weekDays[r.cls]) weekDays[r.cls] = Array.from({ length: MAX_LESSONS }, () => ['', '']);
-                const idx = Number(r.lesson) - 1;
-                if (idx >= 0 && idx < MAX_LESSONS) weekDays[r.cls][idx] = [r.subject || '', r.room || ''];
-            });
-            const metaVal = metaRes.data?.[0]?.value || new Date().toISOString();
-            const d = new Date(metaVal);
-            lastUpdatedFormatted = isNaN(d.getTime()) ? metaVal : d.toLocaleDateString('ru-RU', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' });
-            hasLoadedInitialData = true;
+        const needMeta = forceMeta || !metaLoadedAt || (Date.now() - metaLoadedAt) > META_TTL_MS;
+        const needBells = forceMeta || !bellsLoadedAt[bellStage] || (Date.now() - bellsLoadedAt[bellStage]) > META_TTL_MS;
+
+        // Мгновенный показ из кэша дня в памяти при переключении дат
+        if (!forceMeta && dayScheduleCache.has(reqDate) && !needMeta) {
+            LESSON_TIMES = [...BELLS_BY_STAGE[bellStage]];
+            weekDays = dayScheduleCache.get(reqDate);
+            activeRenderedKey = reqKey;
             renderClassFilter();
             renderTiles();
+        }
+
+        setBoardSync('loading', needMeta ? 'Обновляем…' : 'Загрузка дня…');
+        try {
+            const prevBellsSnapshot = JSON.stringify(LESSON_TIMES);
+            const schPromise = db.from('schedule').select('*').eq('day', reqDate);
+            const bellsPromise = needBells
+                ? loadBellSchedules(bellStage, forceMeta)
+                : Promise.resolve(BELLS_BY_STAGE[bellStage]);
+
+            let bells, schRes, metaUpdated = false;
+            if (needMeta) {
+                const [bRes, clsRes, subRes, rmRes, tlRes, tRes, sRes, metaRes] = await Promise.all([
+                    bellsPromise,
+                    db.from('classes').select('*'),
+                    db.from('subjects').select('*'),
+                    db.from('rooms').select('*'),
+                    db.from('teachers_list').select('*'),
+                    db.from('teachers').select('*'),
+                    schPromise,
+                    db.from('schedule_meta').select('value').eq('key', 'updated').limit(1)
+                ]);
+                if (seq !== loadSeq || reqKey !== getLoadKey()) return;
+
+                bells = bRes;
+                schRes = sRes;
+                CLASS_STAGES = {};
+                (clsRes.data || []).forEach(x => {
+                    if (x.name) CLASS_STAGES[x.name] = x.stage || 'secondary';
+                });
+                PRIMARY_CLASSES = clsRes.data?.length
+                    ? sortClasses(clsRes.data.map(x => x.name).filter(Boolean))
+                    : [...DEFAULT_CLASSES];
+                SUBJECTS = (subRes.data || []).map(x => x.name).filter(Boolean).sort((a,b) => a.localeCompare(b,'ru'));
+                ROOMS = (rmRes.data || []).map(x => x.name).filter(Boolean).sort((a,b) => a.localeCompare(b,'ru'));
+                TEACHERS_LIST = (tlRes.data || []).map(x => x.name).filter(Boolean).sort((a,b) => a.localeCompare(b,'ru'));
+                TEACHERS = (tRes.data || []).map(x => ({ teacher: x.teacher, cls: x.cls, subject: x.subject }));
+
+                const metaVal = metaRes.data?.[0]?.value || new Date().toISOString();
+                const d = new Date(metaVal);
+                lastUpdatedFormatted = isNaN(d.getTime())
+                    ? metaVal
+                    : d.toLocaleDateString('ru-RU', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' });
+                metaLoadedAt = Date.now();
+                metaUpdated = true;
+            } else {
+                [bells, schRes] = await Promise.all([bellsPromise, schPromise]);
+                if (seq !== loadSeq || reqKey !== getLoadKey()) return;
+            }
+
+            const keyChanged = activeRenderedKey !== reqKey;
+            const bellsChanged = JSON.stringify(bells) !== prevBellsSnapshot;
+
+            const nextWeekDays = buildWeekDaysMap(schRes.data);
+            dayScheduleCache.set(reqDate, nextWeekDays);
+            weekDays = nextWeekDays;
+            LESSON_TIMES = [...bells];
+
+            hasLoadedInitialData = true;
+            activeRenderedKey = reqKey;
+
+            if (metaUpdated) {
+                renderClassFilter();
+                saveMetaCache();
+            }
+            if (metaUpdated || keyChanged || bellsChanged || !dayScheduleCache.has(reqDate)) {
+                renderTiles();
+            } else {
+                renderTiles();
+            }
+            saveCache(reqDate, reqStage);
             setBoardSync(isAuthenticated ? 'online' : 'readonly', isAuthenticated ? 'Актуально' : 'Только просмотр');
         } catch (e) {
-            if (seq !== loadSeq) return;
+            if (seq !== loadSeq || reqKey !== getLoadKey()) return;
             setBoardSync('offline', 'Ошибка загрузки');
-            document.getElementById('tilesView').innerHTML = '<div class="error-state">Не удалось загрузить расписание. Проверьте соединение и доступ Supabase.</div>';
+            if (!document.querySelector('#tilesView .tiles-row')) {
+                document.getElementById('tilesView').innerHTML = '<div class="error-state">Не удалось загрузить расписание. Проверьте соединение и доступ Supabase.</div>';
+            }
         }
     }
 
@@ -1021,18 +1250,22 @@
     }
 
     function renderTiles() {
-        const info = getPeriodInfo();
-        const dayName = getWeekdayName(currentDate).toLowerCase();
+        const view = document.getElementById('tilesView');
+        const scrollTop = view ? view.scrollTop : 0;
+
+        const isToday = currentDate === todayISO();
+        const info = isToday ? getPeriodInfo() : { type: 'idle' };
+        const headerDay = getWeekdayName(currentDate);
+        const dayName = headerDay.toLowerCase();
         document.getElementById('currentPeriod').textContent =
-            info.type === 'lesson' ? `${info.num}-й урок · ${info.start}–${info.end}` :
-            info.type === 'break' ? `Перемена · ${info.start}–${info.end}` :
+            info.type === 'lesson' ? `${headerDay} · ${info.num}-й урок · ${info.start}–${info.end}` :
+            info.type === 'break' ? `${headerDay} · Перемена · ${info.start}–${info.end}` :
             `Расписание на ${dayName || currentDate}`;
         document.getElementById('scheduleUpdated').textContent = lastUpdatedFormatted;
 
         const filter = document.getElementById('mobileClassFilter').value;
         const visible = getVisibleClasses();
         const classes = filter === 'all' ? visible : [filter];
-        const headerDay = getWeekdayName(currentDate);
         let html = '';
         classes.forEach(cls => {
             html += `<div class="tiles-class-header"><span>${escapeHTML(cls)}</span><span>${escapeHTML(headerDay)}</span></div>`;
@@ -1040,7 +1273,7 @@
                 const ln = i + 1;
                 const [sub, cab] = (weekDays[cls]?.[i]) || ['', ''];
                 const t = LESSON_TIMES[i] || { start: '', end: '' };
-                const isAct = info.type === 'lesson' && info.num === ln;
+                const isAct = isToday && info.type === 'lesson' && info.num === ln;
                 const teacher = findTeacher(cls, sub);
                 html += `<div class="tiles-row">
                     <div class="tile-number">${ln}</div>
@@ -1055,8 +1288,9 @@
                 }
             }
         });
-        document.getElementById('tilesView').innerHTML = html || '<div class="error-state">Нет классов для выбранной ступени.</div>';
+        view.innerHTML = html || '<div class="error-state">Нет классов для выбранной ступени.</div>';
         renderRoomConflictHighlights();
+        if (view) view.scrollTop = scrollTop;
     }
 
     function openSubjectPicker(cls, lesson) {
@@ -1138,7 +1372,6 @@
             if (pickerErrEl) pickerErrEl.textContent = 'Требуется вход в систему для редактирования.';
             return;
         }
-        // B3: проверка права на редактирование ступени
         if (!canEditStage(CLASS_STAGES[cls] || 'secondary')) {
             const msg = `Недостаточно прав (роль: ${userRole || 'нет'}) для редактирования класса ${cls}.`;
             if (pickerErrEl) pickerErrEl.textContent = msg;
@@ -1169,6 +1402,7 @@
             return;
         }
         weekDays[cls][lesson - 1] = [nextSub, nextRoom];
+        dayScheduleCache.set(currentDate, weekDays);
         const fieldLabel = field === 's' ? 'предмет' : 'кабинет';
         const prevVal = cur[field === 's' ? 0 : 1] || '—';
         const nextVal = (field === 's' ? nextSub : nextRoom) || '—';
@@ -1195,7 +1429,6 @@
     ['btnCloseSubjectPicker','btnCancelSubjectPicker'].forEach(id => document.getElementById(id).onclick = () => document.getElementById('pickerSubjectModal').classList.remove('active'));
     ['btnCloseRoomPicker','btnCancelRoomPicker'].forEach(id => document.getElementById(id).onclick = () => document.getElementById('pickerRoomModal').classList.remove('active'));
 
-    // ----- Шаблоны -----
     async function loadTemplates() {
         const { data, error } = await db.from('schedule_templates').select('name').order('name');
         if (error) {
@@ -1255,7 +1488,6 @@
             const key = `${toDate}|${r.cls}|${r.lesson}`;
             if (!seen.has(key)) { seen.add(key); rows.push({ day: toDate, cls: r.cls, lesson: r.lesson, subject: r.subject || '', room: r.room || '' }); }
         });
-        const errEl = document.getElementById('templateError');
         const { data: existingRows } = await db.from('schedule').select('cls,lesson,room').eq('day', toDate);
         const movingClasses = new Set(rows.map(r => r.cls));
         const tplConflicts = collectBatchRoomConflicts(rows, existingRows, movingClasses);
@@ -1267,6 +1499,7 @@
         }
         const rpcRes = await db.rpc('apply_schedule_template', { p_name: name, p_day: toDate });
         if (!rpcRes.error) {
+            dayScheduleCache.delete(toDate);
             if (currentDate === toDate) await loadData();
             return rows.length;
         }
@@ -1318,7 +1551,6 @@
         showAdminMessage(`Шаблон «${name}» удалён.`, 'ok');
     };
 
-    // ----- Копирование с заменой (B6: компенсация при сбое fallback) -----
     document.getElementById('btnCopySchedule').onclick = async () => {
         const from = document.getElementById('copyFromDate').value;
         const to = document.getElementById('copyToDate').value;
@@ -1334,7 +1566,6 @@
         const oldText = btn.textContent;
         btn.textContent = 'Копирование…';
         try {
-            // B9: не читаем rows до RPC — только в fallback
             const rpcRes = await db.rpc('copy_schedule_replace', { p_from: from, p_to: to });
             let copiedCount = 0;
             if (rpcRes.error) {
@@ -1342,7 +1573,6 @@
                 if (error) throw new Error(error.message);
                 const rows = (data || []).map(r => ({ day: to, cls: r.cls, lesson: Number(r.lesson), subject: r.subject || '', room: r.room || '' }));
                 copiedCount = rows.length;
-                // Снимок целевой даты для компенсации
                 const { data: prevTarget } = await db.from('schedule').select('*').eq('day', to);
                 const prevRows = (prevTarget || []).map(r => ({ day: to, cls: r.cls, lesson: Number(r.lesson), subject: r.subject || '', room: r.room || '' }));
                 const { error: delErr } = await db.from('schedule').delete().eq('day', to);
@@ -1353,7 +1583,6 @@
                         if (insErr) throw new Error(insErr.message);
                     }
                 } catch (insErr) {
-                    // Компенсация: пытаемся восстановить снимок целевой даты
                     try {
                         await db.from('schedule').delete().eq('day', to);
                         for (let i = 0; i < prevRows.length; i += 300) {
@@ -1363,6 +1592,7 @@
                     throw new Error('Ошибка вставки: ' + insErr.message + '. Целевая дата восстановлена из снимка (если возможно).');
                 }
             }
+            dayScheduleCache.delete(to);
             if (currentDate === to) await loadData();
             appendAudit('Копирование расписания (полная замена)', 'успешно', `${from} → ${to}${copiedCount ? ', записей: ' + copiedCount : ''}`);
             showAdminMessage(`Расписание заменено.${copiedCount ? ' Записей: ' + copiedCount : ''}`, 'ok');
@@ -1375,7 +1605,6 @@
         }
     };
 
-    // ----- Учителя и привязки -----
     function renderLinksTeacherCards() {
         const box = document.getElementById('teacherCardsContainer');
         const names = [...new Set([...TEACHERS_LIST, ...TEACHERS.map(t => t.teacher)])].sort((a,b) => a.localeCompare(b,'ru'));
@@ -1565,7 +1794,7 @@
         PRIMARY_CLASSES = sortClasses([...PRIMARY_CLASSES, v]);
         document.getElementById('newClass').value = '';
         appendAudit('Добавление класса', 'успешно', `${v} (${stage})`);
-        renderClassFilter(); renderAdminLists(); renderTiles();
+        saveMetaCache(); renderClassFilter(); renderAdminLists(); renderTiles();
     };
     document.getElementById('classesList').addEventListener('click', async e => {
         const btn = e.target.closest('[data-rm-cls]');
@@ -1757,7 +1986,6 @@
         };
     });
 
-    // B1: сохранение togglePinRequired с защитой от включения без pin_hash
     document.getElementById('btnSaveModal').onclick = async () => {
         if (!await requireAuthSession()) return;
         allowEditing = document.getElementById('toggleEditing').checked;
@@ -1771,7 +1999,6 @@
             const { data: existingPin } = await db.from('admin_pin').select('id,pin_hash').limit(1);
             const existing = existingPin?.[0];
             if (nextPinRequired) {
-                // Включаем PIN: нужен pin_hash
                 let hash = existing?.pin_hash || '';
                 if (!hash) {
                     const p1 = document.getElementById('newPin').value.trim();
@@ -1797,7 +2024,6 @@
                     return;
                 }
             } else {
-                // Выключаем PIN: достаточно enabled=false
                 const pinRes = existing
                     ? await db.from('admin_pin').update({ enabled: false }).eq('id', existing.id)
                     : await db.from('admin_pin').insert([{ enabled: false }]);
@@ -1821,12 +2047,21 @@
     datePickerEl.onchange = e => { if (isValidISODate(e.target.value)) { currentDate = e.target.value; loadData(); } };
     document.getElementById('prevDate').onclick = () => { currentDate = shiftISO(currentDate, -1); datePickerEl.value = currentDate; loadData(); };
     document.getElementById('nextDate').onclick = () => { currentDate = shiftISO(currentDate, +1); datePickerEl.value = currentDate; loadData(); };
-    document.getElementById('stageFilter').onchange = async e => {
+    document.getElementById('stageFilter').onchange = e => {
         currentStage = e.target.value;
         localStorage.setItem('schedule_stage_filter', currentStage);
-        await loadBellSchedules();
+
+        LESSON_TIMES = [...BELLS_BY_STAGE[getBellStage(currentStage)]];
+
+        const cache = loadCache(currentDate, currentStage);
+        if (cache.ok) {
+            applyCacheData(cache.data);
+        } else {
+            activeRenderedKey = '';
+        }
         renderClassFilter();
         renderTiles();
+        loadData();
     };
     document.getElementById('mobileClassFilter').onchange = renderTiles;
 
@@ -1859,32 +2094,47 @@
     async function initApp() {
         renderClock();
         setInterval(renderClock, 1000);
-        setInterval(renderTiles, 15000);
+
+        const metaCache = loadMetaCache();
+        if (metaCache.ok) {
+            applyMetaCache(metaCache.data);
+        }
+
+        const cache = loadCache(currentDate, currentStage);
+        if (cache.ok) {
+            applyCacheData(cache.data);
+            dayScheduleCache.set(currentDate, cache.data.weekDays || {});
+            renderClassFilter();
+            renderTiles();
+            setBoardSync('loading', cache.stale ? 'Обновляем (кэш устарел)…' : 'Обновляем…');
+        } else {
+            if (!metaCache.ok) PRIMARY_CLASSES = [...DEFAULT_CLASSES];
+            LESSON_TIMES = [...BELLS_BY_STAGE[getBellStage(currentStage)]];
+            renderClassFilter();
+            renderTiles();
+        }
+
+        // Стартуем загрузку расписания сразу, не блокируя её запросом роли
+        const dataPromise = loadData({ forceMeta: !metaCache.ok || metaCache.stale });
+
         const [{ data }] = await Promise.all([db.auth.getSession(), loadPinSetting()]);
         isAuthenticated = Boolean(data?.session);
-        if (isAuthenticated) await loadUserRole();
         applyAccessState();
-        await loadData();
-        if (!isAuthenticated && !loginPromptDismissed) openLoginModal('');
+
+        if (isAuthenticated) {
+            loadUserRole().then(() => {
+                applyAccessState();
+                if (hasLoadedInitialData) renderTiles();
+            });
+        } else if (!loginPromptDismissed) {
+            openLoginModal('');
+        }
+
+        await dataPromise;
     }
 
     initApp();
 })();
 </script>
-
-<!-- Yandex.Metrika counter -->
-<script type="text/javascript">
-    (function(m,e,t,r,i,k,a){
-        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-        m[i].l=1*new Date();
-        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=110291320', 'ym');
-
-    ym(110291320, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
-</script>
-<noscript><div><img src="https://mc.yandex.ru/watch/110291320" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-<!-- /Yandex.Metrika counter -->
-
 </body>
 </html>
