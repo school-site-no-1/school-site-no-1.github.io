@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://htoaunwaqsxtibhxscal.supabase.co https://cdn.jsdelivr.net https://mc.yandex.ru https://mc.yandex.com; style-src 'self' 'unsafe-inline'; connect-src 'self' https://htoaunwaqsxtibhxscal.supabase.co wss://htoaunwaqsxtibhxscal.supabase.co https://mc.yandex.ru https://mc.yandex.com; img-src 'self' data: https://htoaunwaqsxtibhxscal.supabase.co https://mc.yandex.ru https://mc.yandex.com; font-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self';">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://htoaunwaqsxtibhxscal.supabase.co https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https://htoaunwaqsxtibhxscal.supabase.co wss://htoaunwaqsxtibhxscal.supabase.co; img-src 'self' data: https://htoaunwaqsxtibhxscal.supabase.co; font-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self';">
     <title>Расписание 1–11 · v7.1.2 | Admin UI 6.40</title>
     <meta name="theme-color" content="#1e3a5f">
     <link rel="preconnect" href="https://htoaunwaqsxtibhxscal.supabase.co" crossorigin>
@@ -230,6 +230,7 @@
         .multi-select-box label button { background: #fff5f5; border: none; color: #c53030; cursor: pointer; border-radius: 4px; padding: 1px 6px; font-weight: 700; }
         .pin-error { color: #c53030; font-size: 12px; margin-top: 6px; min-height: 16px; }
         .error-state { padding: 18px; text-align: center; border: 1px dashed #feb2b2; border-radius: 10px; color: var(--danger); background: #fff; }
+        .error-state .btn { margin-top: 10px; }
         .confirm-text { font-size: 13px; color: #2d3748; line-height: 1.5; white-space: pre-wrap; }
 
         @media (max-width: 768px) {
@@ -237,30 +238,6 @@
             .modal-overlay { backdrop-filter: none; background: rgba(15,23,42,.72); }
         }
     </style>
-
-    <!-- Yandex.Metrika counter -->
-    <script type="text/javascript">
-        (function(m,e,t,r,i,k,a){
-            m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-            m[i].l=1*new Date();
-            for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-            k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-        })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=110291320', 'ym');
-
-        ym(110291320, 'init', {
-            ssr:true,
-            webvisor:true,
-            clickmap:true,
-            ecommerce:"dataLayer",
-            referrer: document.referrer,
-            url: location.href,
-            accurateTrackBounce:true,
-            trackLinks:true
-        });
-    </script>
-    <noscript><div><img src="https://mc.yandex.ru/watch/110291320" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-    <!-- /Yandex.Metrika counter -->
-
 </head>
 <body class="readonly-mode">
 <div class="container">
@@ -365,7 +342,7 @@
         <div class="modal-body">
             <div id="adminActionMessage" class="admin-message"></div>
             <div class="tabs">
-                <div class="tab active" data-tab="tab-view">Копирование</div>
+                <div class="tab active" data-tab="tab-view">Отображение</div>
                 <div class="tab" data-tab="tab-classes">Классы</div>
                 <div class="tab" data-tab="tab-subjects">Предметы</div>
                 <div class="tab" data-tab="tab-rooms">Кабинеты</div>
@@ -535,11 +512,23 @@
     'use strict';
     const SUPABASE_URL = 'https://htoaunwaqsxtibhxscal.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_06wwilDZ8aTOUaHzD-tepA_4UZL0tjN';
+    const REQUEST_TIMEOUT_MS = 12000;
+
     if (!window.supabase || !window.supabase.createClient) {
         document.getElementById('tilesView').innerHTML = '<div class="error-state">Не удалось загрузить библиотеку Supabase. Проверьте CSP и соединение.</div>';
         return;
     }
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    function withTimeout(promiseLike, ms = REQUEST_TIMEOUT_MS, label = 'Запрос') {
+        return new Promise((resolve, reject) => {
+            const timer = setTimeout(() => reject(new Error(`${label}: превышено время ожидания (${Math.round(ms / 1000)}с)`)), ms);
+            Promise.resolve(promiseLike).then(
+                val => { clearTimeout(timer); resolve(val); },
+                err => { clearTimeout(timer); reject(err); }
+            );
+        });
+    }
 
     const DEFAULT_BELLS = {
         secondary: [
@@ -581,6 +570,7 @@
     let CLASS_STAGES = {};
     let SUBJECTS = [], ROOMS = [], TEACHERS_LIST = [], TEACHERS = [], TEMPLATES = [];
     let weekDays = {}, currentDate = todayISO(), lastUpdatedFormatted = 'загрузка…';
+    let hasCompletedFirstLoad = false;
     let allowEditing = localStorage.getItem('schedule_inline_editing') !== 'false';
     let pinRequired = true;
     let isAuthenticated = false;
@@ -600,6 +590,18 @@
     }
     function getBellStage(stage = currentStage) {
         return stage === 'primary' ? 'primary' : 'secondary';
+    }
+    function getLoadVerb() {
+        return hasCompletedFirstLoad ? 'обновление' : 'загрузка';
+    }
+    function setUpdatedProgress(stepText) {
+        const el = document.getElementById('scheduleUpdated');
+        if (!el) return;
+        const verb = getLoadVerb();
+        const datePart = lastUpdatedFormatted && !lastUpdatedFormatted.startsWith('загрузка') && !lastUpdatedFormatted.startsWith('обновление')
+            ? ` · ${lastUpdatedFormatted}`
+            : '';
+        el.textContent = stepText ? `${verb}: ${stepText}${datePart}` : `${verb}…`;
     }
 
     function formatLocalISO(d) {
@@ -754,7 +756,7 @@
         TEACHERS_LIST = c.teachersList || [];
         TEACHERS = c.teachers || [];
         weekDays = c.weekDays || {};
-        lastUpdatedFormatted = c.updated || 'из кэша';
+        lastUpdatedFormatted = c.updated || `${getLoadVerb()}…`;
         LESSON_TIMES = [...BELLS_BY_STAGE[getBellStage(c.stage)]];
         activeRenderedKey = getLoadKey(c.date, c.stage);
     }
@@ -952,11 +954,14 @@
             }
             const from = (page - 1) * AUDIT_PAGE_SIZE;
             const to = from + AUDIT_PAGE_SIZE - 1;
-            const { data, error, count } = await db
-                .from('audit_logs')
-                .select('id,created_at,actor_email,actor_role,action,status,detail', { count: 'exact' })
-                .order('created_at', { ascending: false })
-                .range(from, to);
+            const { data, error, count } = await withTimeout(
+                db.from('audit_logs')
+                    .select('id,created_at,actor_email,actor_role,action,status,detail', { count: 'exact' })
+                    .order('created_at', { ascending: false })
+                    .range(from, to),
+                REQUEST_TIMEOUT_MS,
+                'Журнал аудита'
+            );
             if (error) {
                 auditSourceMode = 'local';
                 auditPage = 1;
@@ -993,9 +998,7 @@
                     status,
                     detail: cleanDetail
                 }]).select('id,created_at,actor_email,actor_role,action,status,detail').limit(1);
-                if (error) {
-                    console.warn('audit_logs insert error:', error.message, error);
-                } else {
+                if (!error) {
                     const row = inserted?.[0];
                     dbAuditItems = [row ? mapAuditRow(row) : {
                         at: nowIso, actor: actorEmail || userRole || '', action, status, detail: cleanDetail
@@ -1063,7 +1066,7 @@
     }
     async function verifyPin(pin, row) {
         try {
-            const rpc = await db.rpc('verify_pin', { p_pin: pin });
+            const rpc = await withTimeout(db.rpc('verify_pin', { p_pin: pin }), REQUEST_TIMEOUT_MS, 'Проверка PIN');
             if (!rpc.error && typeof rpc.data === 'boolean') return { ok: rpc.data, mode: 'rpc' };
         } catch (_) {}
         const hash = await sha256(pin);
@@ -1077,7 +1080,11 @@
             const { data: sess } = await db.auth.getSession();
             const uid = sess?.session?.user?.id;
             if (!uid) return;
-            const { data, error } = await db.from('user_roles').select('role').eq('user_id', uid).limit(1);
+            const { data, error } = await withTimeout(
+                db.from('user_roles').select('role').eq('user_id', uid).limit(1),
+                REQUEST_TIMEOUT_MS,
+                'Роль пользователя'
+            );
             if (!error && data?.[0]?.role) {
                 userRole = data[0].role;
             }
@@ -1106,7 +1113,13 @@
     }
     async function loadPinSetting() {
         try {
-            const { data, error } = await db.from('admin_pin').select('enabled').limit(1);
+            const { data: sess } = await db.auth.getSession();
+            if (!sess?.session) return;
+            const { data, error } = await withTimeout(
+                db.from('admin_pin').select('enabled').limit(1),
+                REQUEST_TIMEOUT_MS,
+                'Настройка PIN'
+            );
             if (!error && typeof data?.[0]?.enabled === 'boolean') pinRequired = data[0].enabled;
         } catch (_) {}
     }
@@ -1119,11 +1132,11 @@
             return BELLS_BY_STAGE[bellStage];
         }
         try {
-            const { data, error } = await db
-                .from('bell_schedules')
-                .select('*')
-                .eq('stage', bellStage)
-                .order('lesson');
+            const { data, error } = await withTimeout(
+                db.from('bell_schedules').select('*').eq('stage', bellStage).order('lesson'),
+                REQUEST_TIMEOUT_MS,
+                'Расписание звонков'
+            );
             if (!error && data?.length) {
                 BELLS_BY_STAGE[bellStage] = data.map(r => ({
                     num: Number(r.lesson),
@@ -1161,6 +1174,106 @@
         return { type: 'idle' };
     }
 
+    function renderErrorState(message) {
+        const el = document.getElementById('tilesView');
+        if (!el) return;
+        el.innerHTML = `<div class="error-state">${escapeHTML(message)}<br><button class="btn" type="button" id="btnRetryLoad">Повторить загрузку</button></div>`;
+        const btn = document.getElementById('btnRetryLoad');
+        if (btn) btn.onclick = () => loadData({ forceMeta: true });
+    }
+
+    async function loadOrderedReferenceData(seq, reqKey, reqDate, reqStage, schRows) {
+        const isStale = () => seq !== loadSeq || reqKey !== getLoadKey();
+
+        // 1. Классы
+        setUpdatedProgress('классы…');
+        const clsRes = await withTimeout(db.from('classes').select('*'), REQUEST_TIMEOUT_MS, 'Классы');
+        if (isStale()) return;
+        if (!clsRes.error) {
+            CLASS_STAGES = {};
+            (clsRes.data || []).forEach(x => {
+                if (x.name) CLASS_STAGES[x.name] = x.stage || 'secondary';
+            });
+            PRIMARY_CLASSES = clsRes.data?.length
+                ? sortClasses(clsRes.data.map(x => x.name).filter(Boolean))
+                : [...DEFAULT_CLASSES];
+            weekDays = buildWeekDaysMap(schRows);
+            dayScheduleCache.set(reqDate, weekDays);
+            renderClassFilter();
+            renderTiles();
+        }
+
+        // 2. Предметы
+        setUpdatedProgress('предметы…');
+        const subRes = await withTimeout(db.from('subjects').select('*'), REQUEST_TIMEOUT_MS, 'Предметы');
+        if (isStale()) return;
+        if (!subRes.error) {
+            SUBJECTS = (subRes.data || []).map(x => x.name).filter(Boolean).sort((a,b) => a.localeCompare(b,'ru'));
+        }
+
+        // 3. Кабинеты
+        setUpdatedProgress('кабинеты…');
+        const rmRes = await withTimeout(db.from('rooms').select('*'), REQUEST_TIMEOUT_MS, 'Кабинеты');
+        if (isStale()) return;
+        if (!rmRes.error) {
+            ROOMS = (rmRes.data || []).map(x => x.name).filter(Boolean).sort((a,b) => a.localeCompare(b,'ru'));
+        }
+
+        // 4. Учителя
+        setUpdatedProgress('учителя…');
+        const tlRes = await withTimeout(db.from('teachers_list').select('*'), REQUEST_TIMEOUT_MS, 'Учителя');
+        if (isStale()) return;
+        if (!tlRes.error) {
+            TEACHERS_LIST = (tlRes.data || []).map(x => x.name).filter(Boolean).sort((a,b) => a.localeCompare(b,'ru'));
+        }
+
+        // 5. Привязки
+        setUpdatedProgress('привязки…');
+        const tRes = await withTimeout(db.from('teachers').select('*'), REQUEST_TIMEOUT_MS, 'Привязки');
+        if (isStale()) return;
+        if (!tRes.error) {
+            TEACHERS = (tRes.data || []).map(x => ({ teacher: x.teacher, cls: x.cls, subject: x.subject }));
+            renderTiles();
+        }
+
+        // 6. Шаблоны
+        setUpdatedProgress('шаблоны…');
+        try {
+            const tplRes = await withTimeout(db.from('schedule_templates').select('name').order('name'), REQUEST_TIMEOUT_MS, 'Шаблоны');
+            if (!isStale() && !tplRes.error) {
+                TEMPLATES = [...new Set((tplRes.data || []).map(x => x.name))].sort((a, b) => a.localeCompare(b, 'ru'));
+                renderTemplateSelect();
+                renderTemplatesList();
+            }
+        } catch (_) {}
+
+        if (isStale()) return;
+
+        // Дата последнего изменения
+        try {
+            const metaRes = await withTimeout(
+                db.from('schedule_meta').select('value').eq('key', 'updated').limit(1),
+                REQUEST_TIMEOUT_MS,
+                'Дата изменения'
+            );
+            if (isStale()) return;
+            const metaVal = metaRes.data?.[0]?.value || new Date().toISOString();
+            const d = new Date(metaVal);
+            lastUpdatedFormatted = isNaN(d.getTime())
+                ? metaVal
+                : d.toLocaleDateString('ru-RU', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' });
+        } catch (_) {
+            const d = new Date();
+            lastUpdatedFormatted = d.toLocaleDateString('ru-RU', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' });
+        }
+
+        metaLoadedAt = Date.now();
+        hasCompletedFirstLoad = true;
+        saveMetaCache();
+        saveCache(reqDate, reqStage);
+        document.getElementById('scheduleUpdated').textContent = lastUpdatedFormatted;
+    }
+
     async function loadData(opts = {}) {
         const forceMeta = Boolean(opts.forceMeta);
         const dp = document.getElementById('datePicker');
@@ -1182,103 +1295,58 @@
             renderTiles();
         }
 
-        setBoardSync('loading', needMeta ? 'Обновляем…' : 'Загрузка дня…');
+        setBoardSync('loading', hasCompletedFirstLoad ? 'Обновляем…' : 'Загрузка…');
+        setUpdatedProgress('расписание…');
         setCalendarLoading(true);
         try {
             const prevBellsSnapshot = JSON.stringify(LESSON_TIMES);
-            const schPromise = db.from('schedule').select('*').eq('day', reqDate);
             const bellsPromise = needBells
                 ? loadBellSchedules(bellStage, forceMeta)
                 : Promise.resolve(BELLS_BY_STAGE[bellStage]);
+            const schPromise = withTimeout(
+                db.from('schedule').select('*').eq('day', reqDate),
+                REQUEST_TIMEOUT_MS,
+                'Расписание'
+            );
 
-            let bells, schRes, metaUpdated = false;
-            if (needMeta) {
-                const [bRes, clsRes, sRes] = await Promise.all([
-                    bellsPromise,
-                    db.from('classes').select('*'),
-                    schPromise
-                ]);
-                if (seq !== loadSeq || reqKey !== getLoadKey()) return;
-
-                bells = bRes;
-                schRes = sRes;
-                CLASS_STAGES = {};
-                (clsRes.data || []).forEach(x => {
-                    if (x.name) CLASS_STAGES[x.name] = x.stage || 'secondary';
-                });
-                PRIMARY_CLASSES = clsRes.data?.length
-                    ? sortClasses(clsRes.data.map(x => x.name).filter(Boolean))
-                    : [...DEFAULT_CLASSES];
-
-                const criticalWeekDays = buildWeekDaysMap(schRes.data);
-                dayScheduleCache.set(reqDate, criticalWeekDays);
-                weekDays = criticalWeekDays;
-                LESSON_TIMES = [...bells];
-                hasLoadedInitialData = true;
-                activeRenderedKey = reqKey;
-                renderClassFilter();
-                renderTiles();
-                setBoardSync(isAuthenticated ? 'online' : 'readonly', isAuthenticated ? 'Актуально' : 'Только просмотр');
-
-                Promise.all([
-                    db.from('subjects').select('*'),
-                    db.from('rooms').select('*'),
-                    db.from('teachers_list').select('*'),
-                    db.from('teachers').select('*'),
-                    db.from('schedule_meta').select('value').eq('key', 'updated').limit(1)
-                ]).then(([subRes, rmRes, tlRes, tRes, metaRes]) => {
-                    if (seq !== loadSeq || reqKey !== getLoadKey()) return;
-                    SUBJECTS = (subRes.data || []).map(x => x.name).filter(Boolean).sort((a,b) => a.localeCompare(b,'ru'));
-                    ROOMS = (rmRes.data || []).map(x => x.name).filter(Boolean).sort((a,b) => a.localeCompare(b,'ru'));
-                    TEACHERS_LIST = (tlRes.data || []).map(x => x.name).filter(Boolean).sort((a,b) => a.localeCompare(b,'ru'));
-                    TEACHERS = (tRes.data || []).map(x => ({ teacher: x.teacher, cls: x.cls, subject: x.subject }));
-                    const metaVal = metaRes.data?.[0]?.value || new Date().toISOString();
-                    const d = new Date(metaVal);
-                    lastUpdatedFormatted = isNaN(d.getTime())
-                        ? metaVal
-                        : d.toLocaleDateString('ru-RU', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' });
-                    metaLoadedAt = Date.now();
-                    saveMetaCache();
-                    setCalendarLoading(false);
-                }).catch(() => {
-                    setCalendarLoading(false);
-                });
-                saveCache(reqDate, reqStage);
-                return;
-            } else {
-                [bells, schRes] = await Promise.all([bellsPromise, schPromise]);
-                if (seq !== loadSeq || reqKey !== getLoadKey()) return;
-            }
-
-            const keyChanged = activeRenderedKey !== reqKey;
-            const bellsChanged = JSON.stringify(bells) !== prevBellsSnapshot;
+            const [bells, schRes] = await Promise.all([bellsPromise, schPromise]);
+            if (seq !== loadSeq || reqKey !== getLoadKey()) return;
+            if (schRes.error) throw new Error(schRes.error.message);
 
             const nextWeekDays = buildWeekDaysMap(schRes.data);
             dayScheduleCache.set(reqDate, nextWeekDays);
             weekDays = nextWeekDays;
             LESSON_TIMES = [...bells];
-
             hasLoadedInitialData = true;
             activeRenderedKey = reqKey;
 
-            if (metaUpdated) {
-                renderClassFilter();
-                saveMetaCache();
-            }
-            if (metaUpdated || keyChanged || bellsChanged || !dayScheduleCache.has(reqDate)) {
-                renderTiles();
-            } else {
-                renderTiles();
-            }
-            saveCache(reqDate, reqStage);
+            renderClassFilter();
+            renderTiles();
             setBoardSync(isAuthenticated ? 'online' : 'readonly', isAuthenticated ? 'Актуально' : 'Только просмотр');
+
+            if (needMeta) {
+                loadOrderedReferenceData(seq, reqKey, reqDate, reqStage, schRes.data)
+                    .catch(() => {
+                        if (seq === loadSeq) document.getElementById('scheduleUpdated').textContent = lastUpdatedFormatted;
+                    })
+                    .finally(() => {
+                        if (seq === loadSeq) setCalendarLoading(false);
+                    });
+                return;
+            }
+
+            hasCompletedFirstLoad = true;
+            if (JSON.stringify(bells) !== prevBellsSnapshot) renderTiles();
+            document.getElementById('scheduleUpdated').textContent = lastUpdatedFormatted;
+            saveCache(reqDate, reqStage);
             setCalendarLoading(false);
         } catch (e) {
             if (seq !== loadSeq || reqKey !== getLoadKey()) return;
             setCalendarLoading(false);
             setBoardSync('offline', 'Ошибка загрузки');
+            document.getElementById('scheduleUpdated').textContent = lastUpdatedFormatted;
             if (!document.querySelector('#tilesView .tiles-row')) {
-                document.getElementById('tilesView').innerHTML = '<div class="error-state">Не удалось загрузить расписание. Проверьте соединение и доступ Supabase.</div>';
+                renderErrorState('Не удалось загрузить расписание: ' + (e?.message || 'проверьте доступ к Supabase.'));
             }
         }
     }
@@ -1365,12 +1433,12 @@
         let freeRooms = getFreeRoomsForLesson({ cls, lesson, weekDaysMap: weekDays });
         const stageForBell = CLASS_STAGES[cls] || (currentStage === 'primary' ? 'primary' : 'secondary');
         try {
-            const rpcRes = await db.rpc('get_free_rooms_by_time', {
+            const rpcRes = await withTimeout(db.rpc('get_free_rooms_by_time', {
                 p_day: currentDate,
                 p_stage: stageForBell,
                 p_lesson: lesson,
                 p_exclude_cls: cls
-            });
+            }), REQUEST_TIMEOUT_MS, 'Свободные кабинеты');
             if (!rpcRes.error && Array.isArray(rpcRes.data)) {
                 const rpcSet = new Set(rpcRes.data.map(x => normalizeRoom(x.name)));
                 freeRooms = ROOMS.filter(r => rpcSet.has(normalizeRoom(r)));
@@ -1484,9 +1552,12 @@
     async function loadTemplates() {
         const errEl = document.getElementById('templateError');
         if (errEl) errEl.textContent = '';
-        const { data, error } = await db.from('schedule_templates').select('name').order('name');
+        const { data, error } = await withTimeout(
+            db.from('schedule_templates').select('name').order('name'),
+            REQUEST_TIMEOUT_MS,
+            'Шаблоны'
+        );
         if (error) {
-            console.warn('templates load error', error);
             const friendly = formatTemplateError(error);
             if (errEl) errEl.textContent = 'Не удалось загрузить шаблоны: ' + friendly;
             showAdminMessage('Ошибка загрузки шаблонов: ' + friendly, 'err');
@@ -1809,9 +1880,9 @@
         const errEl = document.getElementById('pinError');
         errEl.textContent = '';
         if (!email || !password) { errEl.textContent = 'Введите Email и пароль.'; return; }
-        const auth = await db.auth.signInWithPassword({ email, password });
+        const auth = await withTimeout(db.auth.signInWithPassword({ email, password }), REQUEST_TIMEOUT_MS, 'Вход');
         if (auth.error) { errEl.textContent = auth.error.message; return; }
-        const pinRows = await db.from('admin_pin').select('pin_hash,enabled').limit(1);
+        const pinRows = await withTimeout(db.from('admin_pin').select('pin_hash,enabled').limit(1), REQUEST_TIMEOUT_MS, 'Проверка PIN');
         if (pinRows.error) { await db.auth.signOut(); isAuthenticated = false; applyAccessState(); errEl.textContent = 'Ошибка проверки PIN: ' + pinRows.error.message; return; }
         const row = pinRows.data?.[0];
         const pinEnabled = row ? row.enabled !== false : true;
@@ -1994,7 +2065,7 @@
         btn.textContent = `Выгрузка бэкапа (0/${tables.length})…`;
         try {
             await Promise.all(tables.map(async (t) => {
-                const { data, error } = await db.from(t).select('*');
+                const { data, error } = await withTimeout(db.from(t).select('*'), REQUEST_TIMEOUT_MS, t);
                 if (!error) out[t] = data || [];
                 done++;
                 btn.textContent = `Выгрузка бэкапа (${done}/${tables.length})…`;
@@ -2155,11 +2226,13 @@
         const metaCache = loadMetaCache();
         if (metaCache.ok) {
             applyMetaCache(metaCache.data);
+            hasCompletedFirstLoad = true;
         }
 
         const cache = loadCache(currentDate, currentStage);
         if (cache.ok) {
             applyCacheData(cache.data);
+            hasCompletedFirstLoad = true;
             dayScheduleCache.set(currentDate, cache.data.weekDays || {});
             renderClassFilter();
             renderTiles();
@@ -2170,14 +2243,16 @@
             renderClassFilter();
             renderTiles();
         }
+        setUpdatedProgress('расписание…');
 
         const dataPromise = loadData({ forceMeta: !metaCache.ok || metaCache.stale });
 
-        const [{ data }] = await Promise.all([db.auth.getSession(), loadPinSetting()]);
+        const { data } = await db.auth.getSession();
         isAuthenticated = Boolean(data?.session);
         applyAccessState();
 
         if (isAuthenticated) {
+            await loadPinSetting();
             loadUserRole().then(() => {
                 applyAccessState();
                 if (hasLoadedInitialData) renderTiles();
@@ -2194,4 +2269,4 @@
 </script>
 </body>
 </html>
-```[cite: 1, 2]
+```[cite: 1]
