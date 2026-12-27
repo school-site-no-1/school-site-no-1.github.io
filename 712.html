@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ru" data-version="v7.1.7">
+<html lang="ru" data-version="v7.1.8">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://script.google.com https://script.googleusercontent.com; style-src 'self' 'unsafe-inline'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; font-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self';">
-    <title>Расписание 1–11 · v7.1.7 | Admin UI 6.40</title>
+    <title>Расписание 1–11 · v7.1.8 | Admin UI 6.40</title>
     <meta name="theme-color" content="#1e3a5f">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -56,7 +56,6 @@
             background: #fff; border: 1px solid var(--border); border-radius: 10px; flex-wrap: wrap;
         }
         .filter-bar label { font-size: 0.8rem; font-weight: 600; color: var(--text-soft); }
-        /* Ширина селекторов ступени и классов уменьшена в 1,5 раза */
         .filter-bar select { flex: 1 1 95px; min-width: 95px; max-width: 180px; min-height: 36px; border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; background: #fff; }
         .tiles-view { position: relative; display: flex; flex-direction: column; gap: 6px; min-height: 240px; transition: opacity .18s ease, filter .18s ease; }
         .tiles-view.is-loading { filter: saturate(.7); pointer-events: none; }
@@ -154,7 +153,7 @@
         }
         .modal-close { background: none; border: none; color: #fff; font-size: 20px; cursor: pointer; padding: 2px 8px; border-radius: 7px; }
         .modal-close:hover { background: rgba(255,255,255,.15); }
-        .modal-body { padding: 18px 20px; background: #f8fafc; overflow-y: auto; flex: 1; }
+        .modal-body { padding: 18px 20px; background: #f8fafc; overflow-y: auto; overflow-x: hidden; flex: 1; }
         .modal-footer {
             padding: 12px 20px; background: #fff; border-top: 1px solid #e2e8f0;
             display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap;
@@ -196,15 +195,18 @@
         .admin-message.err { display: block; background: #fff5f5; color: #742a2a; border: 1px solid #feb2b2; }
         .admin-toggle-row { display: flex; align-items: center; gap: 8px; padding: 11px 13px; background: #ebf8ff; border: 1px solid #bee3f8; border-radius: 8px; color: #2b6cb0; font-size: 12px; font-weight: 600; cursor: pointer; }
 
-        .teachers-cards { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+        /* Исправления выхода привязок за границы */
+        .teachers-cards { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; min-width: 0; }
         .teacher-card {
             width: 100%; border: 1px solid #e2e8f0; border-radius: 9px; padding: 12px 14px; background: #fff;
-            display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+            display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; min-width: 0;
         }
-        .teacher-card .name { font-weight: 700; color: #1a365d; margin-bottom: 6px; }
+        .teacher-card > div:first-child { min-width: 0; flex: 1 1 auto; overflow-wrap: anywhere; }
+        .teacher-card .name { font-weight: 700; color: #1a365d; margin-bottom: 6px; overflow-wrap: anywhere; }
         .teacher-card .sc-tag {
             display: inline-block; background: #f3e8ff; color: #6b46c1; border: 1px solid #e9d5ff;
             border-radius: 10px; padding: 2px 8px; font-size: 0.78rem; margin: 2px 3px 2px 0;
+            max-width: 100%; white-space: normal; overflow-wrap: anywhere; word-break: break-word;
         }
         .teacher-card .cls-tag { background: #ebf8ff; color: #2b6cb0; border-radius: 4px; padding: 0 4px; margin-left: 3px; font-weight: 600; }
         .teacher-actions { display: flex; gap: 5px; flex-shrink: 0; }
@@ -212,12 +214,14 @@
         .btn-sm-subjects { background: #f3e8ff; color: #6b46c1; }
         .btn-sm-delete { background: #fff5f5; color: #c53030; }
 
-        .subject-group { border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; background: #f8fafc; margin-bottom: 10px; }
-        .subject-group-header { display: flex; justify-content: space-between; align-items: center; font-weight: 700; margin-bottom: 8px; }
-        .class-check-list { display: flex; flex-wrap: wrap; gap: 5px; }
+        .subject-group { border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; background: #f8fafc; margin-bottom: 10px; min-width: 0; overflow: hidden; }
+        .subject-group-header { display: flex; justify-content: space-between; align-items: center; font-weight: 700; margin-bottom: 8px; flex-wrap: wrap; gap: 6px; min-width: 0; }
+        .subject-group-header > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+        .class-check-list { display: flex; flex-wrap: wrap; gap: 5px; min-width: 0; width: 100%; }
         .class-check-pill {
             display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px;
             border: 1px solid #cbd5e0; border-radius: 14px; background: #fff; font-size: 0.82rem; cursor: pointer;
+            max-width: 100%; white-space: normal; overflow-wrap: anywhere; word-break: break-word; flex-shrink: 1;
         }
         .class-check-pill.checked { background: #ebf8ff; border-color: #2b6cb0; color: #1a365d; font-weight: 700; }
         .list-item { display: flex; justify-content: space-between; align-items: center; padding: 7px 10px; border: 1px solid #e2e8f0; border-radius: 7px; background: #fff; margin: 5px 0; font-size: 12px; gap: 8px; }
@@ -271,7 +275,7 @@
     </main>
 
     <footer class="footer">
-        <span>v7.1.7</span>
+        <span>v7.1.8</span>
         <span class="board-sync readonly" id="boardSync">Только просмотр</span>
     </footer>
 </div>
