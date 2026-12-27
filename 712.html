@@ -1174,7 +1174,6 @@
         const needMeta = forceMeta || !metaLoadedAt || (Date.now() - metaLoadedAt) > META_TTL_MS;
         const needBells = forceMeta || !bellsLoadedAt[bellStage] || (Date.now() - bellsLoadedAt[bellStage]) > META_TTL_MS;
 
-        // Мгновенный показ из кэша дня в памяти при переключении дат
         if (!forceMeta && dayScheduleCache.has(reqDate) && !needMeta) {
             LESSON_TIMES = [...BELLS_BY_STAGE[bellStage]];
             weekDays = dayScheduleCache.get(reqDate);
@@ -1194,7 +1193,6 @@
 
             let bells, schRes, metaUpdated = false;
             if (needMeta) {
-                // Критические данные: показываем расписание сразу после их получения.
                 const [bRes, clsRes, sRes] = await Promise.all([
                     bellsPromise,
                     db.from('classes').select('*'),
@@ -1212,7 +1210,6 @@
                     ? sortClasses(clsRes.data.map(x => x.name).filter(Boolean))
                     : [...DEFAULT_CLASSES];
 
-                // Первый полезный экран — сразу, не ждём админские справочники.
                 const criticalWeekDays = buildWeekDaysMap(schRes.data);
                 dayScheduleCache.set(reqDate, criticalWeekDays);
                 weekDays = criticalWeekDays;
@@ -1223,7 +1220,6 @@
                 renderTiles();
                 setBoardSync(isAuthenticated ? 'online' : 'readonly', isAuthenticated ? 'Актуально' : 'Только просмотр');
 
-                // Справочники нужны в основном админке — загружаем их после первого рендера.
                 Promise.all([
                     db.from('subjects').select('*'),
                     db.from('rooms').select('*'),
@@ -1477,13 +1473,26 @@
     ['btnCloseSubjectPicker','btnCancelSubjectPicker'].forEach(id => document.getElementById(id).onclick = () => document.getElementById('pickerSubjectModal').classList.remove('active'));
     ['btnCloseRoomPicker','btnCancelRoomPicker'].forEach(id => document.getElementById(id).onclick = () => document.getElementById('pickerRoomModal').classList.remove('active'));
 
+    function formatTemplateError(error) {
+        const msg = error?.message || 'Неизвестная ошибка';
+        if (msg.includes('permission denied for function app_can_edit_class')) {
+            return 'Ошибка прав БД (RLS): нет доступа к функции app_can_edit_class для роли authenticated. Выполните GRANT EXECUTE и/или обновите политику SELECT на schedule_templates.';
+        }
+        return msg;
+    }
+
     async function loadTemplates() {
+        const errEl = document.getElementById('templateError');
+        if (errEl) errEl.textContent = '';
         const { data, error } = await db.from('schedule_templates').select('name').order('name');
         if (error) {
             console.warn('templates load error', error);
-            const errEl = document.getElementById('templateError');
-            if (errEl) errEl.textContent = 'Не удалось загрузить шаблоны: ' + error.message;
-            showAdminMessage('Ошибка загрузки шаблонов: ' + error.message, 'err');
+            const friendly = formatTemplateError(error);
+            if (errEl) errEl.textContent = 'Не удалось загрузить шаблоны: ' + friendly;
+            showAdminMessage('Ошибка загрузки шаблонов: ' + friendly, 'err');
+            TEMPLATES = [];
+            renderTemplateSelect();
+            renderTemplatesList();
             return;
         }
         TEMPLATES = [...new Set((data || []).map(x => x.name))].sort((a, b) => a.localeCompare(b, 'ru'));
@@ -1519,7 +1528,7 @@
             if (!seen.has(key)) { seen.add(key); rows.push({ name, cls: r.cls, lesson: r.lesson, subject: r.subject || '', room: r.room || '' }); }
         });
         const { error: insErr } = await db.from('schedule_templates').upsert(rows, { onConflict: 'name,cls,lesson' });
-        if (insErr) throw new Error('Ошибка сохранения шаблона: ' + insErr.message);
+        if (insErr) throw new Error('Ошибка сохранения шаблона: ' + formatTemplateError(insErr));
         await loadTemplates();
         return rows.length;
     }
@@ -1528,7 +1537,7 @@
         if (!name) throw new Error('Выберите шаблон');
         if (!isValidISODate(toDate)) throw new Error('Укажите дату назначения');
         const { data, error } = await db.from('schedule_templates').select('*').eq('name', name);
-        if (error) throw new Error('Ошибка чтения шаблона: ' + error.message);
+        if (error) throw new Error('Ошибка чтения шаблона: ' + formatTemplateError(error));
         if (!data?.length) throw new Error('Шаблон пуст');
         const seen = new Set();
         const rows = [];
@@ -1594,7 +1603,7 @@
         const ok = await askConfirm(`Удалить шаблон «${name}»?`, { title: 'Удаление шаблона' });
         if (!ok) return;
         const { error } = await db.from('schedule_templates').delete().eq('name', name);
-        if (error) { showAdminMessage('Ошибка удаления шаблона: ' + error.message, 'err'); return; }
+        if (error) { showAdminMessage('Ошибка удаления шаблона: ' + formatTemplateError(error), 'err'); return; }
         await loadTemplates();
         showAdminMessage(`Шаблон «${name}» удалён.`, 'ok');
     };
@@ -2162,7 +2171,6 @@
             renderTiles();
         }
 
-        // Стартуем загрузку расписания сразу, не блокируя её запросом роли
         const dataPromise = loadData({ forceMeta: !metaCache.ok || metaCache.stale });
 
         const [{ data }] = await Promise.all([db.auth.getSession(), loadPinSetting()]);
@@ -2186,3 +2194,4 @@
 </script>
 </body>
 </html>
+```[cite: 1, 2]
