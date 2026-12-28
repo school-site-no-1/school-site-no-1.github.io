@@ -52,9 +52,9 @@
   "ВТ": [
     {
       "lesson": 1,
-      "class": "7А",
-      "subject": "Англ/информатика",
-      "room": "311/113"
+      "class": "8А",
+      "subject": "Физика",
+      "room": "211"
     },
     {
       "lesson": 2,
@@ -66,7 +66,7 @@
       "lesson": 3,
       "class": "9А",
       "subject": "Физика",
-      "room": "113"
+      "room": "211"
     },
     {
       "lesson": 4,
@@ -78,25 +78,19 @@
       "lesson": 5,
       "class": "8Б",
       "subject": "Физика",
-      "room": "306"
+      "room": "211"
     },
     {
       "lesson": 6,
       "class": "8В",
       "subject": "Физика",
-      "room": "113"
+      "room": "211"
     },
     {
       "lesson": 7,
       "class": "8Б",
       "subject": "Англ/информатика",
       "room": "109/113"
-    },
-    {
-      "lesson": 8,
-      "class": "8А",
-      "subject": "Физика",
-      "room": "113"
     },
     {
       "lesson": 9,
@@ -286,5 +280,5 @@
     }
   ],
   "СБ": [],
-  "last_update": "2026-12-27 09:59:48"
+  "last_update": "2026-12-28 08:38:20"
 }

@@ -22,9 +22,9 @@
     },
     {
       "lesson": 2,
-      "class": "6В",
-      "subject": "Физ-ра",
-      "room": "с/з"
+      "class": "8Б",
+      "subject": "ОБЗР",
+      "room": "205"
     },
     {
       "lesson": 3,
@@ -33,20 +33,8 @@
       "room": "с/з"
     },
     {
-      "lesson": 4,
-      "class": "8Б",
-      "subject": "ОБЗР",
-      "room": "205"
-    },
-    {
       "lesson": 6,
       "class": "3В",
-      "subject": "Физ-ра",
-      "room": "с/з"
-    },
-    {
-      "lesson": 7,
-      "class": "6Б",
       "subject": "Физ-ра",
       "room": "с/з"
     }
@@ -123,5 +111,5 @@
     }
   ],
   "СБ": [],
-  "last_update": "2026-12-27 09:59:48"
+  "last_update": "2026-12-28 08:38:20"
 }

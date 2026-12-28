@@ -15,26 +15,26 @@
   ],
   "ВТ": [
     {
-      "lesson": 1,
-      "class": "5А",
+      "lesson": 2,
+      "class": "8В",
       "subject": "История",
       "room": "204"
     },
     {
-      "lesson": 2,
-      "class": "8В",
-      "subject": "История",
-      "room": "208"
-    },
-    {
       "lesson": 4,
-      "class": "8А",
+      "class": "5А",
       "subject": "История",
       "room": "208"
     },
     {
       "lesson": 5,
       "class": "6А",
+      "subject": "История",
+      "room": "208"
+    },
+    {
+      "lesson": 6,
+      "class": "8А",
       "subject": "История",
       "room": "208"
     }
@@ -99,5 +99,5 @@
     }
   ],
   "СБ": [],
-  "last_update": "2026-12-27 09:59:48"
+  "last_update": "2026-12-28 08:38:20"
 }
