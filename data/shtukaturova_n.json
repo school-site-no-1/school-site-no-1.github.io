@@ -47,32 +47,26 @@
   ],
   "СР": [
     {
-      "lesson": 2,
-      "class": "6В",
+      "lesson": 1,
+      "class": "6Б",
       "subject": "Англ. язык",
       "room": "209/309"
     },
     {
-      "lesson": 3,
-      "class": "6Б",
+      "lesson": 2,
+      "class": "6В",
       "subject": "Англ. язык",
-      "room": "208"
+      "room": "209"
+    },
+    {
+      "lesson": 2,
+      "class": "8В",
+      "subject": "Англ. язык",
+      "room": "309"
     },
     {
       "lesson": 3,
       "class": "9А",
-      "subject": "Англ. язык",
-      "room": "309"
-    },
-    {
-      "lesson": 5,
-      "class": "11А",
-      "subject": "Англ. язык",
-      "room": "309"
-    },
-    {
-      "lesson": 6,
-      "class": "8В",
       "subject": "Англ. язык",
       "room": "309"
     }
@@ -118,5 +112,5 @@
     }
   ],
   "СБ": [],
-  "last_update": "2026-12-28 12:31:42"
+  "last_update": "2026-12-28 13:29:22"
 }

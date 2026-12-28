@@ -32,49 +32,13 @@
       "lesson": 1,
       "class": "7В",
       "subject": "Физ-ра",
-      "room": "с/з"
+      "room": "Док"
     },
     {
       "lesson": 2,
       "class": "7В",
       "subject": "Физ-ра",
-      "room": "с/з"
-    },
-    {
-      "lesson": 3,
-      "class": "3Б",
-      "subject": "Физ-ра",
-      "room": "с/з"
-    },
-    {
-      "lesson": 4,
-      "class": "2В",
-      "subject": "Физ-ра",
-      "room": "с/з"
-    },
-    {
-      "lesson": 5,
-      "class": "2Б",
-      "subject": "Физ-ра",
-      "room": "с/з"
-    },
-    {
-      "lesson": 6,
-      "class": "4В",
-      "subject": "Физ-ра",
-      "room": "с/з"
-    },
-    {
-      "lesson": 7,
-      "class": "7Б",
-      "subject": "Физ-ра",
-      "room": "с/з"
-    },
-    {
-      "lesson": 8,
-      "class": "7Б",
-      "subject": "Физ-ра",
-      "room": "с/з"
+      "room": "Док"
     }
   ],
   "ЧТ": [
@@ -118,5 +82,5 @@
     }
   ],
   "СБ": [],
-  "last_update": "2026-12-28 12:31:42"
+  "last_update": "2026-12-28 13:29:22"
 }
