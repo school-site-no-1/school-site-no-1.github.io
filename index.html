@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="ru" data-version="v7.7.0">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>С Новым годом! — 5–11 классы</title>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#1e3a5f" id="metaThemeColor">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="color-scheme" content="light dark">
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
+
+    <link rel="stylesheet" href="snow.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        (function () {
+            try {
+                var savedTheme = localStorage.getItem('schedule-theme');
+                var theme = savedTheme || 'light';
+                document.documentElement.setAttribute('data-theme', theme);
+                var meta = document.querySelector('meta[name="theme-color"]');
+                if (meta) meta.setAttribute('content', theme === 'dark' ? '#0f172a' : '#1e3a5f');
+
+                var hideSnow = localStorage.getItem('schedule-hide-snow');
+                var snowHidden = (hideSnow === null) ? false : (hideSnow === '1');
+
+                if (snowHidden) {
+                    var st = document.createElement('style');
+                    st.id = 'hide-snow-style';
+                    st.textContent = '.snowflakes-box, .snowball-box { display: none !important; }';
+                    document.head.appendChild(st);
+                }
+            } catch (e) { /* ignore */ }
+        })();
+    </script>
+
+    <style>
+        :root {
+            --primary: #1e3a5f;
+            --primary-light: #2c5282;
+            --accent: #3182ce;
+            --accent-soft: #ebf4ff;
+            --success: #2f855a;
+            --danger: #c53030;
+            --warning: #c05621;
+            --border: #e2e8f0;
+            --bg: #f7fafc;
+            --card: #ffffff;
+            --text: #2d3748;
+            --text-soft: #718096;
+        }
+
+        :root[data-theme="dark"] {
+            --primary: #38bdf8;
+            --primary-light: #7dd3fc;
+            --accent: #0ea5e9;
+            --accent-soft: rgba(14, 165, 233, 0.15);
+            --success: #22c55e;
+            --danger: #ef4444;
+            --warning: #eab308;
+            --border: #2a3652;
+            --bg: #0b1220;
+            --card: #172033;
+            --text: #e2e8f0;
+            --text-soft: #94a3b8;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: var(--bg);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            color: var(--text);
+            line-height: 1.4;
+            -webkit-text-size-adjust: 100%;
+            -webkit-tap-highlight-color: transparent;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            height: 100%;
+            height: 100dvh;
+            overscroll-behavior: none;
+        }
+
+        /* ===== ГИРЛЯНДА СВЕРХУ ===== */
+        .garland {
+            position: fixed;
+            left: 0;
+            right: 0;
+            top: 0;
+            height: 26%;
+            z-index: 3;
+            pointer-events: none;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 5% 10%, #ff4d6d 3px, transparent 4px),
+                radial-gradient(circle at 12% 25%, #ffd166 3px, transparent 4px),
+                radial-gradient(circle at 18% 8%, #06d6a0 3px, transparent 4px),
+                radial-gradient(circle at 25% 30%, #4cc9f0 3px, transparent 4px),
+                radial-gradient(circle at 32% 12%, #ff4d6d 3px, transparent 4px),
+                radial-gradient(circle at 38% 28%, #ffd166 3px, transparent 4px),
+                radial-gradient(circle at 45% 6%, #06d6a0 3px, transparent 4px),
+                radial-gradient(circle at 52% 22%, #4cc9f0 3px, transparent 4px),
+                radial-gradient(circle at 58% 12%, #ff4d6d 3px, transparent 4px),
+                radial-gradient(circle at 65% 30%, #ffd166 3px, transparent 4px),
+                radial-gradient(circle at 72% 8%, #06d6a0 3px, transparent 4px),
+                radial-gradient(circle at 78% 25%, #4cc9f0 3px, transparent 4px),
+                radial-gradient(circle at 85% 12%, #ff4d6d 3px, transparent 4px),
+                radial-gradient(circle at 92% 28%, #ffd166 3px, transparent 4px),
+                radial-gradient(circle at 98% 10%, #06d6a0 3px, transparent 4px),
+                radial-gradient(circle at 3% 45%, #4cc9f0 3px, transparent 4px),
+                radial-gradient(circle at 15% 55%, #ff4d6d 3px, transparent 4px),
+                radial-gradient(circle at 27% 48%, #ffd166 3px, transparent 4px),
+                radial-gradient(circle at 40% 60%, #06d6a0 3px, transparent 4px),
+                radial-gradient(circle at 53% 50%, #4cc9f0 3px, transparent 4px),
+                radial-gradient(circle at 66% 62%, #ff4d6d 3px, transparent 4px),
+                radial-gradient(circle at 79% 52%, #ffd166 3px, transparent 4px),
+                radial-gradient(circle at 91% 58%, #06d6a0 3px, transparent 4px),
+                radial-gradient(circle at 8% 75%, #4cc9f0 3px, transparent 4px),
+                radial-gradient(circle at 22% 82%, #ff4d6d 3px, transparent 4px),
+                radial-gradient(circle at 36% 72%, #ffd166 3px, transparent 4px),
+                radial-gradient(circle at 50% 85%, #06d6a0 3px, transparent 4px),
+                radial-gradient(circle at 64% 78%, #4cc9f0 3px, transparent 4px),
+                radial-gradient(circle at 78% 88%, #ff4d6d 3px, transparent 4px),
+                radial-gradient(circle at 92% 82%, #ffd166 3px, transparent 4px);
+            background-repeat: no-repeat;
+            opacity: 0.9;
+            animation: garland-twinkle 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes garland-twinkle {
+            0%   { opacity: 0.6; filter: brightness(0.95); }
+            50%  { opacity: 1; filter: brightness(1.2); }
+            100% { opacity: 0.8; filter: brightness(1.05); }
+        }
+
+        #snowLayer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100dvh;
+            pointer-events: none;
+            z-index: 9999;
+            overflow: hidden;
+        }
+
+        /* ===== КОНТЕЙНЕР ===== */
+        .container {
+            width: 100%;
+            height: 100%;
+            height: 100dvh;
+            margin: 0 auto;
+            background: transparent;
+            padding: 4px 6px 3px;
+            padding-top: max(4px, env(safe-area-inset-top));
+            padding-left: max(6px, env(safe-area-inset-left));
+            padding-right: max(6px, env(safe-area-inset-right));
+            padding-bottom: max(3px, env(safe-area-inset-bottom));
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            min-height: 0;
+            min-width: 0;
+            gap: 4px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* ===== ЦЕНТРАЛЬНАЯ КОМПОЗИЦИЯ ===== */
+        .main-layout {
+            flex: 1 1 auto;
+            display: flex;
+            min-height: 0;
+            min-width: 0;
+            overflow: hidden;
+            position: relative;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 8px;
+        }
+
+        .newyear-center {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 12px;
+            max-width: 100%;
+            position: relative;
+            z-index: 5;
+        }
+
+        .newyear-center .ny-title {
+            font-family: 'Marck Script', 'Segoe Script', cursive;
+            font-size: clamp(2rem, 11vw, 4.4rem);
+            font-weight: 400;
+            line-height: 1.05;
+            letter-spacing: 0.5px;
+            background: linear-gradient(180deg, #ffffff 0%, #fef08a 35%, #ffffff 65%, #bae6fd 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 4px 22px rgba(56, 189, 248, 0.55);
+            filter: drop-shadow(0 2px 6px rgba(15, 23, 42, 0.55));
+            padding: 0 6px;
+            white-space: nowrap;
+        }
+
+        :root[data-theme="light"] .newyear-center .ny-title {
+            background: linear-gradient(180deg, #1e3a5f 0%, #2c5282 40%, #1e3a5f 70%, #0ea5e9 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 12px rgba(56, 189, 248, 0.35);
+            filter: drop-shadow(0 1px 3px rgba(255, 255, 255, 0.7));
+        }
+
+        /* ===== ПОЖЕЛАНИЕ ПОД НАДПИСЬЮ ===== */
+        .wish-under {
+            font-family: 'Marck Script', 'Segoe Script', cursive;
+            font-size: clamp(1.15rem, 6vw, 2.4rem);
+            font-weight: 400;
+            line-height: 1.15;
+            letter-spacing: 0.3px;
+            max-width: 94vw;
+            padding: 0 8px;
+            background: linear-gradient(180deg, #ffffff 0%, #bae6fd 45%, #7dd3fc 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 3px 16px rgba(56, 189, 248, 0.5);
+            filter: drop-shadow(0 2px 6px rgba(15, 23, 42, 0.55));
+            opacity: 0;
+            transform: translateY(8px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        .wish-under.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        :root[data-theme="light"] .wish-under {
+            background: linear-gradient(180deg, #1e3a5f 0%, #2c5282 45%, #0ea5e9 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 10px rgba(56, 189, 248, 0.3);
+            filter: drop-shadow(0 1px 3px rgba(255, 255, 255, 0.7));
+        }
+
+        /* ===== СНЕЖОК ===== */
+        .snowflakes-box,
+        .snowball-box {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            width: 100vw !important;
+            height: 100dvh !important;
+            max-height: 100dvh !important;
+            overflow: visible !important;
+            pointer-events: none !important;
+        }
+
+        .snowflakes-box { z-index: 10 !important; }
+        .snowball-box { z-index: 20 !important; }
+
+        .snowflakes-box .snowflake {
+            position: absolute !important;
+            will-change: transform;
+            pointer-events: none !important;
+        }
+
+        .snowball-box .snow-layer {
+            background-color: #f1f9fc !important;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05) !important;
+        }
+        .snowball-box .snow-layer .snowball-wrap:after {
+            background: #f1f9fc !important;
+        }
+        .snowball-box .snow-layer .snowball-wrap a {
+            background-color: #f1f9fc !important;
+            box-shadow: inset -10px 0 14px 0 #c8ebf8 !important;
+        }
+        .snowball-box .snow-layer .snowball-wrap a:nth-child(2) {
+            box-shadow: inset 10px 0 7px 0 #e6fcf9 !important;
+        }
+        .snowball-box .snow-layer .snowball-wrap a:nth-child(3) {
+            box-shadow: inset 5px 0 7px 0 #c5f2ed !important;
+        }
+        .snowball-box .snow-layer .snowball-wrap a:nth-child(4) {
+            box-shadow: inset -10px 0 14px 0 #c8ebf8 !important;
+        }
+        .snowball-box .snow-layer .snowball-wrap a:nth-child(6) {
+            box-shadow: inset 5px 0 5px 0 #c5f2ed !important;
+        }
+        .snowball-box .snow-layer .snowball-wrap a:nth-child(8) {
+            box-shadow: inset 7px 0 7px 0 #e6fcf9 !important;
+        }
+        .snowball-box .snow-layer .snowball-wrap a:nth-child(9) {
+            box-shadow: inset 5px 0 10px 0 #c5f2ed !important;
+        }
+        .snowball-box .snow-layer .snowball-wrap a:nth-child(10) {
+            box-shadow: inset -10px 0 7px 0 #c5f2ed !important;
+        }
+        .snowball-box .snow-layer .snowball-wrap a:nth-child(3n+3) {
+            box-shadow:
+                inset 0 0 20px #f5f5f5,
+                inset 20px 0 20px #c8ebf8,
+                inset -20px 0 20px #c5f2ed,
+                inset 20px 0 10px #c8ebf8,
+                inset -20px 0 20px #c5f2ed,
+                0 0 20px #fff,
+                -10px 0 20px #c8ebf8,
+                10px 0 20px #c5f2ed !important;
+        }
+        .snowball-box .snow-layer .snowball-wrap a svg {
+            color: #a6e7ff !important;
+        }
+
+        /* ===== ФУТЕР ===== */
+        .footer {
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            min-height: 12px;
+            color: var(--text-soft);
+            text-align: right;
+            padding-top: 1px;
+            font-size: 0.5rem;
+            gap: 2px;
+            position: relative;
+            z-index: 101;
+            background: transparent;
+            padding-right: 2px;
+        }
+        .footer-status {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 1px;
+            white-space: nowrap;
+            width: 100%;
+        }
+        .footer-row {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 4px;
+            width: 100%;
+        }
+        .footer-status .schedule-updated { color: var(--text-soft) !important; font-size: 0.5rem; padding: 0 2px; }
+        .footer-status .board-sync { font-size: 0.5rem; padding: 0 2px; }
+        .footer-status .board-sync.ok { color: var(--success); }
+
+        .visually-hidden {
+            position: absolute !important;
+            width: 1px !important; height: 1px !important;
+            padding: 0 !important; margin: -1px !important;
+            overflow: hidden !important; clip: rect(0, 0, 0, 0) !important;
+            white-space: nowrap !important; border: 0 !important;
+        }
+
+        @media (max-width: 380px) {
+            .newyear-center .ny-title { font-size: clamp(1.8rem, 10vw, 3rem); }
+            .wish-under { font-size: clamp(1rem, 5.4vw, 1.8rem); }
+        }
+
+        @media (max-height: 560px) {
+            .newyear-center { gap: 8px; }
+            .newyear-center .ny-title { font-size: clamp(1.6rem, 8vw, 3rem); }
+            .wish-under { font-size: clamp(0.95rem, 4.6vw, 1.7rem); }
+            .garland { height: 22%; }
+        }
+
+        @media print {
+            .no-print { display: none !important; }
+            html, body { background: #fff !important; overflow: visible !important; height: auto !important; }
+            .container { padding: 0 !important; height: auto !important; gap: 0 !important; width: 100% !important; max-width: 100% !important; }
+            .snowflakes-box, .snowball-box, .garland { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Гирлянда сверху -->
+    <div class="garland" aria-hidden="true"></div>
+
+    <div class="container">
+        <main class="main-layout" id="mainContent" tabindex="-1">
+            <p id="scheduleStatus" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true">Расписание отключено. Праздничный режим.</p>
+
+            <!-- Центральная композиция: «С Новым годом!» → пожелание -->
+            <div class="newyear-center" id="newyearCenter">
+                <div class="ny-title" id="nyTitle">С Новым годом!</div>
+                <div class="wish-under" id="wishUnder" role="status" aria-live="polite"></div>
+            </div>
+        </main>
+
+        <footer class="footer no-print">
+            <div class="footer-status" aria-label="Состояние">
+                <div class="footer-row">
+                    <span class="schedule-updated" id="scheduleUpdated">🎉 Праздничный режим</span>
+                </div>
+                <div class="footer-row">
+                    <span class="board-sync ok" id="boardSync" aria-live="off">Расписание отключено</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <div id="snowLayer"></div>
+
+    <script src="Snow.min.js"></script>
+
+    <script type="text/javascript">
+       (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+       m[i].l=1*new Date();
+       for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+       k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+       (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+       ym(110291320, "init", { clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true });
+    </script>
+    <noscript><div><img src="https://mc.yandex.ru/watch/110291320" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+
+    <script>
+        var THEME_KEY = 'schedule-theme';
+        var SNOW_KEY = 'schedule-hide-snow';
+        var AUTO_THEME_KEY = 'schedule-auto-theme';
+        var DEFAULT_THEME = 'light';
+
+        var DAY_START_HOUR = 6;
+        var NIGHT_START_HOUR = 17;
+
+        function getCurrentTheme() {
+            return document.documentElement.getAttribute('data-theme') || DEFAULT_THEME;
+        }
+        function isSnowHidden() {
+            try {
+                var v = localStorage.getItem(SNOW_KEY);
+                return v === null ? false : v === '1';
+            } catch (e) { return false; }
+        }
+        function isAutoThemeEnabled() {
+            try {
+                var v = localStorage.getItem(AUTO_THEME_KEY);
+                return v === null ? true : v === '1';
+            } catch (e) { return true; }
+        }
+
+        var __snowInstance = null;
+        var snowLayer = null;
+
+        function getSnowLayer() {
+            if (!snowLayer) {
+                snowLayer = document.getElementById('snowLayer');
+                if (!snowLayer) {
+                    snowLayer = document.createElement('div');
+                    snowLayer.id = 'snowLayer';
+                    document.body.appendChild(snowLayer);
+                }
+            }
+            return snowLayer;
+        }
+
+        function destroySnow() {
+            var layer = getSnowLayer();
+            var sf = layer.querySelector('.snowflakes-box');
+            var sb = layer.querySelector('.snowball-box');
+            if (sf) sf.remove();
+            if (sb) sb.remove();
+            __snowInstance = null;
+        }
+
+        function initSnow(theme) {
+            if (typeof Snow === 'undefined') {
+                console.warn('Snow.min.js не загружен — снежинки отключены');
+                return;
+            }
+            destroySnow();
+            try {
+                var isDark = (theme || getCurrentTheme()) === 'dark';
+                __snowInstance = new Snow({
+                    iconColor: isDark ? '#e0f2fe' : '#a6e7ff',
+                    iconSize: 15,
+                    showSnowflakes: true,
+                    countSnowflake: 100,
+                    showSnowBalls: true,
+                    showSnowBallsIsMobile: true,
+                    snowBallsLength: 10,
+                    snowBallIterations: 40,
+                    snowBallupNum: 1,
+                    snowBallIterationsInterval: 1000,
+                    clearSnowBalls: 20000,
+                    reset: -6
+                });
+
+                var layer = getSnowLayer();
+                var sf = document.querySelector('.snowflakes-box');
+                var sb = document.querySelector('.snowball-box');
+                if (sf) layer.appendChild(sf);
+                if (sb) layer.appendChild(sb);
+
+                console.log('❄️ Снежинки запущены (' + (isDark ? 'тёмная' : 'светлая') + ' тема)');
+            } catch (e) {
+                console.warn('Ошибка инициализации снежинок:', e);
+            }
+        }
+
+        function restartSnowForTheme(theme) {
+            if (typeof Snow === 'undefined') return;
+            if (isSnowHidden()) { destroySnow(); return; }
+            initSnow(theme);
+        }
+
+        function applyTheme(theme, save) {
+            document.documentElement.setAttribute('data-theme', theme);
+            if (save) { try { localStorage.setItem(THEME_KEY, theme); } catch (e) {} }
+            var meta = document.getElementById('metaThemeColor');
+            if (meta) meta.setAttribute('content', theme === 'dark' ? '#0f172a' : '#1e3a5f');
+            restartSnowForTheme(theme);
+        }
+
+        function applyAutoThemeByTime() {
+            if (!isAutoThemeEnabled()) return;
+            var h = new Date().getHours();
+            var isNight = (h >= NIGHT_START_HOUR || h < DAY_START_HOUR);
+            var theme = isNight ? 'dark' : 'light';
+            if (getCurrentTheme() !== theme) {
+                applyTheme(theme, false);
+            }
+        }
+
+        /* ============================================================
+           12 ПОЖЕЛАНИЙ — меняются каждый час случайно
+           ============================================================ */
+        var WISHES = [
+            '✨ Пусть день принесёт удачу и хорошее настроение!',
+            '🌟 Верь в себя — у тебя всё получится!',
+            '📚 Учись легко, а знания пусть остаются надолго!',
+            '☀️ Пусть каждый урок будет интересным и понятным!',
+            '🍀 Сегодня отличный день для новых побед!',
+            '💪 Не бойся трудностей — они делают нас сильнее!',
+            '🎯 Ставь цель и смело иди к ней!',
+            '😊 Улыбнись — и мир улыбнётся тебе в ответ!',
+            '🚀 Вперёд к знаниям и большим открытиям!',
+            '🌈 Пусть всё задуманное обязательно сбудется!',
+            '🔥 Ты способен на большее, чем думаешь!',
+            '🎁 Пусть сегодня тебя ждёт приятный сюрприз!'
+        ];
+
+        var lastWishIndex = -1;
+
+        function pickWishForCurrentHour() {
+            var now = new Date();
+            var hourSeed = now.getFullYear() * 1000000 + (now.getMonth() + 1) * 10000 + now.getDate() * 100 + now.getHours();
+            var idx = Math.abs(hourSeed) % WISHES.length;
+            if (idx === lastWishIndex) {
+                idx = (idx + 1 + Math.floor(Math.random() * (WISHES.length - 1))) % WISHES.length;
+            }
+            lastWishIndex = idx;
+            return WISHES[idx];
+        }
+
+        var lastRenderedHour = -1;
+        var wishUnderEl = null;
+
+        function renderWish(force) {
+            wishUnderEl = wishUnderEl || document.getElementById('wishUnder');
+            if (!wishUnderEl) return;
+
+            var now = new Date();
+            var currentHour = now.getHours();
+            if (!force && currentHour === lastRenderedHour) return;
+            lastRenderedHour = currentHour;
+
+            var wish = pickWishForCurrentHour();
+            wishUnderEl.textContent = wish;
+            wishUnderEl.classList.add('show');
+        }
+
+        /* ===== ИНИЦИАЛИЗАЦИЯ ===== */
+        document.addEventListener('DOMContentLoaded', function () {
+            var initialTheme = getCurrentTheme();
+            applyTheme(initialTheme, false);
+
+            if (!isSnowHidden()) initSnow(initialTheme);
+
+            applyAutoThemeByTime();
+            renderWish(true);
+
+            window.addEventListener('beforeinstallprompt', function(e) {
+                e.preventDefault();
+            });
+
+            setInterval(function() {
+                applyAutoThemeByTime();
+                renderWish(false);
+            }, 1000);
+
+            document.addEventListener('visibilitychange', function() {
+                if (!document.hidden) {
+                    applyAutoThemeByTime();
+                    renderWish(false);
+                }
+            });
+
+            console.log('✅ v7.7.0 — только «С Новым годом!» и пожелание');
+        });
+    </script>
+</body>
+</html>
