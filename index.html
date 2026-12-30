@@ -1,633 +1,726 @@
 <!DOCTYPE html>
-<html lang="ru" data-version="v7.7.0">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>С Новым годом! — 5–11 классы</title>
-    <link rel="manifest" href="/manifest.json">
-    <meta name="theme-color" content="#1e3a5f" id="metaThemeColor">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="color-scheme" content="light dark">
-    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
-    <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
-
-    <link rel="stylesheet" href="snow.min.css">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новогоднее Поздравление 2027 (Город)</title>
+    <!-- Подключаем шрифты Marck Script (для рукописного стиля) и Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
-
-    <script>
-        (function () {
-            try {
-                var savedTheme = localStorage.getItem('schedule-theme');
-                var theme = savedTheme || 'light';
-                document.documentElement.setAttribute('data-theme', theme);
-                var meta = document.querySelector('meta[name="theme-color"]');
-                if (meta) meta.setAttribute('content', theme === 'dark' ? '#0f172a' : '#1e3a5f');
-
-                var hideSnow = localStorage.getItem('schedule-hide-snow');
-                var snowHidden = (hideSnow === null) ? false : (hideSnow === '1');
-
-                if (snowHidden) {
-                    var st = document.createElement('style');
-                    st.id = 'hide-snow-style';
-                    st.textContent = '.snowflakes-box, .snowball-box { display: none !important; }';
-                    document.head.appendChild(st);
-                }
-            } catch (e) { /* ignore */ }
-        })();
-    </script>
-
+    
     <style>
-        :root {
-            --primary: #1e3a5f;
-            --primary-light: #2c5282;
-            --accent: #3182ce;
-            --accent-soft: #ebf4ff;
-            --success: #2f855a;
-            --danger: #c53030;
-            --warning: #c05621;
-            --border: #e2e8f0;
-            --bg: #f7fafc;
-            --card: #ffffff;
-            --text: #2d3748;
-            --text-soft: #718096;
-        }
-
-        :root[data-theme="dark"] {
-            --primary: #38bdf8;
-            --primary-light: #7dd3fc;
-            --accent: #0ea5e9;
-            --accent-soft: rgba(14, 165, 233, 0.15);
-            --success: #22c55e;
-            --danger: #ef4444;
-            --warning: #eab308;
-            --border: #2a3652;
-            --bg: #0b1220;
-            --card: #172033;
-            --text: #e2e8f0;
-            --text-soft: #94a3b8;
-        }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-
-        html, body {
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            background: var(--bg);
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            color: var(--text);
-            line-height: 1.4;
-            -webkit-text-size-adjust: 100%;
-            -webkit-tap-highlight-color: transparent;
-            transition: background-color 0.3s ease, color 0.3s ease;
-        }
-
         body {
+            margin: 0;
+            padding: 0;
+            background-color: #0b1220; /* Темный фон для контраста */
             display: flex;
             justify-content: center;
-            align-items: stretch;
-            height: 100%;
-            height: 100dvh;
-            overscroll-behavior: none;
-        }
-
-        /* ===== ГИРЛЯНДА СВЕРХУ ===== */
-        .garland {
-            position: fixed;
-            left: 0;
-            right: 0;
-            top: 0;
-            height: 26%;
-            z-index: 3;
-            pointer-events: none;
+            align-items: center;
+            height: 100vh;
             overflow: hidden;
-            background:
-                radial-gradient(circle at 5% 10%, #ff4d6d 3px, transparent 4px),
-                radial-gradient(circle at 12% 25%, #ffd166 3px, transparent 4px),
-                radial-gradient(circle at 18% 8%, #06d6a0 3px, transparent 4px),
-                radial-gradient(circle at 25% 30%, #4cc9f0 3px, transparent 4px),
-                radial-gradient(circle at 32% 12%, #ff4d6d 3px, transparent 4px),
-                radial-gradient(circle at 38% 28%, #ffd166 3px, transparent 4px),
-                radial-gradient(circle at 45% 6%, #06d6a0 3px, transparent 4px),
-                radial-gradient(circle at 52% 22%, #4cc9f0 3px, transparent 4px),
-                radial-gradient(circle at 58% 12%, #ff4d6d 3px, transparent 4px),
-                radial-gradient(circle at 65% 30%, #ffd166 3px, transparent 4px),
-                radial-gradient(circle at 72% 8%, #06d6a0 3px, transparent 4px),
-                radial-gradient(circle at 78% 25%, #4cc9f0 3px, transparent 4px),
-                radial-gradient(circle at 85% 12%, #ff4d6d 3px, transparent 4px),
-                radial-gradient(circle at 92% 28%, #ffd166 3px, transparent 4px),
-                radial-gradient(circle at 98% 10%, #06d6a0 3px, transparent 4px),
-                radial-gradient(circle at 3% 45%, #4cc9f0 3px, transparent 4px),
-                radial-gradient(circle at 15% 55%, #ff4d6d 3px, transparent 4px),
-                radial-gradient(circle at 27% 48%, #ffd166 3px, transparent 4px),
-                radial-gradient(circle at 40% 60%, #06d6a0 3px, transparent 4px),
-                radial-gradient(circle at 53% 50%, #4cc9f0 3px, transparent 4px),
-                radial-gradient(circle at 66% 62%, #ff4d6d 3px, transparent 4px),
-                radial-gradient(circle at 79% 52%, #ffd166 3px, transparent 4px),
-                radial-gradient(circle at 91% 58%, #06d6a0 3px, transparent 4px),
-                radial-gradient(circle at 8% 75%, #4cc9f0 3px, transparent 4px),
-                radial-gradient(circle at 22% 82%, #ff4d6d 3px, transparent 4px),
-                radial-gradient(circle at 36% 72%, #ffd166 3px, transparent 4px),
-                radial-gradient(circle at 50% 85%, #06d6a0 3px, transparent 4px),
-                radial-gradient(circle at 64% 78%, #4cc9f0 3px, transparent 4px),
-                radial-gradient(circle at 78% 88%, #ff4d6d 3px, transparent 4px),
-                radial-gradient(circle at 92% 82%, #ffd166 3px, transparent 4px);
-            background-repeat: no-repeat;
-            opacity: 0.9;
-            animation: garland-twinkle 3s ease-in-out infinite alternate;
+            font-family: 'Inter', sans-serif;
         }
 
-        @keyframes garland-twinkle {
-            0%   { opacity: 0.6; filter: brightness(0.95); }
-            50%  { opacity: 1; filter: brightness(1.2); }
-            100% { opacity: 0.8; filter: brightness(1.05); }
-        }
-
-        #snowLayer {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100dvh;
-            pointer-events: none;
-            z-index: 9999;
+        /* Контейнер для канваса */
+        .snow-greeting-canvas {
+            position: relative;
+            width: 100%;
+            max-width: 900px; /* Чуть шире для панорамы города */
+            height: 400px;    /* Выше, чтобы было место для зданий */
+            background: linear-gradient(to bottom, #0f172a, #1e293b);
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
             overflow: hidden;
         }
 
-        /* ===== КОНТЕЙНЕР ===== */
-        .container {
+        canvas {
+            display: block;
             width: 100%;
             height: 100%;
-            height: 100dvh;
-            margin: 0 auto;
-            background: transparent;
-            padding: 4px 6px 3px;
-            padding-top: max(4px, env(safe-area-inset-top));
-            padding-left: max(6px, env(safe-area-inset-left));
-            padding-right: max(6px, env(safe-area-inset-right));
-            padding-bottom: max(3px, env(safe-area-inset-bottom));
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            min-height: 0;
-            min-width: 0;
-            gap: 4px;
-            position: relative;
-            z-index: 10;
-        }
-
-        /* ===== ЦЕНТРАЛЬНАЯ КОМПОЗИЦИЯ ===== */
-        .main-layout {
-            flex: 1 1 auto;
-            display: flex;
-            min-height: 0;
-            min-width: 0;
-            overflow: hidden;
-            position: relative;
-            align-items: center;
-            justify-content: center;
-            padding: 20px 8px;
-        }
-
-        .newyear-center {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            gap: 12px;
-            max-width: 100%;
-            position: relative;
-            z-index: 5;
-        }
-
-        .newyear-center .ny-title {
-            font-family: 'Marck Script', 'Segoe Script', cursive;
-            font-size: clamp(2rem, 11vw, 4.4rem);
-            font-weight: 400;
-            line-height: 1.05;
-            letter-spacing: 0.5px;
-            background: linear-gradient(180deg, #ffffff 0%, #fef08a 35%, #ffffff 65%, #bae6fd 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            -webkit-text-fill-color: transparent;
-            text-shadow: 0 4px 22px rgba(56, 189, 248, 0.55);
-            filter: drop-shadow(0 2px 6px rgba(15, 23, 42, 0.55));
-            padding: 0 6px;
-            white-space: nowrap;
-        }
-
-        :root[data-theme="light"] .newyear-center .ny-title {
-            background: linear-gradient(180deg, #1e3a5f 0%, #2c5282 40%, #1e3a5f 70%, #0ea5e9 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            -webkit-text-fill-color: transparent;
-            text-shadow: 0 2px 12px rgba(56, 189, 248, 0.35);
-            filter: drop-shadow(0 1px 3px rgba(255, 255, 255, 0.7));
-        }
-
-        /* ===== ПОЖЕЛАНИЕ ПОД НАДПИСЬЮ ===== */
-        .wish-under {
-            font-family: 'Marck Script', 'Segoe Script', cursive;
-            font-size: clamp(1.15rem, 6vw, 2.4rem);
-            font-weight: 400;
-            line-height: 1.15;
-            letter-spacing: 0.3px;
-            max-width: 94vw;
-            padding: 0 8px;
-            background: linear-gradient(180deg, #ffffff 0%, #bae6fd 45%, #7dd3fc 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            -webkit-text-fill-color: transparent;
-            text-shadow: 0 3px 16px rgba(56, 189, 248, 0.5);
-            filter: drop-shadow(0 2px 6px rgba(15, 23, 42, 0.55));
-            opacity: 0;
-            transform: translateY(8px);
-            transition: opacity 0.7s ease, transform 0.7s ease;
-            word-wrap: break-word;
-            overflow-wrap: break-word;
-        }
-        .wish-under.show {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        :root[data-theme="light"] .wish-under {
-            background: linear-gradient(180deg, #1e3a5f 0%, #2c5282 45%, #0ea5e9 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            -webkit-text-fill-color: transparent;
-            text-shadow: 0 2px 10px rgba(56, 189, 248, 0.3);
-            filter: drop-shadow(0 1px 3px rgba(255, 255, 255, 0.7));
-        }
-
-        /* ===== СНЕЖОК ===== */
-        .snowflakes-box,
-        .snowball-box {
-            position: fixed !important;
-            top: 0 !important;
-            left: 0 !important;
-            width: 100vw !important;
-            height: 100dvh !important;
-            max-height: 100dvh !important;
-            overflow: visible !important;
-            pointer-events: none !important;
-        }
-
-        .snowflakes-box { z-index: 10 !important; }
-        .snowball-box { z-index: 20 !important; }
-
-        .snowflakes-box .snowflake {
-            position: absolute !important;
-            will-change: transform;
-            pointer-events: none !important;
-        }
-
-        .snowball-box .snow-layer {
-            background-color: #f1f9fc !important;
-            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05) !important;
-        }
-        .snowball-box .snow-layer .snowball-wrap:after {
-            background: #f1f9fc !important;
-        }
-        .snowball-box .snow-layer .snowball-wrap a {
-            background-color: #f1f9fc !important;
-            box-shadow: inset -10px 0 14px 0 #c8ebf8 !important;
-        }
-        .snowball-box .snow-layer .snowball-wrap a:nth-child(2) {
-            box-shadow: inset 10px 0 7px 0 #e6fcf9 !important;
-        }
-        .snowball-box .snow-layer .snowball-wrap a:nth-child(3) {
-            box-shadow: inset 5px 0 7px 0 #c5f2ed !important;
-        }
-        .snowball-box .snow-layer .snowball-wrap a:nth-child(4) {
-            box-shadow: inset -10px 0 14px 0 #c8ebf8 !important;
-        }
-        .snowball-box .snow-layer .snowball-wrap a:nth-child(6) {
-            box-shadow: inset 5px 0 5px 0 #c5f2ed !important;
-        }
-        .snowball-box .snow-layer .snowball-wrap a:nth-child(8) {
-            box-shadow: inset 7px 0 7px 0 #e6fcf9 !important;
-        }
-        .snowball-box .snow-layer .snowball-wrap a:nth-child(9) {
-            box-shadow: inset 5px 0 10px 0 #c5f2ed !important;
-        }
-        .snowball-box .snow-layer .snowball-wrap a:nth-child(10) {
-            box-shadow: inset -10px 0 7px 0 #c5f2ed !important;
-        }
-        .snowball-box .snow-layer .snowball-wrap a:nth-child(3n+3) {
-            box-shadow:
-                inset 0 0 20px #f5f5f5,
-                inset 20px 0 20px #c8ebf8,
-                inset -20px 0 20px #c5f2ed,
-                inset 20px 0 10px #c8ebf8,
-                inset -20px 0 20px #c5f2ed,
-                0 0 20px #fff,
-                -10px 0 20px #c8ebf8,
-                10px 0 20px #c5f2ed !important;
-        }
-        .snowball-box .snow-layer .snowball-wrap a svg {
-            color: #a6e7ff !important;
-        }
-
-        /* ===== ФУТЕР ===== */
-        .footer {
-            flex-shrink: 0;
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            min-height: 12px;
-            color: var(--text-soft);
-            text-align: right;
-            padding-top: 1px;
-            font-size: 0.5rem;
-            gap: 2px;
-            position: relative;
-            z-index: 101;
-            background: transparent;
-            padding-right: 2px;
-        }
-        .footer-status {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            justify-content: center;
-            gap: 1px;
-            white-space: nowrap;
-            width: 100%;
-        }
-        .footer-row {
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            gap: 4px;
-            width: 100%;
-        }
-        .footer-status .schedule-updated { color: var(--text-soft) !important; font-size: 0.5rem; padding: 0 2px; }
-        .footer-status .board-sync { font-size: 0.5rem; padding: 0 2px; }
-        .footer-status .board-sync.ok { color: var(--success); }
-
-        .visually-hidden {
-            position: absolute !important;
-            width: 1px !important; height: 1px !important;
-            padding: 0 !important; margin: -1px !important;
-            overflow: hidden !important; clip: rect(0, 0, 0, 0) !important;
-            white-space: nowrap !important; border: 0 !important;
-        }
-
-        @media (max-width: 380px) {
-            .newyear-center .ny-title { font-size: clamp(1.8rem, 10vw, 3rem); }
-            .wish-under { font-size: clamp(1rem, 5.4vw, 1.8rem); }
-        }
-
-        @media (max-height: 560px) {
-            .newyear-center { gap: 8px; }
-            .newyear-center .ny-title { font-size: clamp(1.6rem, 8vw, 3rem); }
-            .wish-under { font-size: clamp(0.95rem, 4.6vw, 1.7rem); }
-            .garland { height: 22%; }
-        }
-
-        @media print {
-            .no-print { display: none !important; }
-            html, body { background: #fff !important; overflow: visible !important; height: auto !important; }
-            .container { padding: 0 !important; height: auto !important; gap: 0 !important; width: 100% !important; max-width: 100% !important; }
-            .snowflakes-box, .snowball-box, .garland { display: none !important; }
         }
     </style>
 </head>
 <body>
-    <!-- Гирлянда сверху -->
-    <div class="garland" aria-hidden="true"></div>
 
-    <div class="container">
-        <main class="main-layout" id="mainContent" tabindex="-1">
-            <p id="scheduleStatus" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true">Расписание отключено. Праздничный режим.</p>
+<div class="snow-greeting-canvas">
+    <canvas id="greetingCanvas"></canvas>
+</div>
 
-            <!-- Центральная композиция: «С Новым годом!» → пожелание -->
-            <div class="newyear-center" id="newyearCenter">
-                <div class="ny-title" id="nyTitle">С Новым годом!</div>
-                <div class="wish-under" id="wishUnder" role="status" aria-live="polite"></div>
-            </div>
-        </main>
+<script>
+    // ================================================================
+    // ЛОГИКА ПОЗДРАВЛЕНИЯ С ГОРОДОМ
+    // ================================================================
 
-        <footer class="footer no-print">
-            <div class="footer-status" aria-label="Состояние">
-                <div class="footer-row">
-                    <span class="schedule-updated" id="scheduleUpdated">🎉 Праздничный режим</span>
-                </div>
-                <div class="footer-row">
-                    <span class="board-sync ok" id="boardSync" aria-live="off">Расписание отключено</span>
-                </div>
-            </div>
-        </footer>
-    </div>
+    var greetingCanvas = document.getElementById('greetingCanvas');
+    var greetingCtx = greetingCanvas.getContext('2d');
+    var greetingRaf = null;
 
-    <div id="snowLayer"></div>
+    // Настройки таймингов
+    var TRACTOR_INTERVAL_MS = 4 * 60 * 1000; 
+    var lastTractorTriggerTime = 0;
+    var GREETING_VISIBLE_MS = 2 * 60 * 1000; 
+    var greetingVisibleUntil = 0;
 
-    <script src="Snow.min.js"></script>
+    // Состояние зимней сцены
+    var winterState = {
+        phase: "ACCUMULATING",
+        timer: 0,
+        accumulateDuration: 1400,
+        celebrateDuration: 360,
+        tractorX: -180,
+        snowflakes: [],
+        sparks: [],
+        drifts: [],
+        driftSegments: 110,
+        cityBuildings: [] // Новый массив для хранения зданий
+    };
 
-    <script type="text/javascript">
-       (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-       m[i].l=1*new Date();
-       for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-       k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
-       (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
-       ym(110291320, "init", { clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true });
-    </script>
-    <noscript><div><img src="https://mc.yandex.ru/watch/110291320" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+    // Инициализация размеров канваса
+    function resizeCanvas() {
+        const rect = greetingCanvas.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        
+        greetingCanvas.width = Math.floor(rect.width * dpr);
+        greetingCanvas.height = Math.floor(rect.height * dpr);
+        
+        greetingCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        
+        initWinterState({ width: rect.width, height: rect.height });
+    }
 
-    <script>
-        var THEME_KEY = 'schedule-theme';
-        var SNOW_KEY = 'schedule-hide-snow';
-        var AUTO_THEME_KEY = 'schedule-auto-theme';
-        var DEFAULT_THEME = 'light';
+    // Создание объектов снега, сугробов и ГОРОДА
+    function initWinterState(canvasSize) {
+        const w = canvasSize.width;
+        const h = canvasSize.height;
 
-        var DAY_START_HOUR = 6;
-        var NIGHT_START_HOUR = 17;
+        // --- Генерация зданий ---
+        winterState.cityBuildings = [];
+        let currentX = 0;
+        while (currentX < w + 100) {
+            // Ширина здания от 30 до 80 px
+            const buildingWidth = 30 + Math.random() * 50;
+            // Высота здания от 40% до 85% высоты экрана
+            const buildingHeight = h * (0.4 + Math.random() * 0.45);
+            
+            // Цвет фасада (темно-серый/синий)
+            const facadeColors = ['#1e293b', '#334155', '#475569'];
+            const color = facadeColors[Math.floor(Math.random() * facadeColors.length)];
 
-        function getCurrentTheme() {
-            return document.documentElement.getAttribute('data-theme') || DEFAULT_THEME;
-        }
-        function isSnowHidden() {
-            try {
-                var v = localStorage.getItem(SNOW_KEY);
-                return v === null ? false : v === '1';
-            } catch (e) { return false; }
-        }
-        function isAutoThemeEnabled() {
-            try {
-                var v = localStorage.getItem(AUTO_THEME_KEY);
-                return v === null ? true : v === '1';
-            } catch (e) { return true; }
-        }
+            // Параметры окон
+            const floorHeight = 12; // Высота этажа
+            const windowWidth = 6;
+            const windowHeight = 8;
+            const gap = 4; // Промежуток между окнами по горизонтали
+            
+            const floors = Math.floor(buildingHeight / floorHeight);
+            const cols = Math.floor((buildingWidth - gap) / (windowWidth + gap));
 
-        var __snowInstance = null;
-        var snowLayer = null;
-
-        function getSnowLayer() {
-            if (!snowLayer) {
-                snowLayer = document.getElementById('snowLayer');
-                if (!snowLayer) {
-                    snowLayer = document.createElement('div');
-                    snowLayer.id = 'snowLayer';
-                    document.body.appendChild(snowLayer);
+            const windows = [];
+            for (let r = 0; r < floors; r++) {
+                for (let c = 0; c < cols; c++) {
+                    // Не все окна есть (случайные дыры или просто не заполнены)
+                    if (Math.random() > 0.1) {
+                        windows.push({
+                            x: c * (windowWidth + gap) + gap,
+                            y: r * floorHeight + 5, // Отступ сверху
+                            w: windowWidth,
+                            h: windowHeight,
+                            isOn: Math.random() > 0.3, // Начальное состояние (вкл/выкл)
+                            flickerSpeed: 0.005 + Math.random() * 0.02, // Скорость изменения яркости
+                            brightness: Math.random(), // Текущая яркость 0..1
+                            targetBrightness: Math.random() > 0.5 ? 1 : 0.1 // Цель мерцания
+                        });
+                    }
                 }
             }
-            return snowLayer;
-        }
 
-        function destroySnow() {
-            var layer = getSnowLayer();
-            var sf = layer.querySelector('.snowflakes-box');
-            var sb = layer.querySelector('.snowball-box');
-            if (sf) sf.remove();
-            if (sb) sb.remove();
-            __snowInstance = null;
-        }
-
-        function initSnow(theme) {
-            if (typeof Snow === 'undefined') {
-                console.warn('Snow.min.js не загружен — снежинки отключены');
-                return;
-            }
-            destroySnow();
-            try {
-                var isDark = (theme || getCurrentTheme()) === 'dark';
-                __snowInstance = new Snow({
-                    iconColor: isDark ? '#e0f2fe' : '#a6e7ff',
-                    iconSize: 15,
-                    showSnowflakes: true,
-                    countSnowflake: 100,
-                    showSnowBalls: true,
-                    showSnowBallsIsMobile: true,
-                    snowBallsLength: 10,
-                    snowBallIterations: 40,
-                    snowBallupNum: 1,
-                    snowBallIterationsInterval: 1000,
-                    clearSnowBalls: 20000,
-                    reset: -6
-                });
-
-                var layer = getSnowLayer();
-                var sf = document.querySelector('.snowflakes-box');
-                var sb = document.querySelector('.snowball-box');
-                if (sf) layer.appendChild(sf);
-                if (sb) layer.appendChild(sb);
-
-                console.log('❄️ Снежинки запущены (' + (isDark ? 'тёмная' : 'светлая') + ' тема)');
-            } catch (e) {
-                console.warn('Ошибка инициализации снежинок:', e);
-            }
-        }
-
-        function restartSnowForTheme(theme) {
-            if (typeof Snow === 'undefined') return;
-            if (isSnowHidden()) { destroySnow(); return; }
-            initSnow(theme);
-        }
-
-        function applyTheme(theme, save) {
-            document.documentElement.setAttribute('data-theme', theme);
-            if (save) { try { localStorage.setItem(THEME_KEY, theme); } catch (e) {} }
-            var meta = document.getElementById('metaThemeColor');
-            if (meta) meta.setAttribute('content', theme === 'dark' ? '#0f172a' : '#1e3a5f');
-            restartSnowForTheme(theme);
-        }
-
-        function applyAutoThemeByTime() {
-            if (!isAutoThemeEnabled()) return;
-            var h = new Date().getHours();
-            var isNight = (h >= NIGHT_START_HOUR || h < DAY_START_HOUR);
-            var theme = isNight ? 'dark' : 'light';
-            if (getCurrentTheme() !== theme) {
-                applyTheme(theme, false);
-            }
-        }
-
-        /* ============================================================
-           12 ПОЖЕЛАНИЙ — меняются каждый час случайно
-           ============================================================ */
-        var WISHES = [
-            '✨ Пусть день принесёт удачу и хорошее настроение!',
-            '🌟 Верь в себя — у тебя всё получится!',
-            '📚 Учись легко, а знания пусть остаются надолго!',
-            '☀️ Пусть каждый урок будет интересным и понятным!',
-            '🍀 Сегодня отличный день для новых побед!',
-            '💪 Не бойся трудностей — они делают нас сильнее!',
-            '🎯 Ставь цель и смело иди к ней!',
-            '😊 Улыбнись — и мир улыбнётся тебе в ответ!',
-            '🚀 Вперёд к знаниям и большим открытиям!',
-            '🌈 Пусть всё задуманное обязательно сбудется!',
-            '🔥 Ты способен на большее, чем думаешь!',
-            '🎁 Пусть сегодня тебя ждёт приятный сюрприз!'
-        ];
-
-        var lastWishIndex = -1;
-
-        function pickWishForCurrentHour() {
-            var now = new Date();
-            var hourSeed = now.getFullYear() * 1000000 + (now.getMonth() + 1) * 10000 + now.getDate() * 100 + now.getHours();
-            var idx = Math.abs(hourSeed) % WISHES.length;
-            if (idx === lastWishIndex) {
-                idx = (idx + 1 + Math.floor(Math.random() * (WISHES.length - 1))) % WISHES.length;
-            }
-            lastWishIndex = idx;
-            return WISHES[idx];
-        }
-
-        var lastRenderedHour = -1;
-        var wishUnderEl = null;
-
-        function renderWish(force) {
-            wishUnderEl = wishUnderEl || document.getElementById('wishUnder');
-            if (!wishUnderEl) return;
-
-            var now = new Date();
-            var currentHour = now.getHours();
-            if (!force && currentHour === lastRenderedHour) return;
-            lastRenderedHour = currentHour;
-
-            var wish = pickWishForCurrentHour();
-            wishUnderEl.textContent = wish;
-            wishUnderEl.classList.add('show');
-        }
-
-        /* ===== ИНИЦИАЛИЗАЦИЯ ===== */
-        document.addEventListener('DOMContentLoaded', function () {
-            var initialTheme = getCurrentTheme();
-            applyTheme(initialTheme, false);
-
-            if (!isSnowHidden()) initSnow(initialTheme);
-
-            applyAutoThemeByTime();
-            renderWish(true);
-
-            window.addEventListener('beforeinstallprompt', function(e) {
-                e.preventDefault();
+            winterState.cityBuildings.push({
+                x: currentX,
+                y: h - buildingHeight, // Прижимаем к низу
+                w: buildingWidth,
+                h: buildingHeight,
+                color: color,
+                windows: windows
             });
 
-            setInterval(function() {
-                applyAutoThemeByTime();
-                renderWish(false);
-            }, 1000);
+            currentX += buildingWidth + 2; // Небольшой зазор между домами
+        }
 
-            document.addEventListener('visibilitychange', function() {
-                if (!document.hidden) {
-                    applyAutoThemeByTime();
-                    renderWish(false);
-                }
+        // --- Генерация снежинок ---
+        winterState.drifts = [];
+        for (let i = 0; i <= winterState.driftSegments; i++) {
+            const wave = Math.sin(i * 0.22) * 0.25 + Math.cos(i * 0.11) * 0.2 + 0.55;
+            winterState.drifts.push({
+                currentH: 0.02 + wave * 0.03,
+                targetMax: 0.55 + wave * 0.42,
+                cleared: false
             });
+        }
 
-            console.log('✅ v7.7.0 — только «С Новым годом!» и пожелание');
+        winterState.snowflakes = [];
+        for (let i = 0; i < 85; i++) {
+            winterState.snowflakes.push({
+                x: Math.random() * w,
+                y: Math.random() * h,
+                r: 1.2 + Math.random() * 2.5,
+                vy: 0.45 + Math.random() * 0.95,
+                vx: -0.35 + Math.random() * 0.7,
+                alpha: 0.45 + Math.random() * 0.55
+            });
+        }
+
+        winterState.phase = "ACCUMULATING";
+        winterState.timer = 0;
+        winterState.tractorX = -180;
+        winterState.sparks = [];
+        lastTractorTriggerTime = Date.now();
+        greetingVisibleUntil = Date.now() + GREETING_VISIBLE_MS;
+    }
+
+    function triggerTractorNow() {
+        if (!greetingCanvas) return;
+        if (winterState.phase === "PLOWING") return;
+
+        winterState.drifts.forEach(d => {
+            if (d.cleared || d.currentH < 0.3) {
+                d.currentH = d.targetMax * 0.85;
+                d.cleared = false;
+            }
         });
-    </script>
+
+        winterState.phase = "PLOWING";
+        winterState.tractorX = -150;
+        winterState.timer = 0;
+        lastTractorTriggerTime = Date.now();
+        greetingVisibleUntil = Date.now() + GREETING_VISIBLE_MS;
+    }
+
+    function isGreetingTimeActive() {
+        return Date.now() < greetingVisibleUntil;
+    }
+
+    // РИСОВАНИЕ ТЕКСТА ПОЗДРАВЛЕНИЯ
+    function drawGreeting2027(ctx, w, h, revealX) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, 0, Math.max(0, revealX), h);
+        ctx.clip();
+
+        // 1. Гирлянда (лампочки)
+        const bulbs = 28;
+        for (let i = 0; i <= bulbs; i++) {
+            const bx = (w / bulbs) * i;
+            const sag = Math.sin((i / bulbs) * Math.PI) * 5;
+            const by = 6 + sag;
+            const palette = ["#f43f5e", "#facc15", "#38bdf8", "#4ade80", "#c084fc"];
+            const color = palette[(i + Math.floor(Date.now() / 300)) % palette.length];
+
+            ctx.beginPath();
+            ctx.arc(bx, by, 2.6, 0, Math.PI * 2);
+            ctx.fillStyle = color;
+            ctx.shadowColor = color;
+            ctx.shadowBlur = 8;
+            ctx.fill();
+        }
+        ctx.shadowBlur = 0;
+
+        // 2. Основной текст "С Новым годом!"
+        const centerX = w / 2;
+        const centerY = h * 0.45; // Чуть выше центра, чтобы не перекрывать город слишком сильно
+        const fontSize = Math.max(34, Math.min(Math.floor(h * 0.45), Math.floor(w * 0.075)));
+
+        ctx.translate(centerX, centerY);
+        ctx.rotate(-0.11);
+
+        const gradMain = ctx.createLinearGradient(-fontSize * 3.5, -fontSize * 0.5, fontSize * 3.5, fontSize * 0.5);
+        gradMain.addColorStop(0, "#ffffff");
+        gradMain.addColorStop(0.35, "#fef08a");
+        gradMain.addColorStop(0.7, "#ffffff");
+        gradMain.addColorStop(1, "#bae6fd");
+
+        const gradNovym = ctx.createLinearGradient(-fontSize * 1.8, -fontSize * 0.5, fontSize * 1.8, fontSize * 0.5);
+        gradNovym.addColorStop(0, "#ffffff");
+        gradNovym.addColorStop(0.5, "#e0f2fe");
+        gradNovym.addColorStop(1, "#bae6fd");
+
+        ctx.font = `${fontSize}px 'Marck Script', cursive`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+
+        const fullText = "С Новым годом!";
+        const widthFull = ctx.measureText(fullText).width;
+        const startX = -widthFull / 2;
+
+        // Часть 1: "С "
+        const part1 = "С ";
+        const w1 = ctx.measureText(part1).width;
+        ctx.fillStyle = gradMain;
+        ctx.strokeStyle = gradMain;
+        ctx.shadowColor = "rgba(56, 189, 248, 0.65)";
+        ctx.shadowBlur = 18;
+        ctx.lineWidth = Math.max(1, fontSize * 0.022);
+        ctx.textAlign = "left";
+        ctx.fillText(part1, startX, 0);
+        ctx.strokeText(part1, startX, 0);
+
+        // Часть 2: "Новым "
+        const part2 = "Новым ";
+        const w2 = ctx.measureText(part2).width;
+        ctx.fillStyle = gradNovym;
+        ctx.strokeStyle = gradNovym;
+        ctx.shadowColor = "rgba(186, 230, 253, 0.75)";
+        ctx.shadowBlur = 18;
+        ctx.fillText(part2, startX + w1, 0);
+        ctx.strokeText(part2, startX + w1, 0);
+
+        // Часть 3: "годом!"
+        const part3 = "годом!";
+        ctx.fillStyle = gradMain;
+        ctx.strokeStyle = gradMain;
+        ctx.shadowColor = "rgba(56, 189, 248, 0.65)";
+        ctx.shadowBlur = 18;
+        ctx.fillText(part3, startX + w1 + w2, 0);
+        ctx.strokeText(part3, startX + w1 + w2, 0);
+
+        ctx.textAlign = "center";
+
+        // Декоративные завитки
+        const s = fontSize / 68;
+        ctx.lineWidth = Math.max(1.8, 3.2 * s);
+        ctx.beginPath();
+        ctx.moveTo(15 * s, -22 * s);
+        ctx.bezierCurveTo(-30 * s, -58 * s, 115 * s, -65 * s, 148 * s, -22 * s);
+        ctx.bezierCurveTo(158 * s, -8 * s, 130 * s, -4 * s, 118 * s, -16 * s);
+        ctx.stroke();
+
+        ctx.lineWidth = Math.max(1.8, 3.0 * s);
+        ctx.beginPath();
+        ctx.moveTo(142 * s, 8 * s);
+        ctx.bezierCurveTo(132 * s, 58 * s, 205 * s, 56 * s, 198 * s, 24 * s);
+        ctx.bezierCurveTo(192 * s, 2 * s, 112 * s, 14 * s, 72 * s, 42 * s);
+        ctx.stroke();
+
+        ctx.lineWidth = Math.max(1.6, 2.8 * s);
+        ctx.beginPath();
+        ctx.moveTo(-162 * s, 14 * s);
+        ctx.bezierCurveTo(-202 * s, 56 * s, -135 * s, 68 * s, -125 * s, 22 * s);
+        ctx.bezierCurveTo(-120 * s, 2 * s, -148 * s, -2 * s, -155 * s, 18 * s);
+        ctx.stroke();
+
+        // 3. Год "2027" со звездами
+        const yearX = 135 * s;
+        const yearY = 50 * s;
+        const yearSize = Math.max(11, Math.floor(fontSize * 0.28));
+
+        const sparkCount = 9;
+        for (let i = 0; i < sparkCount; i++) {
+            const ang = (i / sparkCount) * Math.PI * 2 + Date.now() / 400;
+            const rad = yearSize * (0.8 + 0.5 * Math.sin(Date.now() / 200 + i));
+            const sx = yearX + Math.cos(ang) * rad;
+            const sy = yearY + Math.sin(ang) * rad * 0.5;
+            const sparkSize = 1.2 + Math.random() * 1.8;
+            const sparkColors = ["#fbbf24", "#f97316", "#ef4444", "#fde047"];
+            
+            ctx.save();
+            ctx.globalAlpha = 0.55 + 0.45 * Math.sin(Date.now() / 150 + i);
+            ctx.fillStyle = sparkColors[i % sparkColors.length];
+            ctx.shadowColor = "#f97316";
+            ctx.shadowBlur = 8;
+            ctx.beginPath();
+            ctx.arc(sx, sy, sparkSize, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        ctx.font = `800 ${yearSize}px 'Inter', sans-serif`;
+        ctx.textAlign = "center";
+        
+        const gradYear = ctx.createLinearGradient(-fontSize * 1.5, 0, fontSize * 1.5, 0);
+        gradYear.addColorStop(0, "#fbbf24");
+        gradYear.addColorStop(0.25, "#f97316");
+        gradYear.addColorStop(0.55, "#ef4444");
+        gradYear.addColorStop(0.8, "#b91c1c");
+        gradYear.addColorStop(1, "#fbbf24");
+
+        ctx.fillStyle = gradYear;
+        ctx.strokeStyle = gradYear;
+        ctx.shadowColor = "rgba(239, 68, 68, 0.95)";
+        ctx.shadowBlur = 18;
+        ctx.lineWidth = 1.2;
+        ctx.fillText("✨ 2027 ✨", yearX, yearY);
+        ctx.strokeText("✨ 2027 ✨", yearX, yearY);
+
+        ctx.restore();
+    }
+
+    // НОВАЯ ФУНКЦИЯ: Рисование города
+    function drawCityscape(ctx, w, h) {
+        // Рисуем здания сзади
+        winterState.cityBuildings.forEach(building => {
+            // Тело здания
+            ctx.fillStyle = building.color;
+            ctx.fillRect(building.x, building.y, building.w, building.h);
+
+            // Окна
+            building.windows.forEach(win => {
+                // Обновление состояния окна (мерцание)
+                // Если окно "включено", оно может плавно тускнеть или вспыхивать
+                if (win.isOn) {
+                    win.brightness += win.flickerSpeed;
+                    if (win.brightness > 1) {
+                        win.brightness = 1;
+                        // Шанс выключиться или изменить цель
+                        if (Math.random() < 0.01) {
+                            win.isOn = false;
+                            win.brightness = 0;
+                        } else if (Math.random() < 0.05) {
+                             win.targetBrightness = Math.random() * 0.5 + 0.5;
+                        }
+                    }
+                    // Плавное затухание если яркость превышает целевую
+                     if (win.brightness > win.targetBrightness) {
+                         win.brightness -= win.flickerSpeed * 0.5;
+                     }
+                } else {
+                    // Окно выключено, шанс включить
+                    if (Math.random() < 0.005) {
+                        win.isOn = true;
+                        win.brightness = 0;
+                        win.targetBrightness = Math.random() * 0.8 + 0.2;
+                    }
+                }
+
+                // Отрисовка окна
+                if (win.brightness > 0.05) {
+                    // Желто-теплый свет из окон
+                    const lightColor = `rgba(255, 220, 100, ${win.brightness})`;
+                    ctx.fillStyle = lightColor;
+                    
+                    // Добавляем свечение вокруг окна
+                    ctx.shadowColor = "rgba(255, 200, 50, 0.5)";
+                    ctx.shadowBlur = win.brightness * 10;
+                    
+                    ctx.fillRect(building.x + win.x, building.y + win.y, win.w, win.h);
+                    
+                    ctx.shadowBlur = 0; // Сброс тени для следующих элементов
+                } else {
+                    // Темное окно (если совсем выключено)
+                    ctx.fillStyle = "rgba(0,0,0,0.3)";
+                    ctx.fillRect(building.x + win.x, building.y + win.y, win.w, win.h);
+                }
+            });
+        });
+    }
+
+    // РИСОВАНИЕ ТРАКТОРА
+    function drawSnowTractor(ctx, x, groundY, h) {
+        const scale = Math.max(0.58, Math.min(1.15, h / 105));
+        ctx.save();
+        ctx.translate(x, groundY);
+        ctx.scale(scale, scale);
+
+        ctx.fillStyle = "rgba(0, 0, 0, 0.35)";
+        ctx.beginPath();
+        ctx.ellipse(45, -2, 58, 6, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = "#475569";
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(68, -22);
+        ctx.lineTo(106, -16);
+        ctx.stroke();
+
+        ctx.fillStyle = "#f97316";
+        ctx.strokeStyle = "#ea580c";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(102, -44);
+        ctx.quadraticCurveTo(122, -24, 114, -3);
+        ctx.lineTo(102, -3);
+        ctx.quadraticCurveTo(110, -24, 94, -44);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#f8fafc";
+        ctx.beginPath();
+        ctx.arc(118, -12, 11, 0, Math.PI * 2);
+        ctx.arc(124, -22, 8, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#eab308";
+        ctx.strokeStyle = "#ca8a04";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(8, -74, 46, 46, 6);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#bae6fd";
+        ctx.beginPath();
+        ctx.roundRect(14, -68, 34, 24, 4);
+        ctx.fill();
+
+        ctx.fillStyle = "#facc15";
+        ctx.beginPath();
+        ctx.roundRect(52, -52, 38, 26, [0, 8, 4, 0]);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#334155";
+        ctx.fillRect(62, -68, 5, 16);
+        ctx.beginPath();
+        ctx.arc(64, -71 - (Date.now() % 400) / 40, 4, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(203, 213, 225, 0.45)";
+        ctx.fill();
+
+        const flashOn = Math.floor(Date.now() / 160) % 2 === 0;
+        ctx.fillStyle = flashOn ? "#fb923c" : "#9a3412";
+        ctx.beginPath();
+        ctx.roundRect(27, -82, 10, 8, 3);
+        ctx.fill();
+        if (flashOn) {
+            ctx.save();
+            ctx.fillStyle = "rgba(251, 146, 60, 0.35)";
+            ctx.beginPath();
+            ctx.arc(32, -78, 16, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        ctx.save();
+        const beamGrad = ctx.createLinearGradient(90, -42, 165, -15);
+        beamGrad.addColorStop(0, "rgba(254, 240, 138, 0.55)");
+        beamGrad.addColorStop(1, "rgba(254, 240, 138, 0)");
+        ctx.fillStyle = beamGrad;
+        ctx.beginPath();
+        ctx.moveTo(90, -42);
+        ctx.lineTo(165, -58);
+        ctx.lineTo(165, -8);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        const wheelAngle = (x * 0.08) % (Math.PI * 2);
+        drawTractorWheel(ctx, 26, -22, 21, wheelAngle);
+        drawTractorWheel(ctx, 74, -15, 14, wheelAngle * 1.4);
+
+        ctx.restore();
+    }
+
+    function drawTractorWheel(ctx, cx, cy, radius, angle) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(angle);
+
+        ctx.fillStyle = "#1e293b";
+        ctx.strokeStyle = "#0f172a";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(0, 0, radius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.strokeStyle = "#475569";
+        ctx.lineWidth = 2.5;
+        for (let i = 0; i < 8; i++) {
+            const a = (i * Math.PI) / 4;
+            ctx.beginPath();
+            ctx.moveTo(Math.cos(a) * (radius - 4), Math.sin(a) * (radius - 4));
+            ctx.lineTo(Math.cos(a) * (radius + 1), Math.sin(a) * (radius + 1));
+            ctx.stroke();
+        }
+
+        ctx.fillStyle = "#facc15";
+        ctx.beginPath();
+        ctx.arc(0, 0, radius * 0.48, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#334155";
+        ctx.beginPath();
+        ctx.arc(0, 0, radius * 0.18, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+    }
+
+    // ОСНОВНОЙ ЦИКЛ АНИМАЦИИ
+    function animateGreeting() {
+        if (!greetingCanvas || !greetingCtx) return;
+        
+        const rect = greetingCanvas.getBoundingClientRect();
+        const w = rect.width;
+        const h = rect.height;
+
+        greetingCtx.clearRect(0, 0, w, h);
+        winterState.timer++;
+
+        if (winterState.phase !== "PLOWING" && Date.now() - lastTractorTriggerTime >= TRACTOR_INTERVAL_MS) {
+            triggerTractorNow();
+        }
+
+        // Логика фаз
+        if (winterState.phase === "ACCUMULATING") {
+            winterState.drifts.forEach(d => {
+                d.cleared = false;
+                if (d.currentH < d.targetMax) {
+                    d.currentH = Math.min(d.targetMax, d.currentH + 0.00035);
+                }
+            });
+            if (winterState.timer >= winterState.accumulateDuration) {
+                winterState.phase = "PLOWING";
+                winterState.tractorX = -150;
+                winterState.timer = 0;
+            }
+        } else if (winterState.phase === "PLOWING") {
+            const speed = Math.max(3.2, w / 240);
+            winterState.tractorX += speed;
+            const bladeX = winterState.tractorX + 108;
+
+            winterState.drifts.forEach((d, idx) => {
+                const segX = (idx / winterState.driftSegments) * w;
+                if (segX <= bladeX && !d.cleared) {
+                    d.cleared = true;
+                    d.currentH = 0.08;
+                    if (Math.random() < 0.65) {
+                        for (let s = 0; s < 3; s++) {
+                            winterState.sparks.push({
+                                x: bladeX + Math.random() * 10,
+                                y: h - 14 - Math.random() * 12,
+                                vx: 1.5 + Math.random() * 3.8,
+                                vy: -2.2 - Math.random() * 3.2,
+                                r: 2 + Math.random() * 3.5,
+                                life: 1.0
+                            });
+                        }
+                    }
+                }
+            });
+
+            if (winterState.tractorX > w + 80) {
+                winterState.phase = "CELEBRATING";
+                winterState.timer = 0;
+            }
+        } else if (winterState.phase === "CELEBRATING") {
+            if (winterState.timer >= winterState.celebrateDuration) {
+                winterState.phase = "ACCUMULATING";
+                winterState.timer = 0;
+            }
+        }
+
+        // 1. Рисуем НЕБО (градиент уже в CSS, но можно добавить звезды)
+        // Для простоты оставим фон CSS
+        
+        // 2. Рисуем ГОРОД (фон позади снега и трактора)
+        drawCityscape(greetingCtx, w, h);
+
+        // 3. Отрисовка падающих снежинок (перед городом, но за текстом/трактором обычно снег везде)
+        greetingCtx.fillStyle = "#ffffff";
+        winterState.snowflakes.forEach(f => {
+            f.y += f.vy;
+            f.x += f.vx + Math.sin(f.y * 0.03) * 0.25;
+            if (f.y > h) {
+                f.y = -4;
+                f.x = Math.random() * w;
+            }
+            if (f.x > w) f.x = 0;
+            if (f.x < 0) f.x = w;
+            greetingCtx.globalAlpha = f.alpha;
+            greetingCtx.beginPath();
+            greetingCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            greetingCtx.fill();
+        });
+        greetingCtx.globalAlpha = 1;
+
+        // 4. Отрисовка нижнего слоя снега (прозрачный, поверх города)
+        greetingCtx.fillStyle = "rgba(186, 230, 253, 0.32)";
+        greetingCtx.beginPath();
+        greetingCtx.moveTo(0, h);
+        for (let i = 0; i <= winterState.driftSegments; i++) {
+            const segX = (i / winterState.driftSegments) * w;
+            const d = winterState.drifts[i];
+            const driftPx = d.currentH * (h * 0.56);
+            greetingCtx.lineTo(segX, h - driftPx - 5);
+        }
+        greetingCtx.lineTo(w, h);
+        greetingCtx.closePath();
+        greetingCtx.fill();
+
+        // 5. Отрисовка основного белого снега (градиент, самый верхний слой земли)
+        const snowGrad = greetingCtx.createLinearGradient(0, h * 0.35, 0, h);
+        snowGrad.addColorStop(0, "#ffffff");
+        snowGrad.addColorStop(0.55, "#e0f2fe");
+        snowGrad.addColorStop(1, "#bae6fd");
+
+        greetingCtx.fillStyle = snowGrad;
+        greetingCtx.beginPath();
+        greetingCtx.moveTo(0, h);
+        for (let i = 0; i <= winterState.driftSegments; i++) {
+            const segX = (i / winterState.driftSegments) * w;
+            const d = winterState.drifts[i];
+            const driftPx = d.currentH * (h * 0.52);
+            greetingCtx.lineTo(segX, h - driftPx);
+        }
+        greetingCtx.lineTo(w, h);
+        greetingCtx.closePath();
+        greetingCtx.fill();
+
+        // 6. Текст поздравления (поверх всего, кроме трактора если он перед ним?)
+        // Обычно текст должен быть читаемым. Трактор чистит снег, открывая вид.
+        if (isGreetingTimeActive()) {
+            if (winterState.phase === "PLOWING") {
+                drawGreeting2027(greetingCtx, w, h, winterState.tractorX + 75);
+            } else if (winterState.phase === "CELEBRATING") {
+                drawGreeting2027(greetingCtx, w, h, w);
+            } else if (winterState.phase === "ACCUMULATING" && winterState.timer < 95) {
+                greetingCtx.save();
+                greetingCtx.globalAlpha = Math.max(0, 1 - winterState.timer / 95);
+                drawGreeting2027(greetingCtx, w, h, w);
+                greetingCtx.restore();
+            }
+        }
+
+        // 7. Искры от трактора
+        for (let i = winterState.sparks.length - 1; i >= 0; i--) {
+            const sp = winterState.sparks[i];
+            sp.x += sp.vx;
+            sp.y += sp.vy;
+            sp.vy += 0.18;
+            sp.life -= 0.04;
+
+            if (sp.life <= 0) {
+                winterState.sparks.splice(i, 1);
+                continue;
+            }
+
+            greetingCtx.save();
+            greetingCtx.globalAlpha = sp.life;
+            greetingCtx.fillStyle = "#f8fafc";
+            greetingCtx.beginPath();
+            greetingCtx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+            greetingCtx.fill();
+            greetingCtx.restore();
+        }
+
+        // 8. Трактор (самый передний план)
+        if (winterState.phase === "PLOWING") {
+            drawSnowTractor(greetingCtx, winterState.tractorX, h - 3, h);
+        }
+
+        greetingRaf = requestAnimationFrame(animateGreeting);
+    }
+
+    // Запуск
+    window.addEventListener('load', () => {
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+        animateGreeting();
+    });
+
+</script>
 </body>
 </html>
